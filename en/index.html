@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="title">EasyPaper</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/svg2pdf.js/2.2.1/svg2pdf.umd.min.js"></script>
+    <script type="module">
+        import { applyLanguage } from '../src/js/i18n.js';
+        document.addEventListener('DOMContentLoaded', applyLanguage);
+    </script>
+    <style>
+        body {
+            background-color: #f5f7fb;
+            font-family: "Arial", sans-serif;
+        }
+        .header {
+            background: linear-gradient(135deg, #4e54c8 0%, #8f94fb 100%);
+            color: white;
+        }
+        /* 打印样式 */
+        @media print {
+            @page {
+                size: auto;
+                margin: 0;
+            }
+            
+            html, body, div, header, footer, .control-panel, .preview-panel, .main-content, #about {
+                background: white !important;
+                box-shadow: none !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            
+            body > * {
+                display: none !important;
+            }
+            
+            #paper-preview {
+                display: block !important;
+                position: absolute !important;
+                left: 0 !important;
+                top: 0 !important;
+                width: 100% !important;
+                height: 100% !important;
+                z-index: 9999 !important;
+            }
+            
+            #paper-preview svg {
+                display: block !important;
+                width: 100% !important;
+                height: 100% !important;
+            }
+        }
+        
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        @media (min-width: 992px) {
+            .main-content {
+                flex-direction: row;
+                gap: 30px;
+            }
+            
+            .control-panel {
+                width: 360px;
+                flex-shrink: 0;
+            }
+            
+            .preview-panel {
+                flex-grow: 1;
+            }
+        }
+        
+        .control-panel {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .preview-panel {
+            flex: 2;
+            min-width: 300px;
+            background-color: #f5f7fb;
+            border-radius: 10px;
+            padding: 5px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+        
+        .paper-preview-container {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding-top: 5px;
+        }
+        
+        #paper-preview {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+        
+        #paper-preview svg {
+            max-width: 100%;
+            height: auto;
+            background: white;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+            border-radius: 8px;
+        }
+        
+        .section-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #4f46e5;
+            margin-top: 0;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .section-title i {
+            margin-right: 8px;
+        }
+        
+        .control-group {
+            background-color: #f8fafc;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #6b7280;
+            font-size: 0.9rem;
+            margin-top: 40px;
+        }
+        
+        .download-btn {
+            display: block;
+            width: 100%;
+            background-color: #4f46e5;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 12px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-top: 20px;
+            text-align: center;
+        }
+        
+        .download-btn:hover {
+            background-color: #4338ca;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header p-4">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i class="fas fa-file-alt text-white text-2xl"></i>
+                <h1 class="text-xl font-bold" data-i18n="title">EasyPaper</h1>
+            </div>
+            <nav class="flex items-center space-x-6">
+                <a href="index.html" class="text-white hover:text-gray-100" data-i18n="nav.home">Home</a>
+                <a href="templates.html" class="text-white hover:text-gray-100" data-i18n="nav.templates">Templates</a>
+                <a href="guide.html" class="text-white hover:text-gray-100" data-i18n="nav.guide">Guide</a>
+                <div class="flex space-x-2 ml-4">
+                    <button onclick="location.href='../index.html'" class="px-3 py-1 rounded-md text-sm font-medium bg-white text-indigo-600 hover:bg-indigo-50">中文</button>
+                    <button onclick="location.href='index.html'" class="px-3 py-1 rounded-md text-sm font-medium bg-indigo-600 text-white hover:bg-indigo-700">English</button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Left Control Panel -->
+        <div class="control-panel">
+            <h2 class="section-title">
+                <i class="fas fa-sliders-h"></i>
+                <span data-i18n="settings.paperSettings">Paper Settings</span>
+            </h2>
+            
+            <!-- Paper Settings Form -->
+            <form id="paper-settings-form">
+                <!-- Paper Type Selection -->
+                <div class="control-group">
+                    <label class="block text-sm font-medium text-gray-700 mb-1">
+                        <i class="fas fa-file-alt mr-1 text-indigo-500"></i>
+                        <span data-i18n="paperTypes.basic">Basic Papers</span>
+                    </label>
+                    
+                    <select id="paper-type" class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <!-- Basic Papers -->
+                        <optgroup label="Basic Papers" data-i18n="paperTypes.basic">
+                            <option value="blank" data-i18n="paperTypes.blank">Blank Paper</option>
+                            <option value="lined" selected data-i18n="paperTypes.lined">Lined Paper</option>
+                            <option value="grid" data-i18n="paperTypes.grid">Grid Paper</option>
+                            <option value="dot" data-i18n="paperTypes.dot">Dot Grid</option>
+                        </optgroup>
+
+                        <!-- Chinese Exercise Papers -->
+                        <optgroup label="Chinese Exercises" data-i18n="paperTypes.chineseExercises">
+                            <option value="mizige" data-i18n="paperTypes.mizige">Mi Zi Ge</option>
+                            <option value="huigongge" data-i18n="paperTypes.huigongge">Hui Gong Ge</option>
+                            <option value="jiugongge" data-i18n="paperTypes.jiugongge">Jiu Gong Ge</option>
+                            <option value="chinesetianzi" data-i18n="paperTypes.chinesetianzi">Tian Zi Ge</option>
+                        </optgroup>
+
+                        <!-- Special Purpose -->
+                        <optgroup label="Special Purpose" data-i18n="paperTypes.specialPurpose">
+                            <option value="music" data-i18n="paperTypes.music">Music Paper</option>
+                            <option value="isometric" data-i18n="paperTypes.isometric">Isometric Grid</option>
+                            <option value="hexagonal" data-i18n="paperTypes.hexagonal">Hexagonal Grid</option>
+                            <option value="seyes" data-i18n="paperTypes.seyes">French Ruled</option>
+                            <option value="crossgrid" data-i18n="paperTypes.crossgrid">Cross Grid</option>
+                        </optgroup>
+
+                        <!-- Learning Notes -->
+                        <optgroup label="Learning Notes" data-i18n="paperTypes.learningNotes">
+                            <option value="cornell" data-i18n="paperTypes.cornell">Cornell Notes</option>
+                            <option value="student_note" data-i18n="paperTypes.studentNote">Student Notes</option>
+                            <option value="meeting_note" data-i18n="paperTypes.meetingNote">Meeting Notes</option>
+                            <option value="project_planning" data-i18n="paperTypes.projectPlanning">Project Planning</option>
+                        </optgroup>
+
+                        <!-- Creative Design -->
+                        <optgroup label="Creative Design" data-i18n="paperTypes.creativeDesign">
+                            <option value="storyboard" data-i18n="paperTypes.storyboard">Storyboard</option>
+                            <option value="sketch" data-i18n="paperTypes.sketch">Sketch Design</option>
+                            <option value="creative_log" data-i18n="paperTypes.creativeLog">Creative Log</option>
+                        </optgroup>
+
+                        <!-- Daily Record -->
+                        <optgroup label="Daily Record" data-i18n="paperTypes.dailyRecord">
+                            <option value="vintage_note" data-i18n="paperTypes.vintageNote">Vintage Style</option>
+                            <option value="minimal_journal" data-i18n="paperTypes.minimalJournal">Minimal Journal</option>
+                            <option value="children_drawing" data-i18n="paperTypes.childrenDrawing">Children Template</option>
+                        </optgroup>
+                    </select>
+                </div>
+                
+                <!-- Quick Paper Type Buttons -->
+                <div class="grid grid-cols-2 gap-2 mt-2">
+                    <button type="button" class="paper-type-btn bg-blue-100 text-blue-700 px-3 py-2 rounded text-sm flex items-center justify-center" data-type="lined">
+                        <i class="fas fa-minus mr-1"></i><span data-i18n="paperTypes.lined">Lined Paper</span>
+                    </button>
+                    <button type="button" class="paper-type-btn bg-green-100 text-green-700 px-3 py-2 rounded text-sm flex items-center justify-center" data-type="grid">
+                        <i class="fas fa-th mr-1"></i><span data-i18n="paperTypes.grid">Grid Paper</span>
+                    </button>
+                    <button type="button" class="paper-type-btn bg-purple-100 text-purple-700 px-3 py-2 rounded text-sm flex items-center justify-center" data-type="dot">
+                        <i class="fas fa-braille mr-1"></i><span data-i18n="paperTypes.dot">Dot Grid</span>
+                    </button>
+                    <button type="button" class="paper-type-btn bg-gray-100 text-gray-700 px-3 py-2 rounded text-sm flex items-center justify-center" data-type="blank">
+                        <i class="far fa-square mr-1"></i><span data-i18n="paperTypes.blank">Blank Paper</span>
+                    </button>
+                </div>
+                
+                <!-- Paper Size Selection -->
+                <div class="control-group">
+                    <label class="block text-sm font-medium text-gray-700 mb-1">
+                        <i class="fas fa-expand-alt mr-1 text-blue-500"></i><span data-i18n="settings.paperSize">Paper Size</span>
+                    </label>
+                    <select id="paper-size" class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <!-- ISO A Series -->
+                        <optgroup label="ISO A Series" data-i18n="paperSizes.isoA">
+                            <option value="a3" data-i18n="paperSizes.a3">A3 (297 × 420 mm)</option>
+                            <option value="a4" selected data-i18n="paperSizes.a4">A4 (210 × 297 mm)</option>
+                            <option value="a5" data-i18n="paperSizes.a5">A5 (148 × 210 mm)</option>
+                        </optgroup>
+                        
+                        <!-- ISO B Series -->
+                        <optgroup label="ISO B Series" data-i18n="paperSizes.isoB">
+                            <option value="b4" data-i18n="paperSizes.b4">B4 (250 × 353 mm)</option>
+                            <option value="b5" data-i18n="paperSizes.b5">B5 (176 × 250 mm)</option>
+                        </optgroup>
+                        
+                        <!-- North American -->
+                        <optgroup label="North American" data-i18n="paperSizes.northAmerican">
+                            <option value="letter" data-i18n="paperSizes.letter">Letter (215.9 × 279.4 mm)</option>
+                            <option value="legal" data-i18n="paperSizes.legal">Legal (215.9 × 355.6 mm)</option>
+                            <option value="tabloid" data-i18n="paperSizes.tabloid">Tabloid (279.4 × 431.8 mm)</option>
+                            <option value="executive" data-i18n="paperSizes.executive">Executive (184.2 × 266.7 mm)</option>
+                        </optgroup>
+                        
+                        <!-- Custom Size -->
+                        <optgroup label="Other" data-i18n="paperSizes.other">
+                            <option value="custom" data-i18n="paperSizes.custom">Custom Size</option>
+                        </optgroup>
+                    </select>
+                </div>
+                
+                <!-- Line Settings -->
+                <div class="control-group">
+                    <label class="block text-sm font-medium text-gray-700 mb-1">
+                        <i class="fas fa-pencil-ruler mr-1 text-indigo-500"></i><span data-i18n="settings.lineStyle">Line Settings</span>
+                    </label>
+                    
+                    <!-- Line Color -->
+                    <div class="mb-3">
+                        <label class="block text-sm text-gray-600 mb-1" data-i18n="settings.lineColor">Line Color</label>
+                        <select id="line-color" class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <option value="#222831" style="background-color: #222831; color: white;" data-i18n="colors.darkGray">Dark Gray</option>
+                            <option value="#fc5185" style="background-color: #fc5185; color: white;" data-i18n="colors.pink">Pink</option>
+                            <option value="#71c9ce" style="background-color: #71c9ce;" data-i18n="colors.skyBlue">Sky Blue</option>
+                            <option value="#aa96da" style="background-color: #aa96da;" data-i18n="colors.lightPurple">Light Purple</option>
+                            <option value="#3fc1c9" style="background-color: #3fc1c9;" data-i18n="colors.green">Teal</option>
+                            <option value="#3f72af" style="background-color: #3f72af; color: white;" data-i18n="colors.darkBlue">Dark Blue</option>
+                            <option value="#a6e3e9" style="background-color: #a6e3e9;" data-i18n="colors.lightBlue">Light Blue</option>
+                            <option value="#f9ed69" style="background-color: #f9ed69;" data-i18n="colors.lemon">Lemon</option>
+                            <option value="#00bbf0" style="background-color: #00bbf0;" data-i18n="colors.brightBlue">Bright Blue</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Line Style -->
+                    <div class="mb-3">
+                        <label class="block text-sm text-gray-600 mb-1" data-i18n="settings.lineStyle">Line Style</label>
+                        <select id="line-style" class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <option value="solid" data-i18n="lineStyles.solid">Solid</option>
+                            <option value="dashed" data-i18n="lineStyles.dashed">Dashed</option>
+                            <option value="dotted" data-i18n="lineStyles.dotted">Dotted</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Line Spacing -->
+                    <div class="mb-3">
+                        <label class="block text-sm text-gray-600 mb-1" data-i18n="settings.lineSpacing">Line Spacing (mm)</label>
+                        <input type="range" id="line-spacing" min="5" max="20" value="10" 
+                               class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer">
+                        <div class="text-sm text-gray-600 mt-1">
+                            <span id="line-spacing-value">10mm</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Line Width -->
+                    <div class="mb-3">
+                        <label class="block text-sm text-gray-600 mb-1" data-i18n="settings.lineWidth">Line Width (px)</label>
+                        <input type="range" id="line-width" min="0.1" max="2" step="0.1" value="0.5" 
+                               class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer">
+                        <div class="text-sm text-gray-600 mt-1">
+                            <span id="line-width-value">0.5px</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Margin Settings -->
+                <div class="control-group">
+                    <label class="block text-sm font-medium text-gray-700 mb-1">
+                        <i class="fas fa-ruler-combined mr-1 text-green-500"></i><span data-i18n="settings.margin">Margin Settings</span>
+                    </label>
+                    
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs text-gray-600 mb-1" data-i18n="settings.marginTop">Top Margin (mm)</label>
+                            <input type="number" id="margin-top" class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-green-500" value="20" min="0" max="100">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-gray-600 mb-1" data-i18n="settings.marginRight">Right Margin (mm)</label>
+                            <input type="number" id="margin-right" class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-green-500" value="20" min="0" max="100">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-gray-600 mb-1" data-i18n="settings.marginBottom">Bottom Margin (mm)</label>
+                            <input type="number" id="margin-bottom" class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-green-500" value="20" min="0" max="100">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-gray-600 mb-1" data-i18n="settings.marginLeft">Left Margin (mm)</label>
+                            <input type="number" id="margin-left" class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-green-500" value="20" min="0" max="100">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Background Color Settings -->
+                <div class="control-group">
+                    <label class="block text-sm font-medium text-gray-700 mb-1">
+                        <i class="fas fa-palette mr-1 text-purple-500"></i><span data-i18n="settings.backgroundColor">Background Color</span>
+                    </label>
+                    <select id="background-color" class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-purple-500">
+                        <option value="#ffffff" style="background-color: #ffffff;" data-i18n="colors.white">White</option>
+                        <option value="#ffffd2" style="background-color: #ffffd2;" data-i18n="colors.yellow">Cream</option>
+                        <option value="#fcbad3" style="background-color: #fcbad3;" data-i18n="colors.pink">Pink</option>
+                        <option value="#a8d8ea" style="background-color: #a8d8ea;" data-i18n="colors.skyBlue">Sky Blue</option>
+                        <option value="#f5f5f5" style="background-color: #f5f5f5;" data-i18n="colors.lightGray">Light Gray</option>
+                    </select>
+                </div>
+                
+                <!-- Export Buttons -->
+                <div class="control-group">
+                    <div class="grid grid-cols-2 gap-4">
+                        <button type="button" id="export-pdf" class="download-btn">
+                            <i class="fas fa-file-pdf mr-2"></i>
+                            <span data-i18n="buttons.exportPDF">Export PDF</span>
+                        </button>
+                        <button type="button" id="print-paper" class="download-btn bg-green-600 hover:bg-green-700">
+                            <i class="fas fa-print mr-2"></i>
+                            <span data-i18n="buttons.print">Print</span>
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+        
+        <!-- Right Preview Area -->
+        <div class="preview-panel">
+            <div class="paper-preview-container">
+                <div id="paper-preview"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tips Section -->
+    <div id="about" class="mt-16 bg-white p-8 rounded-lg shadow-md max-w-6xl mx-auto">
+        <h2 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+            <i class="fas fa-lightbulb mr-3 text-yellow-500"></i>Tips
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-blue-50 p-4 rounded-lg border-l-4 border-blue-500">
+                <h3 class="font-medium text-blue-700 mb-2 flex items-center">
+                    <i class="fas fa-magic mr-2"></i>Custom Templates
+                </h3>
+                <p class="text-gray-700 text-sm">You can create custom templates by adjusting parameters in the control panel. Once finished, click "Export PDF" to save your custom template.</p>
+            </div>
+            <div class="bg-green-50 p-4 rounded-lg border-l-4 border-green-500">
+                <h3 class="font-medium text-green-700 mb-2 flex items-center">
+                    <i class="fas fa-print mr-2"></i>Printing Tips
+                </h3>
+                <p class="text-gray-700 text-sm">For best results, use high-quality paper. For colored templates, ensure your printer has sufficient colored ink. Double-sided printing can save paper.</p>
+            </div>
+            <div class="bg-purple-50 p-4 rounded-lg border-l-4 border-purple-500">
+                <h3 class="font-medium text-purple-700 mb-2 flex items-center">
+                    <i class="fas fa-star mr-2"></i>Creative Uses
+                </h3>
+                <p class="text-gray-700 text-sm">Our paper templates are suitable for notes, study, journals, planning, drawing, calligraphy practice, project management, and many other creative purposes!</p>
+            </div>
+        </div>
+        <div class="mt-6 bg-amber-50 p-4 rounded-lg border-l-4 border-amber-500">
+            <h3 class="font-medium text-amber-700 mb-2 flex items-center">
+                <i class="fas fa-envelope mr-2"></i>Contact Us
+            </h3>
+            <p class="text-gray-700">For any questions, suggestions, or custom requirements, please contact us at:
+                <a href="mailto:support@easypaper.com" class="text-blue-500 hover:underline ml-1 inline-flex items-center">
+                    <i class="fas fa-at mr-1"></i>support@easypaper.com
+                </a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer max-w-6xl mx-auto">
+        <p>&copy; 2025 EasyPaper. All rights reserved.</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="../src/js/i18n.js" type="module"></script>
+    <script type="module">
+        // Import language module
+        import { initLanguage, switchLanguage } from '../src/js/i18n.js';
+        
+        // Bind switchLanguage to global scope
+        window.switchLanguage = switchLanguage;
+        
+        // Initialize language
+        document.addEventListener('DOMContentLoaded', () => {
+            initLanguage();
+        });
+    </script>
+    <script src="../src/js/editor.js"></script>
+</body>
+</html> 

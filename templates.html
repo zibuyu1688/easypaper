@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>模板库 - 一页纸 EasyPaper</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <script type="module">
+        import { applyLanguage } from './src/js/i18n.js';
+        document.addEventListener('DOMContentLoaded', applyLanguage);
+    </script>
+    <style>
+        body {
+            background-color: #f5f7fb;
+            font-family: "SimHei", "黑体", sans-serif;
+        }
+        .template-card {
+            background: white;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .template-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        }
+        .header {
+            background: linear-gradient(135deg, #4e54c8 0%, #8f94fb 100%);
+            color: white;
+        }
+        .template-icon {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        .template-specs {
+            color: #6b7280;
+            font-size: 14px;
+        }
+        .icon-blue { color: #3b82f6; }
+        .icon-green { color: #10b981; }
+        .icon-purple { color: #8b5cf6; }
+        .icon-red { color: #ef4444; }
+        .icon-yellow { color: #f59e0b; }
+        .icon-pink { color: #ec4899; }
+        .icon-indigo { color: #6366f1; }
+        .icon-cyan { color: #06b6d4; }
+    </style>
+</head>
+<body>
+    <!-- 页头 -->
+    <header class="header p-4">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i class="fas fa-file-alt text-white text-2xl"></i>
+                <h1 class="text-xl font-bold" data-i18n="title">PaperMe</h1>
+            </div>
+            <nav class="flex items-center space-x-6">
+                <a href="index.html" class="text-white hover:text-gray-100" data-i18n="nav.home">首页</a>
+                <a href="templates.html" class="text-white hover:text-gray-100" data-i18n="nav.templates">模板库</a>
+                <a href="guide.html" class="text-white hover:text-gray-100" data-i18n="nav.guide">使用指南</a>
+                <div class="flex space-x-2 ml-4">
+                    <button onclick="location.href='templates.html'" class="px-3 py-1 rounded-md text-sm font-medium bg-indigo-600 text-white hover:bg-indigo-700">中文</button>
+                    <button onclick="location.href='en/templates.html'" class="px-3 py-1 rounded-md text-sm font-medium bg-white text-indigo-600 hover:bg-indigo-50">English</button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 主要内容 -->
+    <main class="container mx-auto py-8 px-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- 基础纸张 -->
+            <a href="index.html?type=blank&spacing=8&width=0.5" class="template-card p-6">
+                <div class="template-icon"><i class="fas fa-square icon-blue"></i></div>
+                <h3 class="text-lg font-semibold mb-2" data-i18n="paperTypes.blank">空白纸</h3>
+                <p class="text-gray-600 mb-4" data-i18n="templates.blankDesc">纯白纸张，适合自由创作</p>
+                <div class="template-specs">
+                    <div data-i18n="specs.lineSpacing">线条间距: 8mm</div>
+                    <div data-i18n="specs.lineWidth">线条粗细: 0.5px</div>
+                </div>
+            </a>
+
+            <a href="index.html?type=lined&spacing=8&width=0.5" class="template-card p-6">
+                <div class="template-icon"><i class="fas fa-bars icon-blue"></i></div>
+                <h3 class="text-lg font-semibold mb-2">横线纸</h3>
+                <p class="text-gray-600 mb-4">适合日常笔记使用的横线纸模板</p>
+                <div class="template-specs">
+                    <div data-i18n="specs.lineSpacing">线条间距: 8mm</div>
+                    <div data-i18n="specs.lineWidth">线条粗细: 0.5px</div>
+                </div>
+            </a>
+
+            <a href="index.html?type=grid&spacing=5&width=0.3" class="template-card p-6">
+                <div class="template-icon"><i class="fas fa-th icon-green"></i></div>
+                <h3 class="text-lg font-semibold mb-2">方格纸</h3>
+                <p class="text-gray-600 mb-4">适合数学计算和绘制图表</p>
+                <div class="template-specs">
+                    <div data-i18n="specs.lineSpacing">线条间距: 5mm</div>
+                    <div data-i18n="specs.lineWidth">线条粗细: 0.3px</div>
+                </div>
+            </a>
+
+            <!-- 特殊用途纸 -->
+            <a href="index.html?type=calligraphy&spacing=10&width=0.4" class="template-card p-6">
+                <div class="template-icon"><i class="fas fa-paint-brush icon-red"></i></div>
+                <h3 class="text-lg font-semibold mb-2">书法练习纸</h3>
+                <p class="text-gray-600 mb-4">适合书法练习和毛笔字创作</p>
+                <div class="template-specs">
+                    <div data-i18n="specs.lineSpacing">线条间距: 10mm</div>
+                    <div data-i18n="specs.lineWidth">线条粗细: 0.4px</div>
+                </div>
+            </a>
+
+            <a href="index.html?type=music&spacing=7&width=0.5" class="template-card p-6">
+                <div class="template-icon"><i class="fas fa-music icon-purple"></i></div>
+                <h3 class="text-lg font-semibold mb-2">乐谱纸</h3>
+                <p class="text-gray-600 mb-4">适合音乐创作和记谱</p>
+                <div class="template-specs">
+                    <div data-i18n="specs.lineSpacing">线条间距: 7mm</div>
+                    <div data-i18n="specs.lineWidth">线条粗细: 0.5px</div>
+                </div>
+            </a>
+
+            <a href="index.html?type=hexagonal&spacing=15&width=0.3" class="template-card p-6">
+                <div class="template-icon"><i class="fas fa-hexagon icon-cyan"></i></div>
+                <h3 class="text-lg font-semibold mb-2">六边形网格纸</h3>
+                <p class="text-gray-600 mb-4">适合游戏设计和有机形状绘制</p>
+                <div class="template-specs">
+                    <div data-i18n="specs.lineSpacing">线条间距: 15mm</div>
+                    <div data-i18n="specs.lineWidth">线条粗细: 0.3px</div>
+                </div>
+            </a>
+
+            <!-- 中文练习纸 -->
+            <a href="index.html?type=mizige&spacing=20&width=0.6" class="template-card p-6">
+                <div class="template-icon"><i class="fas fa-star icon-yellow"></i></div>
+                <h3 class="text-lg font-semibold mb-2">米字格</h3>
+                <p class="text-gray-600 mb-4">传统书法练习用米字格，适合练习楷书和行书</p>
+                <div class="template-specs">
+                    <div data-i18n="specs.lineSpacing">线条间距: 20mm</div>
+                    <div data-i18n="specs.lineWidth">线条粗细: 0.6px</div>
+                </div>
+            </a>
+
+            <a href="index.html?type=huigongge&spacing=25&width=0.6" class="template-card p-6">
+                <div class="template-icon"><i class="fas fa-border-all icon-indigo"></i></div>
+                <h3 class="text-lg font-semibold mb-2">回宫格</h3>
+                <p class="text-gray-600 mb-4">九宫格内分小格的书法练习纸，适合练习笔画细节</p>
+                <div class="template-specs">
+                    <div data-i18n="specs.lineSpacing">线条间距: 25mm</div>
+                    <div data-i18n="specs.lineWidth">线条粗细: 0.6px</div>
+                </div>
+            </a>
+
+            <a href="index.html?type=jiugongge&spacing=10&width=0.6" class="template-card p-6">
+                <div class="template-icon"><i class="fas fa-th-large icon-purple"></i></div>
+                <h3 class="text-lg font-semibold mb-2">九宫格</h3>
+                <p class="text-gray-600 mb-4">传统书法九宫格，适合练习结构布局</p>
+                <div class="template-specs">
+                    <div data-i18n="specs.lineSpacing">线条间距: 10mm</div>
+                    <div data-i18n="specs.lineWidth">线条粗细: 0.6px</div>
+                </div>
+            </a>
+
+            <!-- 创意设计 -->
+            <a href="index.html?type=storyboard&spacing=8&width=0.5" class="template-card p-6">
+                <div class="template-icon"><i class="fas fa-film icon-red"></i></div>
+                <h3 class="text-lg font-semibold mb-2">分镜纸</h3>
+                <p class="text-gray-600 mb-4">电影和动画故事板设计</p>
+                <div class="template-specs">
+                    <div data-i18n="specs.lineSpacing">线条间距: 8mm</div>
+                    <div data-i18n="specs.lineWidth">线条粗细: 0.5px</div>
+                </div>
+            </a>
+
+            <a href="index.html?type=sketch&spacing=10&width=0.3" class="template-card p-6">
+                <div class="template-icon"><i class="fas fa-pencil-alt icon-green"></i></div>
+                <h3 class="text-lg font-semibold mb-2">草图纸</h3>
+                <p class="text-gray-600 mb-4">适合速写和设计构思的模板</p>
+                <div class="template-specs">
+                    <div data-i18n="specs.lineSpacing">线条间距: 10mm</div>
+                    <div data-i18n="specs.lineWidth">线条粗细: 0.3px</div>
+                </div>
+            </a>
+
+            <a href="index.html?type=creative_log&spacing=8&width=0.5" class="template-card p-6">
+                <div class="template-icon"><i class="fas fa-lightbulb icon-yellow"></i></div>
+                <h3 class="text-lg font-semibold mb-2">创意记录纸</h3>
+                <p class="text-gray-600 mb-4">多功能创意记录与灵感收集模板</p>
+                <div class="template-specs">
+                    <div data-i18n="specs.lineSpacing">线条间距: 8mm</div>
+                    <div data-i18n="specs.lineWidth">线条粗细: 0.5px</div>
+                </div>
+            </a>
+
+            <!-- 日常记录 -->
+            <a href="index.html?type=vintage_note&spacing=8&width=0.6" class="template-card p-6">
+                <div class="template-icon"><i class="fas fa-feather-alt icon-indigo"></i></div>
+                <h3 class="text-lg font-semibold mb-2">复古笔记纸</h3>
+                <p class="text-gray-600 mb-4">怀旧风格的笔记纸，适合文学创作与日记</p>
+                <div class="template-specs">
+                    <div data-i18n="specs.lineSpacing">线条间距: 8mm</div>
+                    <div data-i18n="specs.lineWidth">线条粗细: 0.6px</div>
+                </div>
+            </a>
+
+            <a href="index.html?type=minimal_journal&spacing=7&width=0.4" class="template-card p-6">
+                <div class="template-icon"><i class="fas fa-minus icon-pink"></i></div>
+                <h3 class="text-lg font-semibold mb-2">简约手账纸</h3>
+                <p class="text-gray-600 mb-4">极简设计的手账模板，专注于核心内容</p>
+                <div class="template-specs">
+                    <div data-i18n="specs.lineSpacing">线条间距: 7mm</div>
+                    <div data-i18n="specs.lineWidth">线条粗细: 0.4px</div>
+                </div>
+            </a>
+
+            <a href="index.html?type=children_drawing&spacing=10&width=0.8" class="template-card p-6">
+                <div class="template-icon"><i class="fas fa-child icon-cyan"></i></div>
+                <h3 class="text-lg font-semibold mb-2">儿童绘画纸</h3>
+                <p class="text-gray-600 mb-4">色彩丰富的绘画纸，激发儿童创造力</p>
+                <div class="template-specs">
+                    <div data-i18n="specs.lineSpacing">线条间距: 10mm</div>
+                    <div data-i18n="specs.lineWidth">线条粗细: 0.8px</div>
+                </div>
+            </a>
+
+            <!-- 特殊格式 -->
+            <a href="index.html?type=seyes&spacing=2&width=0.3" class="template-card p-6">
+                <div class="template-icon"><i class="fas fa-th-list icon-blue"></i></div>
+                <h3 class="text-lg font-semibold mb-2">法式田字格</h3>
+                <p class="text-gray-600 mb-4">传统法国学校使用的笔记纸格式</p>
+                <div class="template-specs">
+                    <div data-i18n="specs.lineSpacing">线条间距: 2mm</div>
+                    <div data-i18n="specs.lineWidth">线条粗细: 0.3px</div>
+                </div>
+            </a>
+
+            <a href="index.html?type=project_planning&spacing=7&width=0.5" class="template-card p-6">
+                <div class="template-icon"><i class="fas fa-tasks icon-green"></i></div>
+                <h3 class="text-lg font-semibold mb-2">项目规划纸</h3>
+                <p class="text-gray-600 mb-4">帮助规划和跟踪项目进度的专业模板</p>
+                <div class="template-specs">
+                    <div data-i18n="specs.lineSpacing">线条间距: 7mm</div>
+                    <div data-i18n="specs.lineWidth">线条粗细: 0.5px</div>
+                </div>
+            </a>
+
+            <a href="index.html?type=crossgrid&spacing=10&width=0.4" class="template-card p-6">
+                <div class="template-icon"><i class="fas fa-plus icon-purple"></i></div>
+                <h3 class="text-lg font-semibold mb-2">交叉格</h3>
+                <p class="text-gray-600 mb-4">交叉点突出的网格纸，适合精确绘图和设计</p>
+                <div class="template-specs">
+                    <div data-i18n="specs.lineSpacing">线条间距: 10mm</div>
+                    <div data-i18n="specs.lineWidth">线条粗细: 0.4px</div>
+                </div>
+            </a>
+        </div>
+    </main>
+
+    <script src="src/js/i18n.js" type="module"></script>
+    <script type="module">
+        // 导入语言模块和功能
+        import { initLanguage, switchLanguage } from './src/js/i18n.js';
+        
+        // 将switchLanguage绑定到全局
+        window.switchLanguage = switchLanguage;
+        
+        // 初始化语言
+        document.addEventListener('DOMContentLoaded', () => {
+            initLanguage();
+        });
+    </script>
+    <script>
+        // 处理模板点击事件
+        document.querySelectorAll('.template-card').forEach(card => {
+            card.addEventListener('click', function(e) {
+                e.preventDefault();
+                const href = this.getAttribute('href');
+                window.location.href = href;
+            });
+        });
+    </script>
+</body>
+</html> 

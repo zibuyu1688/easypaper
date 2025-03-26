@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Guide - EasyPaper</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <script src="../src/js/i18n.js" type="module"></script>
+    <script type="module">
+        // Import language module
+        import { initLanguage, switchLanguage } from '../src/js/i18n.js';
+        
+        // Bind switchLanguage to global scope
+        window.switchLanguage = switchLanguage;
+        
+        // Initialize language
+        document.addEventListener('DOMContentLoaded', () => {
+            initLanguage();
+        });
+    </script>
+    <style>
+        body {
+            background-color: #f5f7fb;
+            font-family: "Arial", sans-serif;
+        }
+        .header {
+            background: linear-gradient(135deg, #4e54c8 0%, #8f94fb 100%);
+            color: white;
+        }
+        .guide-section {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header p-4">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i class="fas fa-file-alt text-white text-2xl"></i>
+                <h1 class="text-xl font-bold" data-i18n="title">EasyPaper</h1>
+            </div>
+            <nav class="flex items-center space-x-6">
+                <a href="index.html" class="text-white hover:text-gray-100" data-i18n="nav.home">Home</a>
+                <a href="templates.html" class="text-white hover:text-gray-100" data-i18n="nav.templates">Templates</a>
+                <a href="guide.html" class="text-white hover:text-gray-100" data-i18n="nav.guide">Guide</a>
+                <div class="flex space-x-2 ml-4">
+                    <button onclick="location.href='../guide.html'" class="px-3 py-1 rounded-md text-sm font-medium bg-white text-indigo-600 hover:bg-indigo-50">中文</button>
+                    <button onclick="location.href='guide.html'" class="px-3 py-1 rounded-md text-sm font-medium bg-indigo-600 text-white hover:bg-indigo-700">English</button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto py-8 px-4">
+        <h1 class="text-3xl font-bold mb-8 text-center" data-i18n="guide.title">User Guide</h1>
+        
+        <!-- Quick Start -->
+        <div class="guide-section p-6 mb-6">
+            <h2 class="text-2xl font-semibold mb-4" data-i18n="guide.quickStart.title">
+                <i class="fas fa-rocket mr-2"></i>Quick Start
+            </h2>
+            <ol class="list-decimal list-inside space-y-3">
+                <li data-i18n="guide.quickStart.step1">Visit the homepage or template library to choose your paper type</li>
+                <li data-i18n="guide.quickStart.step2">Adjust parameters like paper size, line spacing, and line width</li>
+                <li data-i18n="guide.quickStart.step3">Preview and export to PDF or print</li>
+            </ol>
+        </div>
+
+        <!-- Paper Types -->
+        <div class="guide-section p-6 mb-6">
+            <h2 class="text-2xl font-semibold mb-4" data-i18n="guide.paperTypes.title">
+                <i class="fas fa-list-alt mr-2"></i>Paper Types
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <h3 class="font-semibold mb-2" data-i18n="guide.paperTypes.notebook.title">Standard Notebook</h3>
+                    <p data-i18n="guide.paperTypes.notebook.desc">Lined paper suitable for daily note-taking with adjustable line spacing and width.</p>
+                </div>
+                <div>
+                    <h3 class="font-semibold mb-2" data-i18n="guide.paperTypes.math.title">Math Draft Paper</h3>
+                    <p data-i18n="guide.paperTypes.math.desc">Grid paper design perfect for mathematical calculations and charts.</p>
+                </div>
+                <div>
+                    <h3 class="font-semibold mb-2" data-i18n="guide.paperTypes.dot.title">Dot Grid Paper</h3>
+                    <p data-i18n="guide.paperTypes.dot.desc">Flexible dot grid design for creative drawing and planning.</p>
+                </div>
+                <div>
+                    <h3 class="font-semibold mb-2" data-i18n="guide.paperTypes.cornell.title">Cornell Notes</h3>
+                    <p data-i18n="guide.paperTypes.cornell.desc">Classic Cornell note-taking format to improve study efficiency.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tips & Tricks -->
+        <div class="guide-section p-6 mb-6">
+            <h2 class="text-2xl font-semibold mb-4" data-i18n="guide.tips.title">
+                <i class="fas fa-lightbulb mr-2"></i>Tips & Tricks
+            </h2>
+            <div class="space-y-4">
+                <div>
+                    <h3 class="font-semibold mb-2" data-i18n="guide.tips.customize.title">Customize Your Templates</h3>
+                    <p data-i18n="guide.tips.customize.desc">Create your perfect template by combining different line styles, colors, and spacing. Save your favorite settings by exporting the PDF with a descriptive name.</p>
+                </div>
+                <div>
+                    <h3 class="font-semibold mb-2" data-i18n="guide.tips.printing.title">Printing Tips</h3>
+                    <p data-i18n="guide.tips.printing.desc">For best results, use high-quality paper and check your printer settings. Use the print preview to ensure your page will look as expected.</p>
+                </div>
+                <div>
+                    <h3 class="font-semibold mb-2" data-i18n="guide.tips.creativity.title">Get Creative</h3>
+                    <p data-i18n="guide.tips.creativity.desc">Combine different paper types for different purposes. For example, use dot grid for planning and lined paper for writing.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- FAQ -->
+        <div class="guide-section p-6">
+            <h2 class="text-2xl font-semibold mb-4" data-i18n="guide.faq.title">
+                <i class="fas fa-question-circle mr-2"></i>FAQ
+            </h2>
+            <div class="space-y-4">
+                <div>
+                    <h3 class="font-semibold mb-2" data-i18n="guide.faq.size.title">How do I adjust paper size?</h3>
+                    <p data-i18n="guide.faq.size.answer">Select from preset sizes (A4, A5, etc.) or enter custom dimensions in the settings panel.</p>
+                </div>
+                <div>
+                    <h3 class="font-semibold mb-2" data-i18n="guide.faq.export.title">How do I export to PDF?</h3>
+                    <p data-i18n="guide.faq.export.answer">Click the "Export PDF" button in the toolbar and choose a save location.</p>
+                </div>
+                <div>
+                    <h3 class="font-semibold mb-2" data-i18n="guide.faq.print.title">How do I print?</h3>
+                    <p data-i18n="guide.faq.print.answer">Click the "Print" button and confirm in the print preview before printing.</p>
+                </div>
+                <div>
+                    <h3 class="font-semibold mb-2" data-i18n="guide.faq.custom.title">Can I create my own paper template?</h3>
+                    <p data-i18n="guide.faq.custom.answer">Yes! You can adjust all settings to create a custom template. We'll be adding more customization options in future updates.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html> 
