@@ -15,12 +15,17 @@
     </script>
     <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
-    <script src="./src/js/i18n.js"></script>
-    <script>
+    <script src="./src/js/i18n.js" type="module"></script>
+    <script type="module">
+        // Import language module
+        import { initLanguage, switchLanguage } from './src/js/i18n.js';
+        
+        // Bind switchLanguage to global scope
+        window.switchLanguage = switchLanguage;
+        
+        // Initialize language
         document.addEventListener('DOMContentLoaded', () => {
-            if (typeof initLanguage === 'function') {
-                initLanguage();
-            }
+            initLanguage();
         });
     </script>
     <style>
@@ -52,8 +57,8 @@
                 <a href="templates.html" class="text-white hover:text-gray-100" data-i18n="nav.templates">模板库</a>
                 <a href="guide.html" class="text-white hover:text-gray-100" data-i18n="nav.guide">使用指南</a>
                 <div class="flex space-x-2 ml-4">
-                    <button onclick="location.href='guide.html'" class="px-3 py-1 rounded-md text-sm font-medium bg-indigo-600 text-white hover:bg-indigo-700">中文</button>
-                    <button onclick="location.href='en/guide.html'" class="px-3 py-1 rounded-md text-sm font-medium bg-white text-indigo-600 hover:bg-indigo-50">English</button>
+                    <button id="lang-zh" class="px-3 py-1 rounded-md text-sm font-medium bg-indigo-600 text-white hover:bg-indigo-700">中文</button>
+                    <button id="lang-en" class="px-3 py-1 rounded-md text-sm font-medium bg-white text-indigo-600 hover:bg-indigo-50">English</button>
                 </div>
             </nav>
         </div>
@@ -61,41 +66,41 @@
 
     <!-- 主要内容 -->
     <main class="container mx-auto py-8 px-4">
-        <h1 class="text-3xl font-bold mb-8 text-center" data-i18n="guide.title">User Guide</h1>
+        <h1 class="text-3xl font-bold mb-8 text-center" data-i18n="guide.title">使用指南</h1>
         
         <!-- 快速开始 -->
         <div class="guide-section p-6 mb-6">
             <h2 class="text-2xl font-semibold mb-4" data-i18n="guide.quickStart.title">
-                <i class="fas fa-rocket mr-2"></i>Quick Start
+                <i class="fas fa-rocket mr-2"></i>快速开始
             </h2>
             <ol class="list-decimal list-inside space-y-3">
-                <li data-i18n="guide.quickStart.step1">Visit homepage or template library to choose your paper type</li>
-                <li data-i18n="guide.quickStart.step2">Adjust parameters like paper size, line spacing, and line width</li>
-                <li data-i18n="guide.quickStart.step3">Preview and export to PDF or print</li>
+                <li data-i18n="guide.quickStart.step1">访问首页或模板库选择您需要的纸张类型</li>
+                <li data-i18n="guide.quickStart.step2">调整纸张大小、线条间距和线条粗细等参数</li>
+                <li data-i18n="guide.quickStart.step3">预览并导出为PDF或直接打印</li>
             </ol>
         </div>
 
         <!-- 纸张类型说明 -->
         <div class="guide-section p-6 mb-6">
             <h2 class="text-2xl font-semibold mb-4" data-i18n="guide.paperTypes.title">
-                <i class="fas fa-list-alt mr-2"></i>Paper Types
+                <i class="fas fa-list-alt mr-2"></i>纸张类型
             </h2>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                    <h3 class="font-semibold mb-2" data-i18n="guide.paperTypes.notebook.title">Standard Notebook</h3>
-                    <p data-i18n="guide.paperTypes.notebook.desc">Lined paper suitable for daily note-taking with adjustable line spacing and width.</p>
+                    <h3 class="font-semibold mb-2" data-i18n="guide.paperTypes.notebook.title">标准笔记本</h3>
+                    <p data-i18n="guide.paperTypes.notebook.desc">适合日常笔记使用的横线纸，可调整线条间距和粗细。</p>
                 </div>
                 <div>
-                    <h3 class="font-semibold mb-2" data-i18n="guide.paperTypes.math.title">Math Draft Paper</h3>
-                    <p data-i18n="guide.paperTypes.math.desc">Grid paper design perfect for mathematical calculations and charts.</p>
+                    <h3 class="font-semibold mb-2" data-i18n="guide.paperTypes.math.title">数学草稿纸</h3>
+                    <p data-i18n="guide.paperTypes.math.desc">方格纸设计，非常适合数学计算和图表绘制。</p>
                 </div>
                 <div>
-                    <h3 class="font-semibold mb-2" data-i18n="guide.paperTypes.dot.title">Dot Grid Paper</h3>
-                    <p data-i18n="guide.paperTypes.dot.desc">Flexible dot grid design for creative drawing and planning.</p>
+                    <h3 class="font-semibold mb-2" data-i18n="guide.paperTypes.dot.title">点阵纸</h3>
+                    <p data-i18n="guide.paperTypes.dot.desc">灵活的点阵设计，适合创意绘画和规划。</p>
                 </div>
                 <div>
-                    <h3 class="font-semibold mb-2" data-i18n="guide.paperTypes.cornell.title">Cornell Notes</h3>
-                    <p data-i18n="guide.paperTypes.cornell.desc">Classic Cornell note-taking format to improve study efficiency.</p>
+                    <h3 class="font-semibold mb-2" data-i18n="guide.paperTypes.cornell.title">康奈尔笔记</h3>
+                    <p data-i18n="guide.paperTypes.cornell.desc">经典的康奈尔笔记格式，提高学习效率。</p>
                 </div>
             </div>
         </div>
@@ -103,23 +108,43 @@
         <!-- 常见问题 -->
         <div class="guide-section p-6">
             <h2 class="text-2xl font-semibold mb-4" data-i18n="guide.faq.title">
-                <i class="fas fa-question-circle mr-2"></i>FAQ
+                <i class="fas fa-question-circle mr-2"></i>常见问题
             </h2>
             <div class="space-y-4">
                 <div>
-                    <h3 class="font-semibold mb-2" data-i18n="guide.faq.size.title">How to adjust paper size?</h3>
-                    <p data-i18n="guide.faq.size.answer">Select from preset sizes (A4, A5, etc.) or enter custom dimensions in the settings panel.</p>
+                    <h3 class="font-semibold mb-2" data-i18n="guide.faq.size.title">如何调整纸张大小？</h3>
+                    <p data-i18n="guide.faq.size.answer">在设置面板中选择预设尺寸（A4、A5等）或输入自定义尺寸。</p>
                 </div>
                 <div>
-                    <h3 class="font-semibold mb-2" data-i18n="guide.faq.export.title">How to export to PDF?</h3>
-                    <p data-i18n="guide.faq.export.answer">Click the "Export PDF" button in the toolbar and choose save location.</p>
+                    <h3 class="font-semibold mb-2" data-i18n="guide.faq.export.title">如何导出为PDF？</h3>
+                    <p data-i18n="guide.faq.export.answer">点击工具栏中的"导出PDF"按钮，然后选择保存位置。</p>
                 </div>
                 <div>
-                    <h3 class="font-semibold mb-2" data-i18n="guide.faq.print.title">How to print?</h3>
-                    <p data-i18n="guide.faq.print.answer">Click the "Print" button and confirm in the print preview before printing.</p>
+                    <h3 class="font-semibold mb-2" data-i18n="guide.faq.print.title">如何打印？</h3>
+                    <p data-i18n="guide.faq.print.answer">点击"打印"按钮，在打印预览中确认后进行打印。</p>
                 </div>
             </div>
         </div>
     </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 添加语言切换按钮的事件监听器
+            const zhButton = document.getElementById('lang-zh');
+            const enButton = document.getElementById('lang-en');
+            
+            if (zhButton) {
+                zhButton.addEventListener('click', function() {
+                    window.location.href = 'guide.html';
+                });
+            }
+            
+            if (enButton) {
+                enButton.addEventListener('click', function() {
+                    window.location.href = 'en/guide.html';
+                });
+            }
+        });
+    </script>
 </body>
 </html> 

@@ -248,13 +248,18 @@ async function detectUserLanguage() {
 
 // 根据检测到的语言重定向到相应页面
 async function redirectBasedOnLanguage() {
-    const detectedLang = await detectUserLanguage();
-    const savedLang = localStorage.getItem('preferred_lang');
-    
     // 如果用户之前已经选择了语言，则使用已保存的语言
+    const savedLang = localStorage.getItem('preferred_lang');
     if (savedLang) {
         return;
     }
+    
+    // 移除自动检测和重定向功能，保持用户选择的当前页面
+    return;
+    
+    // 以下代码被禁用，防止自动跳转
+    /*
+    const detectedLang = await detectUserLanguage();
     
     // 如果是中文用户且当前在英文页面，则重定向到中文页面
     if (detectedLang === 'zh' && window.location.pathname.includes('/en/')) {
@@ -268,6 +273,7 @@ async function redirectBasedOnLanguage() {
         const englishPath = getEnglishPagePath();
         window.location.href = englishPath;
     }
+    */
 }
 
 // 获取当前语言
@@ -385,20 +391,28 @@ function applyLanguage(lang = getCurrentLang()) {
 
 // 切换语言的函数
 function switchLanguage(lang) {
+    // 保存用户的语言偏好
     localStorage.setItem('preferred_lang', lang);
     
-    // 获取当前页面路径
+    // 获取当前路径
     const currentPath = window.location.pathname;
-    const pageType = getPageType(currentPath);
+    const currentPage = currentPath.split('/').pop() || 'index.html';
     
-    // 根据语言和页面类型跳转到对应页面
+    // 手动触发语言切换时才进行跳转
     if (lang === 'en') {
+        // 如果已经在英文页面，不需要跳转
+        if (currentPath.includes('/en/')) {
+            return;
+        }
         // 跳转到英文页面
-        const targetPage = 'en/' + pageType;
-        window.location.href = targetPage;
+        window.location.href = 'en/' + currentPage;
     } else {
+        // 如果已经在中文页面，不需要跳转
+        if (!currentPath.includes('/en/')) {
+            return;
+        }
         // 跳转到中文页面
-        window.location.href = pageType;
+        window.location.href = '../' + currentPage;
     }
 }
 
@@ -435,13 +449,15 @@ function initLanguage() {
     // 首先应用当前语言设置
     applyLanguage();
     
-    // 检测用户IP并重定向
-    redirectBasedOnLanguage();
+    // 不再调用自动重定向功能
+    // redirectBasedOnLanguage();
 }
 
-// 使函数全局可用
-window.applyLanguage = applyLanguage;
-window.getTranslation = getTranslation;
-window.initLanguage = initLanguage;
-window.switchLanguage = switchLanguage;
-window.translations = translations; // 将翻译对象暴露到全局 
+// 导出所有需要的函数和对象
+export { 
+    applyLanguage,
+    getTranslation,
+    initLanguage,
+    switchLanguage,
+    translations
+}; 

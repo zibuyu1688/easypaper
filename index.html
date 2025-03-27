@@ -18,6 +18,19 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/svg2pdf.js/2.2.1/svg2pdf.umd.min.js"></script>
+    <script src="./src/js/i18n.js" type="module"></script>
+    <script type="module">
+        // Import language module
+        import { initLanguage, switchLanguage } from './src/js/i18n.js';
+        
+        // Bind switchLanguage to global scope
+        window.switchLanguage = switchLanguage;
+        
+        // Initialize language
+        document.addEventListener('DOMContentLoaded', () => {
+            initLanguage();
+        });
+    </script>
     <style>
         /* 添加基础样式以防止资源加载失败时页面完全不可用 */
         body {
@@ -195,8 +208,8 @@
                 <a href="templates.html" class="text-white hover:text-gray-100" data-i18n="nav.templates">模板库</a>
                 <a href="guide.html" class="text-white hover:text-gray-100" data-i18n="nav.guide">使用指南</a>
                 <div class="flex space-x-2 ml-4">
-                    <button onclick="location.href='index.html'" class="px-3 py-1 rounded-md text-sm font-medium bg-indigo-600 text-white hover:bg-indigo-700">中文</button>
-                    <button onclick="location.href='en/index.html'" class="px-3 py-1 rounded-md text-sm font-medium bg-white text-indigo-600 hover:bg-indigo-50">English</button>
+                    <button id="lang-zh" class="px-3 py-1 rounded-md text-sm font-medium bg-indigo-600 text-white hover:bg-indigo-700">中文</button>
+                    <button id="lang-en" class="px-3 py-1 rounded-md text-sm font-medium bg-white text-indigo-600 hover:bg-indigo-50">English</button>
                 </div>
             </nav>
         </div>
@@ -706,8 +719,9 @@
                     // 强制显示所有选项
                     forceDisplayOptions();
                     
-                    if (typeof applyLanguage === 'function') {
-                        applyLanguage('zh');
+                    // 使用正确的语言切换方式
+                    if (typeof switchLanguage === 'function') {
+                        switchLanguage('zh');
                         
                         // 同时强制直接翻译select元素
                         const paperTypeSelect = document.getElementById('paper-type');
@@ -751,8 +765,26 @@
                             });
                         }
                     } else {
-                        console.error('applyLanguage函数不可用');
+                        console.error('switchLanguage函数不可用');
                     }
+                });
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // 添加语言切换按钮的事件监听器
+            const zhButton = document.getElementById('lang-zh');
+            const enButton = document.getElementById('lang-en');
+            
+            if (zhButton) {
+                zhButton.addEventListener('click', function() {
+                    window.location.href = 'index.html';
+                });
+            }
+            
+            if (enButton) {
+                enButton.addEventListener('click', function() {
+                    window.location.href = 'en/index.html';
                 });
             }
         });

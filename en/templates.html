@@ -15,9 +15,18 @@
     </script>
     <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <script src="../src/js/i18n.js" type="module"></script>
     <script type="module">
-        import { applyLanguage } from '../src/js/i18n.js';
-        document.addEventListener('DOMContentLoaded', applyLanguage);
+        // Import language module
+        import { initLanguage, switchLanguage } from '../src/js/i18n.js';
+        
+        // Bind switchLanguage to global scope
+        window.switchLanguage = switchLanguage;
+        
+        // Initialize language
+        document.addEventListener('DOMContentLoaded', () => {
+            initLanguage();
+        });
     </script>
     <style>
         body {
@@ -69,8 +78,8 @@
                 <a href="templates.html" class="text-white hover:text-gray-100" data-i18n="nav.templates">Templates</a>
                 <a href="guide.html" class="text-white hover:text-gray-100" data-i18n="nav.guide">Guide</a>
                 <div class="flex space-x-2 ml-4">
-                    <button onclick="location.href='../templates.html'" class="px-3 py-1 rounded-md text-sm font-medium bg-white text-indigo-600 hover:bg-indigo-50">中文</button>
-                    <button onclick="location.href='templates.html'" class="px-3 py-1 rounded-md text-sm font-medium bg-indigo-600 text-white hover:bg-indigo-700">English</button>
+                    <button id="lang-zh" class="px-3 py-1 rounded-md text-sm font-medium bg-white text-indigo-600 hover:bg-indigo-50">中文</button>
+                    <button id="lang-en" class="px-3 py-1 rounded-md text-sm font-medium bg-indigo-600 text-white hover:bg-indigo-700">English</button>
                 </div>
             </nav>
         </div>
@@ -111,13 +120,13 @@
             </a>
 
             <!-- Special Purpose -->
-            <a href="index.html?type=calligraphy&spacing=10&width=0.4" class="template-card p-6">
-                <div class="template-icon"><i class="fas fa-paint-brush icon-red"></i></div>
-                <h3 class="text-lg font-semibold mb-2">Calligraphy Paper</h3>
-                <p class="text-gray-600 mb-4">For calligraphy practice and creation</p>
+            <a href="index.html?type=cornell&spacing=7&width=0.5" class="template-card p-6">
+                <div class="template-icon"><i class="fas fa-columns icon-blue"></i></div>
+                <h3 class="text-lg font-semibold mb-2">Cornell Notes</h3>
+                <p class="text-gray-600 mb-4">Efficient study method with sectional recording and summary</p>
                 <div class="template-specs">
-                    <div data-i18n="specs.lineSpacing">Line Spacing: 10mm</div>
-                    <div data-i18n="specs.lineWidth">Line Width: 0.4px</div>
+                    <div data-i18n="specs.lineSpacing">Line Spacing: 7mm</div>
+                    <div data-i18n="specs.lineWidth">Line Width: 0.5px</div>
                 </div>
             </a>
 
@@ -246,19 +255,6 @@
     </main>
 
     <!-- JavaScript -->
-    <script src="../src/js/i18n.js" type="module"></script>
-    <script type="module">
-        // Import language module
-        import { initLanguage, switchLanguage } from '../src/js/i18n.js';
-        
-        // Bind switchLanguage to global scope
-        window.switchLanguage = switchLanguage;
-        
-        // Initialize language
-        document.addEventListener('DOMContentLoaded', () => {
-            initLanguage();
-        });
-    </script>
     <script>
         // Handle template card clicks
         document.querySelectorAll('.template-card').forEach(card => {
@@ -267,6 +263,24 @@
                 const href = this.getAttribute('href');
                 window.location.href = href;
             });
+        });
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // 添加语言切换按钮的事件监听器
+            const zhButton = document.getElementById('lang-zh');
+            const enButton = document.getElementById('lang-en');
+            
+            if (zhButton) {
+                zhButton.addEventListener('click', function() {
+                    window.location.href = '../templates.html';
+                });
+            }
+            
+            if (enButton) {
+                enButton.addEventListener('click', function() {
+                    window.location.href = 'templates.html';
+                });
+            }
         });
     </script>
 </body>
