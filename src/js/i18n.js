@@ -316,17 +316,16 @@ function getChinesePagePath() {
 }
 
 // 应用语言设置
-function applyLanguage() {
-    const lang = getCurrentLang();
-    document.documentElement.lang = lang;
+function applyLanguage(lang = getCurrentLang()) {
+    console.log('应用语言设置:', lang);
     
-    // 更新页面标题
-    document.title = getTranslation('title', lang);
+    document.documentElement.setAttribute('lang', lang);
     
-    // 遍历所有带有data-i18n属性的元素
+    // 更新所有标记了data-i18n属性的元素
     document.querySelectorAll('[data-i18n]').forEach(element => {
         const key = element.getAttribute('data-i18n');
         const translation = getTranslation(key, lang);
+        
         if (translation) {
             element.textContent = translation;
             
@@ -338,22 +337,32 @@ function applyLanguage() {
         }
     });
     
-    // 特别处理select元素中的optgroup和option
-    document.querySelectorAll('optgroup[data-i18n], option[data-i18n]').forEach(element => {
-        const key = element.getAttribute('data-i18n');
-        const translation = getTranslation(key, lang);
-        if (translation) {
-            if (element.tagName === 'OPTGROUP') {
-                element.label = translation;
-            } else if (element.tagName === 'OPTION') {
-                element.textContent = translation;
+    // 特别处理select元素中的optgroup和option - 改进版本
+    document.querySelectorAll('select').forEach(selectElement => {
+        // 处理optgroup
+        selectElement.querySelectorAll('optgroup[data-i18n]').forEach(optgroup => {
+            const key = optgroup.getAttribute('data-i18n');
+            const translation = getTranslation(key, lang);
+            if (translation) {
+                console.log(`更新optgroup[${key}]="${translation}"`);
+                optgroup.label = translation;
             }
-        }
+        });
+        
+        // 处理option
+        selectElement.querySelectorAll('option[data-i18n]').forEach(option => {
+            const key = option.getAttribute('data-i18n');
+            const translation = getTranslation(key, lang);
+            if (translation) {
+                console.log(`更新option[${key}]="${translation}"`);
+                option.textContent = translation;
+            }
+        });
     });
     
     // 更新语言切换按钮样式
-    const zhButton = document.querySelector('button[onclick="location.href=\'../index.html\'"]');
-    const enButton = document.querySelector('button[onclick="location.href=\'index.html\'"]');
+    const zhButton = document.querySelector('button[onclick="location.href=\'index.html\'"]');
+    const enButton = document.querySelector('button[onclick="location.href=\'en/index.html\'"]');
     
     if (zhButton && enButton) {
         if (lang === 'zh') {
@@ -365,6 +374,12 @@ function applyLanguage() {
             zhButton.className = 'px-3 py-1 rounded-md text-sm font-medium bg-white text-indigo-600 hover:bg-indigo-50';
             enButton.className = 'px-3 py-1 rounded-md text-sm font-medium bg-indigo-600 text-white hover:bg-indigo-700';
         }
+    }
+    
+    // 为英文版本处理语言切换按钮
+    const zhButtonEn = document.querySelector('button[onclick="location.href=\'../index.html\'"]');
+    if (zhButtonEn && lang === 'en') {
+        zhButtonEn.className = 'px-3 py-1 rounded-md text-sm font-medium bg-white text-indigo-600 hover:bg-indigo-50';
     }
 }
 
