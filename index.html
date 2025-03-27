@@ -508,14 +508,98 @@
     <script src="https://unpkg.com/svg2pdf.js/dist/svg2pdf.umd.min.js"></script>
     <script src="src/js/i18n.js"></script>
     <script>
-        // 初始化语言
+        // 全局变量，保存原始select内容
+        window.originalOptions = [];
+        
+        // 保存原始选项
+        function saveOriginalOptions() {
+            const paperTypeSelect = document.getElementById('paper-type');
+            if (paperTypeSelect) {
+                const options = paperTypeSelect.querySelectorAll('option');
+                options.forEach(option => {
+                    window.originalOptions.push({
+                        value: option.value,
+                        text: option.textContent,
+                        i18nKey: option.getAttribute('data-i18n')
+                    });
+                });
+                console.log('已保存原始选项:', window.originalOptions.length);
+            }
+        }
+        
+        // 在页面加载完成后立即执行国际化并直接设置内容
         document.addEventListener('DOMContentLoaded', () => {
+            console.log('DOM已加载');
+            saveOriginalOptions();
+            
             if (typeof initLanguage === 'function') {
+                console.log('执行initLanguage');
                 initLanguage();
             }
+            
+            // 强制直接设置select内容
+            setTimeout(() => {
+                console.log('强制设置下拉选项内容');
+                const paperTypeSelect = document.getElementById('paper-type');
+                if (!paperTypeSelect) {
+                    console.error('找不到paper-type元素');
+                    return;
+                }
+                
+                // 直接设置optgroup标签
+                const optgroups = paperTypeSelect.querySelectorAll('optgroup');
+                optgroups.forEach(optgroup => {
+                    const key = optgroup.getAttribute('data-i18n');
+                    if (key) {
+                        if (window.translations && window.translations.zh) {
+                            try {
+                                // 从translations中获取对应文本
+                                const parts = key.split('.');
+                                let value = window.translations.zh;
+                                for (const part of parts) {
+                                    if (value[part]) {
+                                        value = value[part];
+                                    }
+                                }
+                                if (typeof value === 'string') {
+                                    optgroup.label = value;
+                                    console.log('设置optgroup:', key, '->', value);
+                                }
+                            } catch (e) {
+                                console.error('设置optgroup出错:', e);
+                            }
+                        }
+                    }
+                });
+                
+                // 直接设置option文本
+                paperTypeSelect.querySelectorAll('option').forEach(option => {
+                    const key = option.getAttribute('data-i18n');
+                    if (key) {
+                        if (window.translations && window.translations.zh) {
+                            try {
+                                // 从translations中获取对应文本
+                                const parts = key.split('.');
+                                let value = window.translations.zh;
+                                for (const part of parts) {
+                                    if (value[part]) {
+                                        value = value[part];
+                                    }
+                                }
+                                if (typeof value === 'string') {
+                                    option.textContent = value;
+                                    console.log('设置option:', key, '->', value);
+                                }
+                            } catch (e) {
+                                console.error('设置option出错:', e);
+                            }
+                        }
+                    }
+                });
+            }, 0);
         });
     </script>
+    <!-- 最后加载editor.js，确保i18n操作已完成 -->
     <script src="src/js/editor.js"></script>
-    
 </body>
 </html> 

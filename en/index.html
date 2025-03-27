@@ -17,10 +17,6 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/svg2pdf.js/2.2.1/svg2pdf.umd.min.js"></script>
-    <script type="module">
-        import { applyLanguage } from '../src/js/i18n.js';
-        document.addEventListener('DOMContentLoaded', applyLanguage);
-    </script>
     <style>
         body {
             background-color: #f5f7fb;
@@ -263,9 +259,9 @@
 
                         <!-- Daily Record -->
                         <optgroup label="Daily Record" data-i18n="paperTypes.dailyRecord">
-                            <option value="vintage_note" data-i18n="paperTypes.vintageNote">Vintage Style</option>
-                            <option value="minimal_journal" data-i18n="paperTypes.minimalJournal">Minimal Journal</option>
-                            <option value="children_drawing" data-i18n="paperTypes.childrenDrawing">Children Template</option>
+                            <option value="vintage" data-i18n="paperTypes.vintageNote">Vintage Style</option>
+                            <option value="minimalist_planner" data-i18n="paperTypes.minimalJournal">Minimal Journal</option>
+                            <option value="children_template" data-i18n="paperTypes.childrenDrawing">Children Template</option>
                         </optgroup>
                     </select>
                 </div>
@@ -479,20 +475,114 @@
         <p>&copy; 2025 EasyPaper. All rights reserved.</p>
     </footer>
 
-    <!-- JavaScript -->
-    <script src="../src/js/i18n.js" type="module"></script>
-    <script type="module">
-        // Import language module
-        import { initLanguage, switchLanguage } from '../src/js/i18n.js';
+    <!-- Debug -->
+    <script>
+        console.log('Loading scripts debug info');
+        window.debugI18n = function() {
+            console.log('initLanguage available:', typeof window.initLanguage === 'function');
+            console.log('applyLanguage available:', typeof window.applyLanguage === 'function');
+            console.log('getTranslation available:', typeof window.getTranslation === 'function');
+            console.log('switchLanguage available:', typeof window.switchLanguage === 'function');
+        };
+    </script>
+
+    <!-- JavaScript Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://unpkg.com/svg2pdf.js/dist/svg2pdf.umd.min.js"></script>
+    <script src="../src/js/i18n.js"></script>
+    <script>
+        // Global variable to save original select content
+        window.originalOptions = [];
         
-        // Bind switchLanguage to global scope
-        window.switchLanguage = switchLanguage;
+        // Save original options
+        function saveOriginalOptions() {
+            const paperTypeSelect = document.getElementById('paper-type');
+            if (paperTypeSelect) {
+                const options = paperTypeSelect.querySelectorAll('option');
+                options.forEach(option => {
+                    window.originalOptions.push({
+                        value: option.value,
+                        text: option.textContent,
+                        i18nKey: option.getAttribute('data-i18n')
+                    });
+                });
+                console.log('Original options saved:', window.originalOptions.length);
+            }
+        }
         
-        // Initialize language
+        // Run internationalization immediately after DOM loads
         document.addEventListener('DOMContentLoaded', () => {
-            initLanguage();
+            console.log('DOM loaded');
+            saveOriginalOptions();
+            
+            if (typeof applyLanguage === 'function') {
+                console.log('Running applyLanguage');
+                applyLanguage();
+            }
+            
+            // Force direct setting of select content
+            setTimeout(() => {
+                console.log('Force setting dropdown options');
+                const paperTypeSelect = document.getElementById('paper-type');
+                if (!paperTypeSelect) {
+                    console.error('Cannot find paper-type element');
+                    return;
+                }
+                
+                // Directly set optgroup labels
+                const optgroups = paperTypeSelect.querySelectorAll('optgroup');
+                optgroups.forEach(optgroup => {
+                    const key = optgroup.getAttribute('data-i18n');
+                    if (key) {
+                        if (window.translations && window.translations.en) {
+                            try {
+                                // Get corresponding text from translations
+                                const parts = key.split('.');
+                                let value = window.translations.en;
+                                for (const part of parts) {
+                                    if (value[part]) {
+                                        value = value[part];
+                                    }
+                                }
+                                if (typeof value === 'string') {
+                                    optgroup.label = value;
+                                    console.log('Set optgroup:', key, '->', value);
+                                }
+                            } catch (e) {
+                                console.error('Error setting optgroup:', e);
+                            }
+                        }
+                    }
+                });
+                
+                // Directly set option text
+                paperTypeSelect.querySelectorAll('option').forEach(option => {
+                    const key = option.getAttribute('data-i18n');
+                    if (key) {
+                        if (window.translations && window.translations.en) {
+                            try {
+                                // Get corresponding text from translations
+                                const parts = key.split('.');
+                                let value = window.translations.en;
+                                for (const part of parts) {
+                                    if (value[part]) {
+                                        value = value[part];
+                                    }
+                                }
+                                if (typeof value === 'string') {
+                                    option.textContent = value;
+                                    console.log('Set option:', key, '->', value);
+                                }
+                            } catch (e) {
+                                console.error('Error setting option:', e);
+                            }
+                        }
+                    }
+                });
+            }, 0);
         });
     </script>
+    <!-- Load editor.js last to ensure i18n operations are completed -->
     <script src="../src/js/editor.js"></script>
 </body>
 </html> 

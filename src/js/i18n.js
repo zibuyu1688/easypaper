@@ -272,7 +272,14 @@ async function redirectBasedOnLanguage() {
 
 // 获取当前语言
 function getCurrentLang() {
-    return localStorage.getItem('preferred_lang') || 'en';
+    // 检查URL路径，如果在英文目录下，强制使用英文
+    const currentPath = window.location.pathname;
+    if (currentPath.includes('/en/')) {
+        return 'en';
+    }
+    
+    // 否则按用户偏好设置或默认为中文
+    return localStorage.getItem('preferred_lang') || 'zh';
 }
 
 // 获取英文页面对应路径
@@ -322,12 +329,31 @@ function applyLanguage() {
         const translation = getTranslation(key, lang);
         if (translation) {
             element.textContent = translation;
+            
+            // 如果是select中的option元素，同时更新value
+            if (element.tagName === 'OPTION' && element.parentNode.tagName === 'SELECT') {
+                // 更新option的文本内容
+                element.textContent = translation;
+            }
+        }
+    });
+    
+    // 特别处理select元素中的optgroup和option
+    document.querySelectorAll('optgroup[data-i18n], option[data-i18n]').forEach(element => {
+        const key = element.getAttribute('data-i18n');
+        const translation = getTranslation(key, lang);
+        if (translation) {
+            if (element.tagName === 'OPTGROUP') {
+                element.label = translation;
+            } else if (element.tagName === 'OPTION') {
+                element.textContent = translation;
+            }
         }
     });
     
     // 更新语言切换按钮样式
-    const zhButton = document.querySelector('button[onclick="switchLanguage(\'zh\')"]');
-    const enButton = document.querySelector('button[onclick="switchLanguage(\'en\')"]');
+    const zhButton = document.querySelector('button[onclick="location.href=\'../index.html\'"]');
+    const enButton = document.querySelector('button[onclick="location.href=\'index.html\'"]');
     
     if (zhButton && enButton) {
         if (lang === 'zh') {
@@ -398,5 +424,9 @@ function initLanguage() {
     redirectBasedOnLanguage();
 }
 
-// 导出函数
-export { applyLanguage, getTranslation, initLanguage, switchLanguage }; 
+// 使函数全局可用
+window.applyLanguage = applyLanguage;
+window.getTranslation = getTranslation;
+window.initLanguage = initLanguage;
+window.switchLanguage = switchLanguage;
+window.translations = translations; // 将翻译对象暴露到全局 
