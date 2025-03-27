@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>使用条款 - 一页纸 EasyPaper</title>
+    <!-- CDN资源 -->
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <script src="./src/js/i18n.js" type="module"></script>
+    <script type="module">
+        // Import language module
+        import { initLanguage, switchLanguage } from './src/js/i18n.js';
+        
+        // Bind switchLanguage to global scope
+        window.switchLanguage = switchLanguage;
+        
+        // Initialize language
+        document.addEventListener('DOMContentLoaded', () => {
+            initLanguage();
+        });
+    </script>
+    <style>
+        body {
+            background-color: #f5f7fb;
+            font-family: "SimHei", "黑体", sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        .header {
+            background: linear-gradient(135deg, #4e54c8 0%, #8f94fb 100%);
+            color: white;
+        }
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #6b7280;
+            font-size: 0.9rem;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+    <!-- 页头 -->
+    <header class="header p-4">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i class="fas fa-file-alt text-white text-2xl"></i>
+                <h1 class="text-xl font-bold" data-i18n="title">一页纸 EasyPaper</h1>
+            </div>
+            <nav class="flex items-center space-x-6">
+                <a href="index.html" class="text-white hover:text-gray-100" data-i18n="nav.home">首页</a>
+                <a href="templates.html" class="text-white hover:text-gray-100" data-i18n="nav.templates">模板库</a>
+                <a href="guide.html" class="text-white hover:text-gray-100" data-i18n="nav.guide">使用指南</a>
+                <div class="flex space-x-2 ml-4">
+                    <button id="lang-zh" class="px-3 py-1 rounded-md text-sm font-medium bg-indigo-600 text-white hover:bg-indigo-700">中文</button>
+                    <button id="lang-en" class="px-3 py-1 rounded-md text-sm font-medium bg-white text-indigo-600 hover:bg-indigo-50">English</button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 主要内容 -->
+    <div class="max-w-4xl mx-auto p-8 bg-white mt-8 shadow-md rounded-lg">
+        <h1 class="text-3xl font-bold mb-4 text-center text-indigo-700">使用条款</h1>
+        
+        <p class="mb-6 text-right text-gray-500 text-sm">最后更新日期：2025年03月27日</p>
+        
+        <div class="space-y-6">
+            <section class="bg-gray-50 p-6 rounded-lg">
+                <h2 class="text-xl font-semibold mb-3 text-indigo-600 border-b pb-2">
+                    <i class="fas fa-check-circle mr-2"></i>1. 接受条款
+                </h2>
+                <p class="text-gray-700 leading-relaxed">欢迎使用一页纸 EasyPaper（"我们"，"本网站"，"平台"）。通过访问或使用我们的网站和服务，您同意受这些使用条款的约束。如果您不同意这些条款的任何部分，请不要使用我们的网站和服务。</p>
+            </section>
+            
+            <section class="bg-gray-50 p-6 rounded-lg">
+                <h2 class="text-xl font-semibold mb-3 text-indigo-600 border-b pb-2">
+                    <i class="fas fa-cube mr-2"></i>2. 服务描述
+                </h2>
+                <p class="text-gray-700 leading-relaxed">一页纸 EasyPaper提供在线纸张模板生成服务，允许用户自定义和下载各类纸张模板。我们保留随时修改、暂停或终止部分或全部服务的权利，恕不另行通知。</p>
+            </section>
+            
+            <section class="bg-gray-50 p-6 rounded-lg">
+                <h2 class="text-xl font-semibold mb-3 text-indigo-600 border-b pb-2">
+                    <i class="fas fa-user-circle mr-2"></i>3. 用户账户
+                </h2>
+                <p class="text-gray-700 leading-relaxed">某些功能可能需要创建用户账户。您负责维护您的账户信息的保密性，并对您账户下发生的所有活动负全责。您同意立即通知我们任何未经授权使用您账户的情况。我们保留拒绝服务、终止账户或更改资格条件的权利。</p>
+            </section>
+            
+            <section class="bg-gray-50 p-6 rounded-lg">
+                <h2 class="text-xl font-semibold mb-3 text-indigo-600 border-b pb-2">
+                    <i class="fas fa-user-friends mr-2"></i>4. 用户行为
+                </h2>
+                <p class="text-gray-700 mb-3">您同意：</p>
+                <ul class="list-disc ml-6 space-y-2 text-gray-700">
+                    <li>遵守所有适用的法律和法规</li>
+                    <li>不从事可能损害我们系统或安全的活动</li>
+                    <li>不使用我们的服务进行任何非法或未经授权的目的</li>
+                    <li>不传播恶意软件或有害内容</li>
+                </ul>
+            </section>
+            
+            <section class="bg-gray-50 p-6 rounded-lg">
+                <h2 class="text-xl font-semibold mb-3 text-indigo-600 border-b pb-2">
+                    <i class="fas fa-copyright mr-2"></i>5. 知识产权
+                </h2>
+                <p class="text-gray-700 leading-relaxed">本网站及其内容，包括但不限于文本、图形、徽标、图标、图像和软件，均为一页纸 EasyPaper及其许可方的财产，受版权和其他知识产权法律保护。</p>
+                <p class="mt-3 text-gray-700 leading-relaxed">我们授予您有限的、非排他性的、不可转让的许可，允许您使用我们的纸张模板进行个人或教育用途。未经我们明确书面许可，您不得复制、修改、创建衍生作品、分发或出售我们网站的任何部分或内容。</p>
+            </section>
+            
+            <section class="bg-gray-50 p-6 rounded-lg">
+                <h2 class="text-xl font-semibold mb-3 text-indigo-600 border-b pb-2">
+                    <i class="fas fa-exclamation-circle mr-2"></i>6. 免责声明
+                </h2>
+                <p class="text-gray-700 leading-relaxed">我们的服务按"现状"和"可用"的基础提供，没有任何形式的保证。在适用法律允许的最大范围内，我们不作任何明示或暗示的保证，包括但不限于适销性、适用于特定目的和非侵权的暗示保证。</p>
+                <p class="mt-3 text-gray-700 leading-relaxed">我们不保证服务将不间断、及时、安全或无错误，或者缺陷将被纠正。您使用从本网站获取的任何信息或内容的风险由您自己承担。</p>
+            </section>
+            
+            <section class="bg-gray-50 p-6 rounded-lg">
+                <h2 class="text-xl font-semibold mb-3 text-indigo-600 border-b pb-2">
+                    <i class="fas fa-ban mr-2"></i>7. 责任限制
+                </h2>
+                <p class="text-gray-700 leading-relaxed">在任何情况下，一页纸 EasyPaper或其供应商均不对任何直接、间接、偶然、特殊、后果性或惩罚性损害负责，包括但不限于利润损失、数据损失、替代品或服务的采购成本，无论是基于保证、合同、侵权（包括过失）、产品责任或任何其他法律理论，即使已被告知此类损害的可能性。</p>
+                <p class="mt-3 text-gray-700 leading-relaxed">在适用法律不允许排除或限制责任的情况下，我们的责任将限制在法律允许的最大范围内。</p>
+            </section>
+            
+            <section class="bg-gray-50 p-6 rounded-lg">
+                <h2 class="text-xl font-semibold mb-3 text-indigo-600 border-b pb-2">
+                    <i class="fas fa-handshake mr-2"></i>8. 赔偿
+                </h2>
+                <p class="text-gray-700 leading-relaxed">您同意赔偿、保护并使一页纸 EasyPaper及其合作伙伴、员工免受因您使用我们的服务、违反这些条款或侵犯任何第三方权利而产生的任何索赔、责任、损害、损失和费用（包括合理的律师费）。</p>
+            </section>
+            
+            <section class="bg-gray-50 p-6 rounded-lg">
+                <h2 class="text-xl font-semibold mb-3 text-indigo-600 border-b pb-2">
+                    <i class="fas fa-edit mr-2"></i>9. 条款修改
+                </h2>
+                <p class="text-gray-700 leading-relaxed">我们保留随时修改这些条款的权利。修改后的条款将在网站上发布时生效。您继续使用我们的服务表示您接受修订后的条款。</p>
+            </section>
+            
+            <section class="bg-gray-50 p-6 rounded-lg">
+                <h2 class="text-xl font-semibold mb-3 text-indigo-600 border-b pb-2">
+                    <i class="fas fa-gavel mr-2"></i>10. 适用法律
+                </h2>
+                <p class="text-gray-700 leading-relaxed">这些条款受中华人民共和国法律管辖并按其解释，不考虑法律冲突原则。</p>
+            </section>
+            
+            <section class="bg-gray-50 p-6 rounded-lg">
+                <h2 class="text-xl font-semibold mb-3 text-indigo-600 border-b pb-2">
+                    <i class="fas fa-envelope mr-2"></i>11. 联系我们
+                </h2>
+                <p class="text-gray-700">如果您对这些使用条款有任何疑问或顾虑，请联系我们：</p>
+                <p class="mt-3 text-indigo-600 font-medium">电子邮件：<a href="mailto:support@easypaper.me" class="text-blue-500 hover:underline">support@easypaper.me</a></p>
+            </section>
+        </div>
+    </div>
+
+    <!-- 新的页脚区域 -->
+    <div class="max-w-7xl mx-auto px-4 py-8">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div>
+                <h3 class="text-lg font-medium text-gray-800 mb-4 flex items-center">
+                    <i class="fas fa-paper-plane mr-2 text-blue-500"></i>一页纸 EasyPaper
+                </h3>
+                <p class="text-gray-600">为您提供精美的自定义打印纸张，满足您的每一个创作需求。</p>
+            </div>
+            <div>
+                <h3 class="text-lg font-medium text-gray-800 mb-4 flex items-center">
+                    <i class="fas fa-envelope mr-2 text-purple-500"></i>联系我们
+                </h3>
+                <p class="text-gray-600">邮箱: 
+                    <a href="mailto:support@easypaper.me" class="text-blue-500 hover:underline flex items-center inline-flex">
+                        <i class="fas fa-at mr-1 text-green-500"></i>support@easypaper.me
+                    </a>
+                </p>
+                <div class="mt-2 flex space-x-4 text-sm text-gray-600">
+                    <a class="text-blue-500 hover:underline" href="https://www.easypaper.com/privacy">隐私政策</a>
+                    <span>|</span>
+                    <a class="text-blue-500 hover:underline" href="https://www.easypaper.com/privacy/terms">使用条款</a>
+                </div>
+            </div>
+            <div>
+                <h3 class="text-lg font-medium text-gray-800 mb-4 flex items-center">
+                    <i class="fas fa-link mr-2 text-pink-500"></i>其他产品
+                </h3>
+                <ul class="space-y-2">
+                    <li>
+                        <a href="https://www.aitool365.com/" target="_blank" rel="noopener noreferrer" class="text-blue-500 hover:underline flex items-center">
+                            <i class="fas fa-bolt mr-2 text-purple-500"></i>电商人AI导航
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚区域 -->
+    <footer class="footer">
+        <p class="text-center text-gray-500 text-sm">&copy; 2025 一页纸 EasyPaper. 保留所有权利。</p>
+    </footer>
+
+    <!-- JavaScript 脚本 -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 添加语言切换按钮的事件监听器
+            const zhButton = document.getElementById('lang-zh');
+            const enButton = document.getElementById('lang-en');
+            
+            if (zhButton) {
+                zhButton.addEventListener('click', function() {
+                    window.location.href = 'terms.html';
+                });
+            }
+            
+            if (enButton) {
+                enButton.addEventListener('click', function() {
+                    window.location.href = 'en/terms.html';
+                });
+            }
+        });
+    </script>
+</body>
+</html> 
