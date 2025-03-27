@@ -338,7 +338,8 @@ function applyLanguage(lang = getCurrentLang()) {
             element.textContent = translation;
             
             // 如果是select中的option元素，同时更新value
-            if (element.tagName === 'OPTION' && element.parentNode.tagName === 'SELECT') {
+            if (element && element.tagName && element.tagName === 'OPTION' && 
+                element.parentNode && element.parentNode.tagName === 'SELECT') {
                 // 更新option的文本内容
                 element.textContent = translation;
             }
@@ -347,8 +348,12 @@ function applyLanguage(lang = getCurrentLang()) {
     
     // 特别处理select元素中的optgroup和option - 改进版本
     document.querySelectorAll('select').forEach(selectElement => {
+        if (!selectElement) return;
+        
         // 处理optgroup
         selectElement.querySelectorAll('optgroup[data-i18n]').forEach(optgroup => {
+            if (!optgroup) return;
+            
             const key = optgroup.getAttribute('data-i18n');
             const translation = getTranslation(key, lang);
             if (translation) {
@@ -359,6 +364,8 @@ function applyLanguage(lang = getCurrentLang()) {
         
         // 处理option
         selectElement.querySelectorAll('option[data-i18n]').forEach(option => {
+            if (!option) return;
+            
             const key = option.getAttribute('data-i18n');
             const translation = getTranslation(key, lang);
             if (translation) {
@@ -369,8 +376,8 @@ function applyLanguage(lang = getCurrentLang()) {
     });
     
     // 更新语言切换按钮样式
-    const zhButton = document.querySelector('button[onclick="location.href=\'index.html\'"]');
-    const enButton = document.querySelector('button[onclick="location.href=\'en/index.html\'"]');
+    const zhButton = document.getElementById('lang-zh');
+    const enButton = document.getElementById('lang-en');
     
     if (zhButton && enButton) {
         if (lang === 'zh') {
@@ -384,10 +391,17 @@ function applyLanguage(lang = getCurrentLang()) {
         }
     }
     
-    // 为英文版本处理语言切换按钮
-    const zhButtonEn = document.querySelector('button[onclick="location.href=\'../index.html\'"]');
-    if (zhButtonEn && lang === 'en') {
-        zhButtonEn.className = 'px-3 py-1 rounded-md text-sm font-medium bg-white text-indigo-600 hover:bg-indigo-50';
+    // 确保语言切换按钮已绑定事件
+    if (zhButton && !zhButton.hasAttribute('onclick')) {
+        zhButton.onclick = function() {
+            switchLanguage('zh');
+        };
+    }
+    
+    if (enButton && !enButton.hasAttribute('onclick')) {
+        enButton.onclick = function() {
+            switchLanguage('en');
+        };
     }
 }
 
@@ -448,8 +462,16 @@ function getTranslation(key, lang = getCurrentLang()) {
 
 // 初始化语言设置
 function initLanguage() {
-    // 首先应用当前语言设置
-    applyLanguage();
+    // 添加小延迟确保DOM已完全加载
+    setTimeout(() => {
+        try {
+            // 首先应用当前语言设置
+            applyLanguage();
+            console.log('语言初始化完成');
+        } catch (error) {
+            console.error('语言初始化出错:', error);
+        }
+    }, 100);
     
     // 不再调用自动重定向功能
     // redirectBasedOnLanguage();
