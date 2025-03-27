@@ -56,6 +56,7 @@ const translations = {
         },
         buttons: {
             exportPDF: "导出PDF",
+            exportPNG: "导出PNG",
             print: "打印",
             switchLang: "切换到英文"
         },
@@ -172,6 +173,7 @@ const translations = {
         },
         buttons: {
             exportPDF: "Export PDF",
+            exportPNG: "Export PNG",
             print: "Print",
             switchLang: "Switch to Chinese"
         },

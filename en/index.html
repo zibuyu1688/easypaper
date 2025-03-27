@@ -171,23 +171,129 @@
         }
         
         .download-btn {
-            display: block;
+            display: flex;
             width: 100%;
-            background-color: #4f46e5;
+            align-items: center;
+            justify-content: center;
             color: white;
             border: none;
-            border-radius: 5px;
+            border-radius: 8px;
             padding: 12px;
             font-size: 1rem;
-            font-weight: bold;
+            font-weight: 600;
             cursor: pointer;
-            transition: all 0.2s;
+            transition: all 0.3s ease;
             margin-top: 20px;
             text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 5px 8px rgba(0, 0, 0, 0.2);
+            -webkit-tap-highlight-color: transparent;
         }
         
         .download-btn:hover {
-            background-color: #4338ca;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .download-btn:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Ripple effect */
+        [data-animation="ripple"] {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        [data-animation="ripple"]::after {
+            content: "";
+            display: block;
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            background-image: radial-gradient(circle, #fff 10%, transparent 10.01%);
+            background-repeat: no-repeat;
+            background-position: 50%;
+            transform: scale(10, 10);
+            opacity: 0;
+            transition: transform .5s, opacity 1s;
+        }
+        
+        [data-animation="ripple"]:active::after {
+            transform: scale(0, 0);
+            opacity: .3;
+            transition: 0s;
+        }
+        
+        /* PDF button styling - rainbow gradient */
+        #export-pdf {
+            background: linear-gradient(135deg, #FF9A8B 0%, #FF6A88 55%, #FF99AC 100%);
+        }
+        
+        #export-pdf:hover {
+            background: linear-gradient(135deg, #FF6A88 0%, #FF99AC 55%, #FF9A8B 100%);
+        }
+        
+        /* PNG button styling - ocean gradient */
+        #export-png {
+            background: linear-gradient(135deg, #2AFADF 0%, #4C83FF 55%, #8A61FF 100%);
+        }
+        
+        #export-png:hover {
+            background: linear-gradient(135deg, #4C83FF 0%, #8A61FF 55%, #2AFADF 100%);
+        }
+        
+        /* Print button styling - forest gradient */
+        #print-paper {
+            background: linear-gradient(135deg, #43E97B 0%, #38F9D7 55%, #1DBDE6 100%);
+        }
+        
+        #print-paper:hover {
+            background: linear-gradient(135deg, #38F9D7 0%, #1DBDE6 55%, #43E97B 100%);
+        }
+        
+        /* Paper type quick selection buttons */
+        .paper-type-btn {
+            transition: all 0.3s ease;
+            border: none;
+            font-weight: 500;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .paper-type-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.12);
+        }
+        
+        /* Lined paper button */
+        .paper-type-btn[data-type="lined"] {
+            background: linear-gradient(135deg, #90CAF9 0%, #64B5F6 100%);
+            color: #fff;
+        }
+        
+        /* Grid paper button */
+        .paper-type-btn[data-type="grid"] {
+            background: linear-gradient(135deg, #81C784 0%, #4CAF50 100%);
+            color: #fff;
+        }
+        
+        /* Dot grid button */
+        .paper-type-btn[data-type="dot"] {
+            background: linear-gradient(135deg, #CE93D8 0%, #AB47BC 100%);
+            color: #fff;
+        }
+        
+        /* Blank paper button */
+        .paper-type-btn[data-type="blank"] {
+            background: linear-gradient(135deg, #EEEEEE 0%, #BDBDBD 100%);
+            color: #424242;
         }
     </style>
 </head>
@@ -279,18 +385,18 @@
                     </select>
                 </div>
                 
-                <!-- Quick Paper Type Buttons -->
+                <!-- Paper Type Quick Selection Buttons -->
                 <div class="grid grid-cols-2 gap-2 mt-2">
-                    <button type="button" class="paper-type-btn bg-blue-100 text-blue-700 px-3 py-2 rounded text-sm flex items-center justify-center" data-type="lined">
+                    <button type="button" class="paper-type-btn px-3 py-2 rounded text-sm flex items-center justify-center" data-type="lined" data-animation="ripple">
                         <i class="fas fa-minus mr-1"></i><span data-i18n="paperTypes.lined">Lined Paper</span>
                     </button>
-                    <button type="button" class="paper-type-btn bg-green-100 text-green-700 px-3 py-2 rounded text-sm flex items-center justify-center" data-type="grid">
+                    <button type="button" class="paper-type-btn px-3 py-2 rounded text-sm flex items-center justify-center" data-type="grid" data-animation="ripple">
                         <i class="fas fa-th mr-1"></i><span data-i18n="paperTypes.grid">Grid Paper</span>
                     </button>
-                    <button type="button" class="paper-type-btn bg-purple-100 text-purple-700 px-3 py-2 rounded text-sm flex items-center justify-center" data-type="dot">
+                    <button type="button" class="paper-type-btn px-3 py-2 rounded text-sm flex items-center justify-center" data-type="dot" data-animation="ripple">
                         <i class="fas fa-braille mr-1"></i><span data-i18n="paperTypes.dot">Dot Grid</span>
                     </button>
-                    <button type="button" class="paper-type-btn bg-gray-100 text-gray-700 px-3 py-2 rounded text-sm flex items-center justify-center" data-type="blank">
+                    <button type="button" class="paper-type-btn px-3 py-2 rounded text-sm flex items-center justify-center" data-type="blank" data-animation="ripple">
                         <i class="far fa-square mr-1"></i><span data-i18n="paperTypes.blank">Blank Paper</span>
                     </button>
                 </div>
@@ -424,12 +530,16 @@
                 
                 <!-- Export Buttons -->
                 <div class="control-group">
-                    <div class="grid grid-cols-2 gap-4">
-                        <button type="button" id="export-pdf" class="download-btn">
+                    <div class="grid grid-cols-3 gap-3">
+                        <button type="button" id="export-pdf" class="download-btn" data-animation="ripple">
                             <i class="fas fa-file-pdf mr-2"></i>
                             <span data-i18n="buttons.exportPDF">Export PDF</span>
                         </button>
-                        <button type="button" id="print-paper" class="download-btn bg-green-600 hover:bg-green-700">
+                        <button type="button" id="export-png" class="download-btn" data-animation="ripple">
+                            <i class="fas fa-file-image mr-2"></i>
+                            <span data-i18n="buttons.exportPNG">Export PNG</span>
+                        </button>
+                        <button type="button" id="print-paper" class="download-btn" data-animation="ripple">
                             <i class="fas fa-print mr-2"></i>
                             <span data-i18n="buttons.print">Print</span>
                         </button>
@@ -475,7 +585,7 @@
             <h3 class="font-medium text-amber-700 mb-2 flex items-center">
                 <i class="fas fa-envelope mr-2"></i>Contact Us
             </h3>
-            <p class="text-gray-700">For any questions, suggestions, or custom requirements, please contact us at:
+            <p class="text-gray-700">If you have any questions, suggestions, or custom requirements, please contact us:
                 <a href="mailto:support@easypaper.me" class="text-blue-500 hover:underline ml-1 inline-flex items-center">
                     <i class="fas fa-at mr-1"></i>support@easypaper.me
                 </a>
@@ -483,9 +593,48 @@
         </div>
     </div>
 
+    <!-- New Footer Section -->
+    <div class="max-w-7xl mx-auto px-4 py-8">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div>
+                <h3 class="text-lg font-medium text-gray-800 mb-4 flex items-center">
+                    <i class="fas fa-paper-plane mr-2 text-blue-500"></i>EasyPaper
+                </h3>
+                <p class="text-gray-600">Providing beautiful customized printing paper to meet all your creative needs.</p>
+            </div>
+            <div>
+                <h3 class="text-lg font-medium text-gray-800 mb-4 flex items-center">
+                    <i class="fas fa-envelope mr-2 text-purple-500"></i>Contact Us
+                </h3>
+                <p class="text-gray-600">Email: 
+                    <a href="mailto:support@easypaper.me" class="text-blue-500 hover:underline flex items-center inline-flex">
+                        <i class="fas fa-at mr-1 text-green-500"></i>support@easypaper.me
+                    </a>
+                </p>
+                <div class="mt-2 flex space-x-4 text-sm text-gray-600">
+                    <a class="text-blue-500 hover:underline" href="https://www.easypaper.com/privacy">Privacy Policy</a>
+                    <span>|</span>
+                    <a class="text-blue-500 hover:underline" href="https://www.easypaper.com/privacy/terms">Terms of Use</a>
+                </div>
+            </div>
+            <div>
+                <h3 class="text-lg font-medium text-gray-800 mb-4 flex items-center">
+                    <i class="fas fa-link mr-2 text-pink-500"></i>Other Products
+                </h3>
+                <ul class="space-y-2">
+                    <li>
+                        <a href="https://www.aitool365.com/" target="_blank" rel="noopener noreferrer" class="text-blue-500 hover:underline flex items-center">
+                            <i class="fas fa-bolt mr-2 text-purple-500"></i>E-commerce AI Tools
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
     <!-- Footer -->
     <footer class="footer max-w-6xl mx-auto">
-        <p>&copy; 2025 EasyPaper. All rights reserved.</p>
+        <p class="text-center text-gray-500 text-sm">&copy; 2025 EasyPaper. All rights reserved.</p>
     </footer>
 
     <!-- JavaScript Scripts - Correct loading order -->
