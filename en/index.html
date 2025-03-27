@@ -31,23 +31,10 @@
         });
     </script>
     <style>
-        :root {
-            --COEmY: #333333; /* Default text color */
-        }
-        
         body {
             background-color: #f5f7fb;
-            font-family: "Roboto", "Noto Sans SC", Arial, sans-serif;
-            color: var(--COEmY);
-            margin: 0;
-            padding: 0;
+            font-family: "Arial", sans-serif;
         }
-        
-        input, button, select, textarea {
-            font-family: "Roboto", "Noto Sans SC", Arial, sans-serif;
-            color: var(--COEmY);
-        }
-        
         .header {
             background: linear-gradient(135deg, #4e54c8 0%, #8f94fb 100%);
             color: white;
@@ -258,13 +245,6 @@
         #print-paper:hover {
             background: linear-gradient(135deg, #38F9D7 0%, #1DBDE6 55%, #43E97B 100%);
         }
-        
-        /* 确保logo图片的透明背景正确显示 */
-        .logo-image {
-            height: 40px;
-            object-fit: contain;
-            background-color: transparent;
-        }
     </style>
 </head>
 <body>
@@ -272,7 +252,7 @@
     <header class="header p-4">
         <div class="container mx-auto flex justify-between items-center">
             <div class="flex items-center space-x-2">
-                <img src="../assets/images/logo.svg" alt="EasyPaper Logo" class="logo-image">
+                <i class="fas fa-file-alt text-white text-2xl"></i>
                 <h1 class="text-xl font-bold" data-i18n="title">EasyPaper</h1>
             </div>
             <nav class="flex items-center space-x-6">
@@ -564,44 +544,8 @@
     </div>
 
     <!-- Footer -->
-    <footer class="bg-gray-100 border-t border-gray-200 mt-8">
-        <div class="max-w-7xl mx-auto px-4 py-8">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <div>
-                    <h3 class="text-lg font-medium text-gray-800 mb-4 flex items-center">
-                        <i class="fas fa-paper-plane mr-2 text-blue-500"></i>EasyPaper
-                    </h3>
-                    <p class="text-gray-600">Providing beautiful custom printable papers for all your creative needs.</p>
-                </div>
-                <div>
-                    <h3 class="text-lg font-medium text-gray-800 mb-4 flex items-center">
-                        <i class="fas fa-envelope mr-2 text-purple-500"></i>Contact Us
-                    </h3>
-                    <p class="text-gray-600">Email: 
-                        <a href="mailto:support@easypaper.me" class="text-blue-500 hover:underline flex items-center inline-flex">
-                            <i class="fas fa-at mr-1 text-green-500"></i>support@easypaper.me
-                        </a>
-                    </p>
-                    <div class="mt-2 flex space-x-4 text-sm text-gray-600">
-                        <a class="text-blue-500 hover:underline" href="privacy.html">Privacy Policy</a>
-                        <span>|</span>
-                        <a class="text-blue-500 hover:underline" href="terms.html">Terms of Use</a>
-                    </div>
-                </div>
-                <div>
-                    <h3 class="text-lg font-medium text-gray-800 mb-4 flex items-center">
-                        <i class="fas fa-link mr-2 text-pink-500"></i>Other Products
-                    </h3>
-                    <ul class="space-y-2">
-                        <li>
-                            <a href="https://www.aitool365.com/" target="_blank" rel="noopener noreferrer" class="text-blue-500 hover:underline flex items-center">
-                                <i class="fas fa-bolt mr-2 text-purple-500"></i>AI Tools for E-commerce
-                            </a>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </div>
+    <footer class="footer max-w-6xl mx-auto">
+        <p>&copy; 2025 EasyPaper. All rights reserved.</p>
     </footer>
 
     <!-- JavaScript Scripts - Correct loading order -->
@@ -1062,7 +1006,7 @@
     <script src="../src/js/editor.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function() {
-            // Add event listeners for language switch buttons
+            // 添加语言切换按钮的事件监听器
             const zhButton = document.getElementById('lang-zh');
             const enButton = document.getElementById('lang-en');
             

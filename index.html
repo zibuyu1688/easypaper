@@ -78,23 +78,13 @@
         }
     </script>
     <style>
-        :root {
-            --COEmY: #333333; /* 默认文本颜色 */
-        }
-        
+        /* 添加基础样式以防止资源加载失败时页面完全不可用 */
         body {
             background-color: #f5f7fb;
-            font-family: "Roboto", "Noto Sans SC", "思源黑体", Arial, sans-serif;
-            color: var(--COEmY);
+            font-family: "SimHei", "黑体", sans-serif;
             margin: 0;
             padding: 0;
         }
-        
-        input, button, select, textarea {
-            font-family: "Roboto", "Noto Sans SC", "思源黑体", Arial, sans-serif;
-            color: var(--COEmY);
-        }
-        
         .header {
             background: linear-gradient(135deg, #4e54c8 0%, #8f94fb 100%);
             color: white;
@@ -305,13 +295,6 @@
         #print-paper:hover {
             background: linear-gradient(135deg, #38F9D7 0%, #1DBDE6 55%, #43E97B 100%);
         }
-
-        /* 确保logo图片的透明背景正确显示 */
-        .logo-image {
-            height: 40px;
-            object-fit: contain;
-            background-color: transparent;
-        }
     </style>
 </head>
 <body>
@@ -319,8 +302,8 @@
     <header class="header p-4">
         <div class="container mx-auto flex justify-between items-center">
             <div class="flex items-center space-x-2">
-                <img src="assets/images/logo.svg" alt="EasyPaper Logo" class="logo-image">
-                <h1 class="text-xl font-bold" data-i18n="title">一页纸</h1>
+                <i class="fas fa-file-alt text-white text-2xl"></i>
+                <h1 class="text-xl font-bold" data-i18n="title">一页纸 EasyPaper</h1>
             </div>
             <nav class="flex items-center space-x-6">
                 <a href="index.html" class="text-white hover:text-gray-100" data-i18n="nav.home">首页</a>
@@ -624,45 +607,9 @@
         </div>
     </div>
 
-    <!-- 页脚 -->
-    <footer class="bg-gray-100 border-t border-gray-200 mt-8">
-        <div class="max-w-7xl mx-auto px-4 py-8">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <div>
-                    <h3 class="text-lg font-medium text-gray-800 mb-4 flex items-center">
-                        <i class="fas fa-paper-plane mr-2 text-blue-500"></i>一页纸 EasyPaper
-                    </h3>
-                    <p class="text-gray-600">为您提供精美的自定义打印纸张，满足您的每一个创作需求。</p>
-                </div>
-                <div>
-                    <h3 class="text-lg font-medium text-gray-800 mb-4 flex items-center">
-                        <i class="fas fa-envelope mr-2 text-purple-500"></i>联系我们
-                    </h3>
-                    <p class="text-gray-600">邮箱: 
-                        <a href="mailto:support@easypaper.me" class="text-blue-500 hover:underline flex items-center inline-flex">
-                            <i class="fas fa-at mr-1 text-green-500"></i>support@easypaper.me
-                        </a>
-                    </p>
-                    <div class="mt-2 flex space-x-4 text-sm text-gray-600">
-                        <a class="text-blue-500 hover:underline" href="privacy.html">隐私政策</a>
-                        <span>|</span>
-                        <a class="text-blue-500 hover:underline" href="terms.html">使用条款</a>
-                    </div>
-                </div>
-                <div>
-                    <h3 class="text-lg font-medium text-gray-800 mb-4 flex items-center">
-                        <i class="fas fa-link mr-2 text-pink-500"></i>其他产品
-                    </h3>
-                    <ul class="space-y-2">
-                        <li>
-                            <a href="https://www.aitool365.com/" target="_blank" rel="noopener noreferrer" class="text-blue-500 hover:underline flex items-center">
-                                <i class="fas fa-bolt mr-2 text-purple-500"></i>电商人AI导航
-                            </a>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </div>
+    <!-- 页脚区域 -->
+    <footer class="footer">
+        <p>&copy; 2025 一页纸Easypaper. 保留所有权利。</p>
     </footer>
 
     <!-- JavaScript 脚本 -->
