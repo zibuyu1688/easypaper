@@ -29,10 +29,23 @@
         });
     </script>
     <style>
+        :root {
+            --COEmY: #333333; /* 默认文本颜色 */
+        }
+        
         body {
             background-color: #f5f7fb;
-            font-family: "SimHei", "黑体", sans-serif;
+            font-family: "Roboto", "Noto Sans SC", "思源黑体", Arial, sans-serif;
+            color: var(--COEmY);
+            margin: 0;
+            padding: 0;
         }
+        
+        input, button, select, textarea {
+            font-family: "Roboto", "Noto Sans SC", "思源黑体", Arial, sans-serif;
+            color: var(--COEmY);
+        }
+        
         .template-card {
             background: white;
             border-radius: 12px;
@@ -63,6 +76,12 @@
         .icon-pink { color: #ec4899; }
         .icon-indigo { color: #6366f1; }
         .icon-cyan { color: #06b6d4; }
+        /* 确保logo图片的透明背景正确显示 */
+        .logo-image {
+            height: 40px;
+            object-fit: contain;
+            background-color: transparent;
+        }
     </style>
 </head>
 <body>
@@ -70,8 +89,9 @@
     <header class="header p-4">
         <div class="container mx-auto flex justify-between items-center">
             <div class="flex items-center space-x-2">
-                <i class="fas fa-file-alt text-white text-2xl"></i>
-                <h1 class="text-xl font-bold" data-i18n="title">PaperMe</h1>
+                <!-- 使用SVG logo图片 -->
+                <img src="assets/images/logo.svg" alt="EasyPaper Logo" class="logo-image">
+                <h1 class="text-xl font-bold" data-i18n="title">一页纸</h1>
             </div>
             <nav class="flex items-center space-x-6">
                 <a href="index.html" class="text-white hover:text-gray-100" data-i18n="nav.home">首页</a>
