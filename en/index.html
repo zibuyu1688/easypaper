@@ -171,23 +171,129 @@
         }
         
         .download-btn {
-            display: block;
+            display: flex;
             width: 100%;
-            background-color: #4f46e5;
+            align-items: center;
+            justify-content: center;
             color: white;
             border: none;
-            border-radius: 5px;
+            border-radius: 8px;
             padding: 12px;
             font-size: 1rem;
-            font-weight: bold;
+            font-weight: 600;
             cursor: pointer;
-            transition: all 0.2s;
+            transition: all 0.3s ease;
             margin-top: 20px;
             text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 5px 8px rgba(0, 0, 0, 0.2);
+            -webkit-tap-highlight-color: transparent;
         }
         
         .download-btn:hover {
-            background-color: #4338ca;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .download-btn:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Ripple effect */
+        [data-animation="ripple"] {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        [data-animation="ripple"]::after {
+            content: "";
+            display: block;
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            background-image: radial-gradient(circle, #fff 10%, transparent 10.01%);
+            background-repeat: no-repeat;
+            background-position: 50%;
+            transform: scale(10, 10);
+            opacity: 0;
+            transition: transform .5s, opacity 1s;
+        }
+        
+        [data-animation="ripple"]:active::after {
+            transform: scale(0, 0);
+            opacity: .3;
+            transition: 0s;
+        }
+        
+        /* PDF button styling - rainbow gradient */
+        #export-pdf {
+            background: linear-gradient(135deg, #FF9A8B 0%, #FF6A88 55%, #FF99AC 100%);
+        }
+        
+        #export-pdf:hover {
+            background: linear-gradient(135deg, #FF6A88 0%, #FF99AC 55%, #FF9A8B 100%);
+        }
+        
+        /* PNG button styling - ocean gradient */
+        #export-png {
+            background: linear-gradient(135deg, #2AFADF 0%, #4C83FF 55%, #8A61FF 100%);
+        }
+        
+        #export-png:hover {
+            background: linear-gradient(135deg, #4C83FF 0%, #8A61FF 55%, #2AFADF 100%);
+        }
+        
+        /* Print button styling - forest gradient */
+        #print-paper {
+            background: linear-gradient(135deg, #43E97B 0%, #38F9D7 55%, #1DBDE6 100%);
+        }
+        
+        #print-paper:hover {
+            background: linear-gradient(135deg, #38F9D7 0%, #1DBDE6 55%, #43E97B 100%);
+        }
+        
+        /* Paper type quick selection buttons */
+        .paper-type-btn {
+            transition: all 0.3s ease;
+            border: none;
+            font-weight: 500;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .paper-type-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.12);
+        }
+        
+        /* Lined paper button */
+        .paper-type-btn[data-type="lined"] {
+            background: linear-gradient(135deg, #90CAF9 0%, #64B5F6 100%);
+            color: #fff;
+        }
+        
+        /* Grid paper button */
+        .paper-type-btn[data-type="grid"] {
+            background: linear-gradient(135deg, #81C784 0%, #4CAF50 100%);
+            color: #fff;
+        }
+        
+        /* Dot grid button */
+        .paper-type-btn[data-type="dot"] {
+            background: linear-gradient(135deg, #CE93D8 0%, #AB47BC 100%);
+            color: #fff;
+        }
+        
+        /* Blank paper button */
+        .paper-type-btn[data-type="blank"] {
+            background: linear-gradient(135deg, #EEEEEE 0%, #BDBDBD 100%);
+            color: #424242;
         }
     </style>
 </head>
@@ -226,71 +332,71 @@
                 <div class="control-group">
                     <label class="block text-sm font-medium text-gray-700 mb-1">
                         <i class="fas fa-file-alt mr-1 text-indigo-500"></i>
-                        <span data-i18n="paperTypes.basic">Paper Types</span>
+                        <span>Paper Type</span>
                     </label>
                     
                     <select id="paper-type" class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                        <!-- Basic Papers -->
-                        <optgroup label="Paper Types" data-i18n="paperTypes.basic">
-                            <option value="blank" data-i18n="paperTypes.blank">Blank Paper</option>
-                            <option value="lined" selected data-i18n="paperTypes.lined">Lined Paper</option>
-                            <option value="grid" data-i18n="paperTypes.grid">Grid Paper</option>
-                            <option value="dot" data-i18n="paperTypes.dot">Dot Grid</option>
+                        <!-- 基础纸张 -->
+                        <optgroup label="Basic Papers">
+                            <option value="blank">Blank Paper</option>
+                            <option value="lined" selected>Lined Paper</option>
+                            <option value="grid">Grid Paper</option>
+                            <option value="dot">Dot Grid</option>
                         </optgroup>
 
-                        <!-- Chinese Exercise Papers -->
-                        <optgroup label="Chinese Exercises" data-i18n="paperTypes.chineseExercises">
-                            <option value="mizige" data-i18n="paperTypes.mizige">Mi Zi Ge</option>
-                            <option value="huigongge" data-i18n="paperTypes.huigongge">Hui Gong Ge</option>
-                            <option value="jiugongge" data-i18n="paperTypes.jiugongge">Jiu Gong Ge</option>
-                            <option value="chinesetianzi" data-i18n="paperTypes.chinesetianzi">Tian Zi Ge</option>
+                        <!-- 中文练习纸 -->
+                        <optgroup label="Chinese Practice">
+                            <option value="mizige">Mi Grid</option>
+                            <option value="huigongge">Hui Grid</option>
+                            <option value="jiugongge">Nine Grid</option>
+                            <option value="chinesetianzi">Chinese Field</option>
                         </optgroup>
 
-                        <!-- Special Purpose -->
-                        <optgroup label="Special Purpose" data-i18n="paperTypes.specialPurpose">
-                            <option value="music" data-i18n="paperTypes.music">Music Paper</option>
-                            <option value="isometric" data-i18n="paperTypes.isometric">Isometric Grid</option>
-                            <option value="hexagonal" data-i18n="paperTypes.hexagonal">Hexagonal Grid</option>
-                            <option value="seyes" data-i18n="paperTypes.seyes">French Ruled</option>
-                            <option value="crossgrid" data-i18n="paperTypes.crossgrid">Cross Grid</option>
+                        <!-- 特殊用途纸 -->
+                        <optgroup label="Special Purpose">
+                            <option value="music">Music Sheet</option>
+                            <option value="isometric">Isometric Grid</option>
+                            <option value="hexagonal">Hexagonal Grid</option>
+                            <option value="seyes">French Ruled</option>
+                            <option value="crossgrid">Cross Grid</option>
                         </optgroup>
 
-                        <!-- Learning Notes -->
-                        <optgroup label="Learning Notes" data-i18n="paperTypes.learningNotes">
-                            <option value="cornell" data-i18n="paperTypes.cornell">Cornell Notes</option>
-                            <option value="student_note" data-i18n="paperTypes.studentNote">Student Notes</option>
-                            <option value="meeting_note" data-i18n="paperTypes.meetingNote">Meeting Notes</option>
-                            <option value="project_planning" data-i18n="paperTypes.projectPlanning">Project Planning</option>
+                        <!-- 学习笔记 -->
+                        <optgroup label="Learning Notes">
+                            <option value="cornell">Cornell Notes</option>
+                            <option value="student_note">Student Notes</option>
+                            <option value="meeting_note">Meeting Notes</option>
+                            <option value="project_planning">Project Planning</option>
                         </optgroup>
 
-                        <!-- Creative Design -->
-                        <optgroup label="Creative Design" data-i18n="paperTypes.creativeDesign">
-                            <option value="storyboard" data-i18n="paperTypes.storyboard">Storyboard</option>
-                            <option value="sketch" data-i18n="paperTypes.sketch">Sketch Design</option>
-                            <option value="creative_log" data-i18n="paperTypes.creativeLog">Creative Log</option>
+                        <!-- 创意设计 -->
+                        <optgroup label="Creative Design">
+                            <option value="storyboard">Storyboard</option>
+                            <option value="sketch">Sketch Design</option>
+                            <option value="creative_log">Creative Log</option>
                         </optgroup>
 
-                        <!-- Daily Record -->
-                        <optgroup label="Daily Record" data-i18n="paperTypes.dailyRecord">
-                            <option value="vintage" data-i18n="paperTypes.vintageNote">Vintage Style</option>
-                            <option value="minimalist_planner" data-i18n="paperTypes.minimalJournal">Minimal Journal</option>
-                            <option value="children_template" data-i18n="paperTypes.childrenDrawing">Children Template</option>
+                        <!-- 日常记录 -->
+                        <optgroup label="Daily Record">
+                            <option value="vintage">Vintage Style</option>
+                            <option value="minimalist_planner">Minimal Journal</option>
+                            <option value="children_template">Children's Template</option>
                         </optgroup>
                     </select>
                 </div>
                 
-                <!-- Quick Paper Type Buttons -->
+                <!-- Paper Type Quick Selection Buttons -->
                 <div class="grid grid-cols-2 gap-2 mt-2">
-                    <button type="button" class="paper-type-btn bg-blue-100 text-blue-700 px-3 py-2 rounded text-sm flex items-center justify-center" data-type="lined">
+                    <button type="button" class="paper-type-btn px-3 py-2 rounded text-sm flex items-center justify-center" data-type="lined" data-animation="ripple">
                         <i class="fas fa-minus mr-1"></i><span data-i18n="paperTypes.lined">Lined Paper</span>
                     </button>
-                    <button type="button" class="paper-type-btn bg-green-100 text-green-700 px-3 py-2 rounded text-sm flex items-center justify-center" data-type="grid">
+                    <button type="button" class="paper-type-btn px-3 py-2 rounded text-sm flex items-center justify-center" data-type="grid" data-animation="ripple">
                         <i class="fas fa-th mr-1"></i><span data-i18n="paperTypes.grid">Grid Paper</span>
                     </button>
-                    <button type="button" class="paper-type-btn bg-purple-100 text-purple-700 px-3 py-2 rounded text-sm flex items-center justify-center" data-type="dot">
+                    <button type="button" class="paper-type-btn px-3 py-2 rounded text-sm flex items-center justify-center" data-type="dot" data-animation="ripple">
                         <i class="fas fa-braille mr-1"></i><span data-i18n="paperTypes.dot">Dot Grid</span>
                     </button>
-                    <button type="button" class="paper-type-btn bg-gray-100 text-gray-700 px-3 py-2 rounded text-sm flex items-center justify-center" data-type="blank">
+                    <button type="button" class="paper-type-btn px-3 py-2 rounded text-sm flex items-center justify-center" data-type="blank" data-animation="ripple">
                         <i class="far fa-square mr-1"></i><span data-i18n="paperTypes.blank">Blank Paper</span>
                     </button>
                 </div>
@@ -424,12 +530,16 @@
                 
                 <!-- Export Buttons -->
                 <div class="control-group">
-                    <div class="grid grid-cols-2 gap-4">
-                        <button type="button" id="export-pdf" class="download-btn">
+                    <div class="grid grid-cols-3 gap-3">
+                        <button type="button" id="export-pdf" class="download-btn" data-animation="ripple">
                             <i class="fas fa-file-pdf mr-2"></i>
                             <span data-i18n="buttons.exportPDF">Export PDF</span>
                         </button>
-                        <button type="button" id="print-paper" class="download-btn bg-green-600 hover:bg-green-700">
+                        <button type="button" id="export-png" class="download-btn" data-animation="ripple">
+                            <i class="fas fa-file-image mr-2"></i>
+                            <span data-i18n="buttons.exportPNG">Export PNG</span>
+                        </button>
+                        <button type="button" id="print-paper" class="download-btn" data-animation="ripple">
                             <i class="fas fa-print mr-2"></i>
                             <span data-i18n="buttons.print">Print</span>
                         </button>
@@ -475,7 +585,7 @@
             <h3 class="font-medium text-amber-700 mb-2 flex items-center">
                 <i class="fas fa-envelope mr-2"></i>Contact Us
             </h3>
-            <p class="text-gray-700">For any questions, suggestions, or custom requirements, please contact us at:
+            <p class="text-gray-700">If you have any questions, suggestions, or custom requirements, please contact us:
                 <a href="mailto:support@easypaper.me" class="text-blue-500 hover:underline ml-1 inline-flex items-center">
                     <i class="fas fa-at mr-1"></i>support@easypaper.me
                 </a>
@@ -483,79 +593,64 @@
         </div>
     </div>
 
+    <!-- New Footer Section -->
+    <div class="max-w-7xl mx-auto px-4 py-8">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div>
+                <h3 class="text-lg font-medium text-gray-800 mb-4 flex items-center">
+                    <i class="fas fa-paper-plane mr-2 text-blue-500"></i>EasyPaper
+                </h3>
+                <p class="text-gray-600">Providing beautiful customized printing paper to meet all your creative needs.</p>
+            </div>
+            <div>
+                <h3 class="text-lg font-medium text-gray-800 mb-4 flex items-center">
+                    <i class="fas fa-envelope mr-2 text-purple-500"></i>Contact Us
+                </h3>
+                <p class="text-gray-600">Email: 
+                    <a href="mailto:support@easypaper.me" class="text-blue-500 hover:underline flex items-center inline-flex">
+                        <i class="fas fa-at mr-1 text-green-500"></i>support@easypaper.me
+                    </a>
+                </p>
+                <div class="mt-2 flex space-x-4 text-sm text-gray-600">
+                    <a class="text-blue-500 hover:underline" href="https://www.easypaper.com/privacy">Privacy Policy</a>
+                    <span>|</span>
+                    <a class="text-blue-500 hover:underline" href="https://www.easypaper.com/privacy/terms">Terms of Use</a>
+                </div>
+            </div>
+            <div>
+                <h3 class="text-lg font-medium text-gray-800 mb-4 flex items-center">
+                    <i class="fas fa-link mr-2 text-pink-500"></i>Other Products
+                </h3>
+                <ul class="space-y-2">
+                    <li>
+                        <a href="https://www.aitool365.com/" target="_blank" rel="noopener noreferrer" class="text-blue-500 hover:underline flex items-center">
+                            <i class="fas fa-bolt mr-2 text-purple-500"></i>E-commerce AI Tools
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
     <!-- Footer -->
     <footer class="footer max-w-6xl mx-auto">
-        <p>&copy; 2025 EasyPaper. All rights reserved.</p>
+        <p class="text-center text-gray-500 text-sm">&copy; 2025 EasyPaper. All rights reserved.</p>
     </footer>
 
     <!-- JavaScript Scripts - Correct loading order -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="https://unpkg.com/svg2pdf.js/dist/svg2pdf.umd.min.js"></script>
     <script>
-        console.log('Loading debug script...');
-        // Immediately run to force display options
-        document.addEventListener('DOMContentLoaded', function() {
-            // Force display basic paper options immediately
-            setTimeout(function() {
-                console.log('Initial setup: forcing display of basic paper options');
-                
-                // Basic paper types definition - essential options
-                const basicPaperTypes = [
-                    { value: 'blank', i18nKey: 'paperTypes.blank', text: 'Blank Paper' },
-                    { value: 'lined', i18nKey: 'paperTypes.lined', text: 'Lined Paper' },
-                    { value: 'grid', i18nKey: 'paperTypes.grid', text: 'Grid Paper' },
-                    { value: 'dot', i18nKey: 'paperTypes.dot', text: 'Dot Grid' }
-                ];
-                
-                const paperTypeSelect = document.getElementById('paper-type');
-                if (paperTypeSelect) {
-                    console.log('Found paper-type select element');
-                    
-                    // Ensure basic group exists
-                    let basicGroup = paperTypeSelect.querySelector('optgroup[data-i18n="paperTypes.basic"]');
-                    if (!basicGroup) {
-                        console.log('Creating basic paper group');
-                        basicGroup = document.createElement('optgroup');
-                        basicGroup.label = 'Paper Types';
-                        basicGroup.setAttribute('data-i18n', 'paperTypes.basic');
-                        paperTypeSelect.insertBefore(basicGroup, paperTypeSelect.firstChild);
-                    }
-                    
-                    // Check if basic paper options exist and add if missing
-                    basicPaperTypes.forEach(paperType => {
-                        const existingOption = basicGroup.querySelector(`option[value="${paperType.value}"]`);
-                        if (!existingOption) {
-                            console.log(`Adding missing basic option: ${paperType.text}`);
-                            const option = document.createElement('option');
-                            option.value = paperType.value;
-                            option.textContent = paperType.text;
-                            option.setAttribute('data-i18n', paperType.i18nKey);
-                            basicGroup.appendChild(option);
-                        }
-                    });
-                    
-                    // If no option is selected, select lined paper
-                    if (!paperTypeSelect.value) {
-                        const linedOption = paperTypeSelect.querySelector('option[value="lined"]');
-                        if (linedOption) {
-                            linedOption.selected = true;
-                            console.log('No option was selected, defaulting to lined paper');
-                        }
-                    }
-                    
-                    console.log('Basic paper options setup complete');
-                } else {
-                    console.error('Cannot find paper-type select element');
-                }
-            }, 100);
-        });
-    </script>
-    <script>
-        // Global variable to save original select content
+        // 在这里设置标记变量以防止多次初始化
+        window.optionsInitialized = false;
+        
+        // 全局变量，保存原始select内容
         window.originalOptions = [];
         
-        // Save original options
+        // 保存原始选项
         function saveOriginalOptions() {
+            if (window.optionsInitialized) return;
+            
             const paperTypeSelect = document.getElementById('paper-type');
             if (paperTypeSelect) {
                 const options = paperTypeSelect.querySelectorAll('option');
@@ -566,66 +661,69 @@
                         i18nKey: option.getAttribute('data-i18n')
                     });
                 });
-                console.log('Original options saved:', window.originalOptions.length);
+                console.log('Saved original options:', window.originalOptions.length);
             }
         }
         
-        // Force display all paper type options
+        // 强制显示所有选项
         function forceDisplayOptions() {
-            console.log('Starting forceDisplayOptions...');
-            // Paper type definitions - ensure basic types are first and correctly defined
+            // 如果已经初始化过，直接返回
+            if (window.optionsInitialized) return;
+            
+            // 纸张类型定义
             const allPaperTypes = [
-                // Basic Papers - most important
+                // 基础纸张
                 { value: 'blank', i18nKey: 'paperTypes.blank', group: 'basic', text: 'Blank Paper' },
                 { value: 'lined', i18nKey: 'paperTypes.lined', group: 'basic', text: 'Lined Paper' },
                 { value: 'grid', i18nKey: 'paperTypes.grid', group: 'basic', text: 'Grid Paper' },
                 { value: 'dot', i18nKey: 'paperTypes.dot', group: 'basic', text: 'Dot Grid' },
                 
-                // Chinese Exercises
-                { value: 'mizige', i18nKey: 'paperTypes.mizige', group: 'chineseExercises', text: 'Mi Zi Ge' },
-                { value: 'huigongge', i18nKey: 'paperTypes.huigongge', group: 'chineseExercises', text: 'Hui Gong Ge' },
-                { value: 'jiugongge', i18nKey: 'paperTypes.jiugongge', group: 'chineseExercises', text: 'Jiu Gong Ge' },
-                { value: 'chinesetianzi', i18nKey: 'paperTypes.chinesetianzi', group: 'chineseExercises', text: 'Tian Zi Ge' },
+                // 中文练习
+                { value: 'mizige', i18nKey: 'paperTypes.mizige', group: 'chineseExercises', text: 'Mi Grid' },
+                { value: 'huigongge', i18nKey: 'paperTypes.huigongge', group: 'chineseExercises', text: 'Hui Grid' },
+                { value: 'jiugongge', i18nKey: 'paperTypes.jiugongge', group: 'chineseExercises', text: 'Nine Grid' },
+                { value: 'chinesetianzi', i18nKey: 'paperTypes.chinesetianzi', group: 'chineseExercises', text: 'Chinese Field' },
                 
-                // Special Purpose
-                { value: 'music', i18nKey: 'paperTypes.music', group: 'specialPurpose', text: 'Music Paper' },
+                // 特殊用途
+                { value: 'music', i18nKey: 'paperTypes.music', group: 'specialPurpose', text: 'Music Sheet' },
                 { value: 'isometric', i18nKey: 'paperTypes.isometric', group: 'specialPurpose', text: 'Isometric Grid' },
                 { value: 'hexagonal', i18nKey: 'paperTypes.hexagonal', group: 'specialPurpose', text: 'Hexagonal Grid' },
                 { value: 'seyes', i18nKey: 'paperTypes.seyes', group: 'specialPurpose', text: 'French Ruled' },
                 { value: 'crossgrid', i18nKey: 'paperTypes.crossgrid', group: 'specialPurpose', text: 'Cross Grid' },
                 
-                // Learning Notes
+                // 学习笔记
                 { value: 'cornell', i18nKey: 'paperTypes.cornell', group: 'learningNotes', text: 'Cornell Notes' },
                 { value: 'student_note', i18nKey: 'paperTypes.studentNote', group: 'learningNotes', text: 'Student Notes' },
                 { value: 'meeting_note', i18nKey: 'paperTypes.meetingNote', group: 'learningNotes', text: 'Meeting Notes' },
                 { value: 'project_planning', i18nKey: 'paperTypes.projectPlanning', group: 'learningNotes', text: 'Project Planning' },
                 
-                // Creative Design
+                // 创意设计
                 { value: 'storyboard', i18nKey: 'paperTypes.storyboard', group: 'creativeDesign', text: 'Storyboard' },
                 { value: 'sketch', i18nKey: 'paperTypes.sketch', group: 'creativeDesign', text: 'Sketch Design' },
                 { value: 'creative_log', i18nKey: 'paperTypes.creativeLog', group: 'creativeDesign', text: 'Creative Log' },
                 
-                // Daily Record
+                // 日常记录
                 { value: 'vintage', i18nKey: 'paperTypes.vintageNote', group: 'dailyRecord', text: 'Vintage Style' },
                 { value: 'minimalist_planner', i18nKey: 'paperTypes.minimalJournal', group: 'dailyRecord', text: 'Minimal Journal' },
-                { value: 'children_template', i18nKey: 'paperTypes.childrenDrawing', group: 'dailyRecord', text: 'Children Template' }
+                { value: 'children_template', i18nKey: 'paperTypes.childrenDrawing', group: 'dailyRecord', text: 'Children\'s Template' }
             ];
             
-            // Get select element
+            // 获取下拉菜单元素
             const paperTypeSelect = document.getElementById('paper-type');
             if (!paperTypeSelect) {
-                console.error('Cannot find paper-type dropdown');
+                console.error('Could not find paper-type dropdown menu');
                 return;
             }
             
-            // Save current selected value
+            // 保存当前选中的值
             const selectedValue = paperTypeSelect.value;
-            console.log('Current selected value:', selectedValue);
+            console.log("当前选中的纸张类型:", selectedValue);
             
-            // Clear current content
+            // 清空当前内容
             paperTypeSelect.innerHTML = '';
+            console.log("清空下拉框内容");
             
-            // Create groups and add options
+            // 创建分组并添加选项
             const groups = {
                 'basic': document.createElement('optgroup'),
                 'chineseExercises': document.createElement('optgroup'),
@@ -635,11 +733,11 @@
                 'dailyRecord': document.createElement('optgroup')
             };
             
-            // Set group labels
-            groups.basic.label = 'Paper Types';
+            // 设置分组标签
+            groups.basic.label = 'Basic Papers';
             groups.basic.setAttribute('data-i18n', 'paperTypes.basic');
             
-            groups.chineseExercises.label = 'Chinese Exercises';
+            groups.chineseExercises.label = 'Chinese Practice';
             groups.chineseExercises.setAttribute('data-i18n', 'paperTypes.chineseExercises');
             
             groups.specialPurpose.label = 'Special Purpose';
@@ -654,247 +752,111 @@
             groups.dailyRecord.label = 'Daily Record';
             groups.dailyRecord.setAttribute('data-i18n', 'paperTypes.dailyRecord');
             
-            // Add groups to select - make sure basic is first
-            paperTypeSelect.appendChild(groups.basic);
+            // 添加分组到select
             for (const key in groups) {
-                if (key !== 'basic') {
-                    paperTypeSelect.appendChild(groups[key]);
-                }
+                paperTypeSelect.appendChild(groups[key]);
+                console.log(`添加分组: ${key} - ${groups[key].label}`);
             }
             
-            // Add all options
-            let defaultSelected = false;
-            
-            // First ensure basic types are added and one is selected
-            const basicTypes = allPaperTypes.filter(pt => pt.group === 'basic');
-            basicTypes.forEach(paperType => {
-                const option = document.createElement('option');
-                option.value = paperType.value;
-                option.textContent = paperType.text;
-                option.setAttribute('data-i18n', paperType.i18nKey);
-                
-                // If this matches the selected value, select it
-                if (paperType.value === selectedValue) {
-                    option.selected = true;
-                    defaultSelected = true;
-                }
-                
-                // Add to basic group
-                groups.basic.appendChild(option);
-                console.log('Added basic option:', paperType.text);
-            });
-            
-            // Add the rest of the options
-            allPaperTypes.filter(pt => pt.group !== 'basic').forEach(paperType => {
+            // 添加所有选项
+            let addedOptions = 0;
+            allPaperTypes.forEach(paperType => {
                 if (groups[paperType.group]) {
                     const option = document.createElement('option');
                     option.value = paperType.value;
                     option.textContent = paperType.text;
                     option.setAttribute('data-i18n', paperType.i18nKey);
                     
-                    // If previously selected, set as selected
+                    // 如果是之前选中的值，则设为选中
                     if (paperType.value === selectedValue) {
                         option.selected = true;
-                        defaultSelected = true;
+                    } else if (paperType.value === 'lined' && !selectedValue) {
+                        // 如果没有选中值，默认选择lined
+                        option.selected = true;
                     }
                     
                     groups[paperType.group].appendChild(option);
+                    addedOptions++;
                 }
             });
             
-            // If no option was selected, select lined paper by default
-            if (!defaultSelected) {
-                const linedOption = paperTypeSelect.querySelector('option[value="lined"]');
-                if (linedOption) {
-                    linedOption.selected = true;
-                    console.log('No option was previously selected, defaulting to lined paper');
-                }
-            }
+            console.log(`总共添加了 ${addedOptions} 个纸张类型选项`);
             
-            console.log('Forced display of all paper type options completed');
+            // 设置已初始化标记
+            window.optionsInitialized = true;
+            console.log('Forced display of all paper type options and set initialized flag');
             
-            // Debug the content of the select element
-            const optionElements = paperTypeSelect.querySelectorAll('option');
-            console.log('Total options added:', optionElements.length);
-            console.log('Basic paper options:', groups.basic.querySelectorAll('option').length);
+            // 确认添加的选项数量
+            const finalOptionsCount = paperTypeSelect.querySelectorAll('option').length;
+            console.log(`下拉框现有选项数量: ${finalOptionsCount}`);
         }
         
-        // Run internationalization immediately after DOM loads
-        document.addEventListener('DOMContentLoaded', () => {
-            console.log('DOM loaded');
-            saveOriginalOptions();
+        // 直接渲染HTML中的选项，不使用动态生成方式
+        function preserveOriginalOptions() {
+            const paperTypeSelect = document.getElementById('paper-type');
+            if (!paperTypeSelect) return;
             
-            // Force display all options
+            // 确保HTML中原有的选项结构被保留
+            console.log("保留原始选项结构");
+            window.optionsInitialized = true;
+        }
+        
+        // 在页面加载完成后立即执行选项初始化
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('DOM loaded, initializing paper type options');
+            
+            // 先检查HTML结构中的选项是否完整
+            const paperTypeSelect = document.getElementById('paper-type');
+            const initialOptionsCount = paperTypeSelect ? paperTypeSelect.querySelectorAll('option').length : 0;
+            console.log(`初始下拉框选项数量: ${initialOptionsCount}`);
+            
+            // 如果HTML结构已经包含了足够的选项，则保留它们
+            if (initialOptionsCount >= 20) {
+                preserveOriginalOptions();
+                console.log("HTML结构中的选项足够多，保留原始选项");
+                return;
+            }
+            
+            // 否则，使用动态生成的方式
+            if (window.optionsInitialized) {
+                console.log('Options already initialized, skipping');
+                return;
+            }
+            
+            saveOriginalOptions();
             forceDisplayOptions();
             
-            if (typeof applyLanguage === 'function') {
-                console.log('Running applyLanguage');
-                applyLanguage();
-            }
-            
-            // Force direct setting of select content
+            // 确保选项被正确填充，如果没有则重试
             setTimeout(() => {
-                console.log('Force setting dropdown options');
-                const paperTypeSelect = document.getElementById('paper-type');
-                if (!paperTypeSelect) {
-                    console.error('Cannot find paper-type element');
-                    return;
-                }
-                
-                // Directly set optgroup labels
-                const optgroups = paperTypeSelect.querySelectorAll('optgroup');
-                optgroups.forEach(optgroup => {
-                    const key = optgroup.getAttribute('data-i18n');
-                    if (key) {
-                        if (window.translations && window.translations.en) {
-                            try {
-                                // Get corresponding text from translations
-                                const parts = key.split('.');
-                                let value = window.translations.en;
-                                for (const part of parts) {
-                                    if (value[part]) {
-                                        value = value[part];
-                                    }
-                                }
-                                if (typeof value === 'string') {
-                                    optgroup.label = value;
-                                    console.log('Set optgroup:', key, '->', value);
-                                }
-                            } catch (e) {
-                                console.error('Error setting optgroup:', e);
-                            }
-                        }
-                    }
-                });
-                
-                // Directly set option text
-                paperTypeSelect.querySelectorAll('option').forEach(option => {
-                    const key = option.getAttribute('data-i18n');
-                    if (key) {
-                        if (window.translations && window.translations.en) {
-                            try {
-                                // Get corresponding text from translations
-                                const parts = key.split('.');
-                                let value = window.translations.en;
-                                for (const part of parts) {
-                                    if (value[part]) {
-                                        value = value[part];
-                                    }
-                                }
-                                if (typeof value === 'string') {
-                                    option.textContent = value;
-                                    console.log('Set option:', key, '->', value);
-                                }
-                            } catch (e) {
-                                console.error('Error setting option:', e);
-                            }
-                        }
-                    }
-                });
-            }, 0);
-            
-            // Add debugging button functionality
-            const debugButton = document.getElementById('debug-i18n');
-            if (debugButton) {
-                debugButton.addEventListener('click', function() {
-                    console.log('Debug button clicked, reapplying translations and showing all options');
-                    
-                    // Force display all options with special focus on basic papers
+                const currentOptionsCount = paperTypeSelect ? paperTypeSelect.querySelectorAll('option').length : 0;
+                if (currentOptionsCount < 20) {
+                    console.log("选项填充不完整，重新尝试");
+                    window.optionsInitialized = false;
                     forceDisplayOptions();
-                    
-                    // Additional check to ensure basic papers are present
-                    setTimeout(function() {
+                }
+            }, 300);
+        });
+
+        // 绑定纸张类型快速选择按钮
+        document.addEventListener('DOMContentLoaded', function() {
+            // 快速选择按钮
+            const typeButtons = document.querySelectorAll('.paper-type-btn');
+            if (typeButtons.length > 0) {
+                typeButtons.forEach(button => {
+                    button.addEventListener('click', function() {
+                        const type = this.getAttribute('data-type');
                         const paperTypeSelect = document.getElementById('paper-type');
                         if (paperTypeSelect) {
-                            // Check for basic options and ensure they exist
-                            const basicPaperTypes = [
-                                { value: 'blank', i18nKey: 'paperTypes.blank', text: 'Blank Paper' },
-                                { value: 'lined', i18nKey: 'paperTypes.lined', text: 'Lined Paper' },
-                                { value: 'grid', i18nKey: 'paperTypes.grid', text: 'Grid Paper' },
-                                { value: 'dot', i18nKey: 'paperTypes.dot', text: 'Dot Grid' }
-                            ];
-                            
-                            let basicGroup = paperTypeSelect.querySelector('optgroup[data-i18n="paperTypes.basic"]');
-                            if (!basicGroup) {
-                                console.log('Debug: Creating missing basic paper group');
-                                basicGroup = document.createElement('optgroup');
-                                basicGroup.label = 'Paper Types';
-                                basicGroup.setAttribute('data-i18n', 'paperTypes.basic');
-                                paperTypeSelect.insertBefore(basicGroup, paperTypeSelect.firstChild);
-                            }
-                            
-                            // Ensure all basic paper types exist
-                            basicPaperTypes.forEach(paperType => {
-                                const existingOption = basicGroup.querySelector(`option[value="${paperType.value}"]`);
-                                if (!existingOption) {
-                                    console.log(`Debug: Adding missing basic option: ${paperType.text}`);
-                                    const option = document.createElement('option');
-                                    option.value = paperType.value;
-                                    option.textContent = paperType.text;
-                                    option.setAttribute('data-i18n', paperType.i18nKey);
-                                    basicGroup.appendChild(option);
-                                }
-                            });
-                            
-                            console.log('Debug: Basic paper options verified');
+                            paperTypeSelect.value = type;
+                            // 触发change事件
+                            const event = new Event('change', { bubbles: true });
+                            paperTypeSelect.dispatchEvent(event);
+                            console.log('Quick select paper type:', type);
                         }
-                    }, 100);
-                    
-                    if (typeof applyLanguage === 'function') {
-                        applyLanguage('en');
-                        
-                        // Also force direct translation of select elements
-                        const paperTypeSelect = document.getElementById('paper-type');
-                        if (paperTypeSelect) {
-                            paperTypeSelect.querySelectorAll('optgroup').forEach(optgroup => {
-                                const key = optgroup.getAttribute('data-i18n');
-                                if (key && window.translations && window.translations.en) {
-                                    try {
-                                        const parts = key.split('.');
-                                        let value = window.translations.en;
-                                        for (const part of parts) {
-                                            if (value[part]) value = value[part];
-                                        }
-                                        if (typeof value === 'string') {
-                                            optgroup.label = value;
-                                            console.log('Debug: Set optgroup', key, '->', value);
-                                        }
-                                    } catch (e) {
-                                        console.error('Debug: Error setting optgroup', e);
-                                    }
-                                }
-                            });
-                            
-                            paperTypeSelect.querySelectorAll('option').forEach(option => {
-                                const key = option.getAttribute('data-i18n');
-                                if (key && window.translations && window.translations.en) {
-                                    try {
-                                        const parts = key.split('.');
-                                        let value = window.translations.en;
-                                        for (const part of parts) {
-                                            if (value[part]) value = value[part];
-                                        }
-                                        if (typeof value === 'string') {
-                                            option.textContent = value;
-                                            console.log('Debug: Set option', key, '->', value);
-                                        }
-                                    } catch (e) {
-                                        console.error('Debug: Error setting option', e);
-                                    }
-                                }
-                            });
-                        }
-                    } else {
-                        console.error('applyLanguage function not available');
-                    }
+                    });
                 });
             }
-        });
-    </script>
-    <!-- Load editor.js last to ensure i18n operations are completed -->
-    <script src="../src/js/editor.js"></script>
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
+            
             // 添加语言切换按钮的事件监听器
             const zhButton = document.getElementById('lang-zh');
             const enButton = document.getElementById('lang-en');
@@ -912,5 +874,7 @@
             }
         });
     </script>
+    <!-- 最后加载editor.js，确保i18n操作已完成 -->
+    <script src="../src/js/editor.js"></script>
 </body>
 </html> 
