@@ -324,9 +324,9 @@
                 <h1 class="text-xl font-bold" data-i18n="title">一页纸</h1>
             </div>
             <nav class="flex items-center space-x-6">
-                <a href="index.html" class="text-white hover:text-gray-100" data-i18n="nav.home">首页</a>
-                <a href="templates.html" class="text-white hover:text-gray-100" data-i18n="nav.templates">模板库</a>
-                <a href="guide.html" class="text-white hover:text-gray-100" data-i18n="nav.guide">使用指南</a>
+                <a href="https://www.easypaper.me/zh" class="text-white hover:text-gray-100" data-i18n="nav.home">首页</a>
+                <a href="https://www.easypaper.com/papertemplates/zh" class="text-white hover:text-gray-100" data-i18n="nav.templates">模板库</a>
+                <a href="https://www.easypaper.com/guide/zh" class="text-white hover:text-gray-100" data-i18n="nav.guide">使用指南</a>
                 <div class="flex space-x-2 ml-4">
                     <button id="lang-zh" class="px-3 py-1 rounded-md text-sm font-medium bg-indigo-600 text-white hover:bg-indigo-700">中文</button>
                     <button id="lang-en" class="px-3 py-1 rounded-md text-sm font-medium bg-white text-indigo-600 hover:bg-indigo-50">English</button>
@@ -625,9 +625,45 @@
         </div>
     </div>
 
-    <!-- 页脚区域 -->
-    <footer class="footer">
-        <p>&copy; 2025 一页纸Easypaper. 保留所有权利。</p>
+    <!-- 页脚 -->
+    <footer class="bg-gray-100 border-t border-gray-200 mt-8">
+        <div class="max-w-7xl mx-auto px-4 py-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-lg font-medium text-gray-800 mb-4 flex items-center">
+                        <i class="fas fa-paper-plane mr-2 text-blue-500"></i>一页纸 EasyPaper
+                    </h3>
+                    <p class="text-gray-600">为您提供精美的自定义打印纸张，满足您的每一个创作需求。</p>
+                </div>
+                <div>
+                    <h3 class="text-lg font-medium text-gray-800 mb-4 flex items-center">
+                        <i class="fas fa-envelope mr-2 text-purple-500"></i>联系我们
+                    </h3>
+                    <p class="text-gray-600">邮箱: 
+                        <a href="mailto:support@easypaper.me" class="text-blue-500 hover:underline flex items-center inline-flex">
+                            <i class="fas fa-at mr-1 text-green-500"></i>support@easypaper.me
+                        </a>
+                    </p>
+                    <div class="mt-2 flex space-x-4 text-sm text-gray-600">
+                        <a class="text-blue-500 hover:underline" href="https://www.easypaper.com/privacy/zh">隐私政策</a>
+                        <span>|</span>
+                        <a class="text-blue-500 hover:underline" href="https://www.easypaper.com/terms/zh">使用条款</a>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-lg font-medium text-gray-800 mb-4 flex items-center">
+                        <i class="fas fa-link mr-2 text-pink-500"></i>其他产品
+                    </h3>
+                    <ul class="space-y-2">
+                        <li>
+                            <a href="https://www.aitool365.com/" target="_blank" rel="noopener noreferrer" class="text-blue-500 hover:underline flex items-center">
+                                <i class="fas fa-bolt mr-2 text-purple-500"></i>电商人AI导航
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
     </footer>
 
     <!-- JavaScript 脚本 -->
@@ -818,13 +854,13 @@
             
             if (zhButton) {
                 zhButton.addEventListener('click', function() {
-                    window.location.href = 'index.html';
+                    window.location.href = 'https://www.easypaper.me/zh';
                 });
             }
             
             if (enButton) {
                 enButton.addEventListener('click', function() {
-                    window.location.href = 'en/index.html';
+                    window.location.href = 'https://www.easypaper.me';
                 });
             }
         });
