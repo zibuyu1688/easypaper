@@ -59,88 +59,132 @@ document.addEventListener('DOMContentLoaded', function() {
 // 强制显示所有选项
 function forceDisplayOptions() {
     const paperTypeSelect = document.getElementById('paper-type');
-    if (!paperTypeSelect) return;
+    if (!paperTypeSelect) {
+        console.error('找不到paper-type下拉菜单');
+        return;
+    }
+    
+    console.log('开始设置纸张类型选项，当前选中值:', paperTypeSelect.value);
+    
+    // 如果选项已经初始化并且数量正确，则不重新创建
+    if (window.optionsInitialized && paperTypeSelect.options.length > 20) {
+        console.log('选项已完全初始化，不需要重新设置');
+        return;
+    }
 
     // 保存当前选中的值
-    const currentValue = paperTypeSelect.value;
+    const currentValue = paperTypeSelect.value || 'lined';  // 默认选中横线纸
+    console.log('保存当前选中值:', currentValue);
 
     // 清空现有选项
     paperTypeSelect.innerHTML = '';
 
-    // 添加基础纸张选项组
-    const basicGroup = document.createElement('optgroup');
-    basicGroup.label = '基础纸张';
-    basicGroup.appendChild(createOption('lined', '横线纸'));
-    basicGroup.appendChild(createOption('grid', '方格纸'));
-    basicGroup.appendChild(createOption('dot', '点阵纸'));
-    basicGroup.appendChild(createOption('blank', '空白纸'));
-    paperTypeSelect.appendChild(basicGroup);
+    // 定义所有纸张类型
+    const paperTypes = {
+        basic: [
+            { value: 'lined', text: '横线纸', i18n: 'paperTypes.lined' },
+            { value: 'grid', text: '方格纸', i18n: 'paperTypes.grid' },
+            { value: 'dot', text: '点阵纸', i18n: 'paperTypes.dot' },
+            { value: 'blank', text: '空白纸', i18n: 'paperTypes.blank' }
+        ],
+        chinese: [
+            { value: 'mizige', text: '米字格', i18n: 'paperTypes.mizige' },
+            { value: 'huigongge', text: '回宫格', i18n: 'paperTypes.huigongge' },
+            { value: 'jiugongge', text: '九宫格', i18n: 'paperTypes.jiugongge' },
+            { value: 'chinesetianzi', text: '田字格', i18n: 'paperTypes.chinesetianzi' }
+        ],
+        special: [
+            { value: 'music', text: '乐谱纸', i18n: 'paperTypes.music' },
+            { value: 'isometric', text: '等距网格', i18n: 'paperTypes.isometric' },
+            { value: 'hexagonal', text: '六边形网格', i18n: 'paperTypes.hexagonal' },
+            { value: 'seyes', text: '法式田字格', i18n: 'paperTypes.seyes' },
+            { value: 'crossgrid', text: '交叉网格', i18n: 'paperTypes.crossgrid' }
+        ],
+        notes: [
+            { value: 'cornell', text: '康奈尔笔记', i18n: 'paperTypes.cornell' },
+            { value: 'student_note', text: '学生笔记', i18n: 'paperTypes.studentNote' },
+            { value: 'meeting_note', text: '会议记录', i18n: 'paperTypes.meetingNote' },
+            { value: 'project_planning', text: '项目规划', i18n: 'paperTypes.projectPlanning' }
+        ],
+        creative: [
+            { value: 'storyboard', text: '分镜模板', i18n: 'paperTypes.storyboard' },
+            { value: 'sketch', text: '草图设计', i18n: 'paperTypes.sketch' },
+            { value: 'creative_log', text: '创意记录', i18n: 'paperTypes.creativeLog' }
+        ],
+        daily: [
+            { value: 'vintage', text: '复古风格', i18n: 'paperTypes.vintageNote' },
+            { value: 'minimalist_planner', text: '简约手账', i18n: 'paperTypes.minimalJournal' },
+            { value: 'children_template', text: '儿童模板', i18n: 'paperTypes.childrenDrawing' }
+        ]
+    };
 
-    // 添加中文练习选项组
-    const chineseGroup = document.createElement('optgroup');
-    chineseGroup.label = '中文练习';
-    chineseGroup.appendChild(createOption('mizige', '米字格'));
-    chineseGroup.appendChild(createOption('huigongge', '回宫格'));
-    chineseGroup.appendChild(createOption('jiugongge', '九宫格'));
-    chineseGroup.appendChild(createOption('chinesetianzi', '田字格'));
-    paperTypeSelect.appendChild(chineseGroup);
+    // 创建所有分组
+    const groups = {
+        basic: { label: '基础纸张', i18n: 'paperTypes.basic' },
+        chinese: { label: '中文练习', i18n: 'paperTypes.chineseExercises' },
+        special: { label: '特殊用途', i18n: 'paperTypes.specialPurpose' },
+        notes: { label: '学习笔记', i18n: 'paperTypes.learningNotes' },
+        creative: { label: '创意设计', i18n: 'paperTypes.creativeDesign' },
+        daily: { label: '日常记录', i18n: 'paperTypes.dailyRecord' }
+    };
 
-    // 添加特殊用途选项组
-    const specialGroup = document.createElement('optgroup');
-    specialGroup.label = '特殊用途';
-    specialGroup.appendChild(createOption('music', '乐谱纸'));
-    specialGroup.appendChild(createOption('isometric', '等距网格'));
-    specialGroup.appendChild(createOption('hexagonal', '六边形网格'));
-    specialGroup.appendChild(createOption('seyes', '法式田字格'));
-    specialGroup.appendChild(createOption('crossgrid', '交叉网格'));
-    paperTypeSelect.appendChild(specialGroup);
+    // 添加所有组和选项
+    for (const groupKey in groups) {
+        const groupInfo = groups[groupKey];
+        const groupElement = document.createElement('optgroup');
+        groupElement.label = groupInfo.label;
+        groupElement.setAttribute('data-i18n', groupInfo.i18n);
+        paperTypeSelect.appendChild(groupElement);
 
-    // 添加学习笔记选项组
-    const noteGroup = document.createElement('optgroup');
-    noteGroup.label = '学习笔记';
-    noteGroup.appendChild(createOption('cornell', '康奈尔笔记'));
-    noteGroup.appendChild(createOption('student_note', '学生笔记'));
-    noteGroup.appendChild(createOption('meeting_note', '会议记录'));
-    noteGroup.appendChild(createOption('project_planning', '项目规划'));
-    paperTypeSelect.appendChild(noteGroup);
-
-    // 添加创意设计选项组
-    const creativeGroup = document.createElement('optgroup');
-    creativeGroup.label = '创意设计';
-    creativeGroup.appendChild(createOption('storyboard', '分镜模板'));
-    creativeGroup.appendChild(createOption('sketch', '草图设计'));
-    creativeGroup.appendChild(createOption('creative_log', '创意记录'));
-    paperTypeSelect.appendChild(creativeGroup);
-
-    // 添加日常记录选项组
-    const dailyGroup = document.createElement('optgroup');
-    dailyGroup.label = '日常记录';
-    dailyGroup.appendChild(createOption('vintage', '复古风格'));
-    dailyGroup.appendChild(createOption('minimalist_planner', '简约手账'));
-    dailyGroup.appendChild(createOption('children_template', '儿童模板'));
-    paperTypeSelect.appendChild(dailyGroup);
+        // 添加该组的所有选项
+        if (paperTypes[groupKey]) {
+            paperTypes[groupKey].forEach(option => {
+                const optElement = document.createElement('option');
+                optElement.value = option.value;
+                optElement.textContent = option.text;
+                optElement.setAttribute('data-i18n', option.i18n);
+                
+                // 调试：特别关注横线纸选项
+                if (option.value === 'lined') {
+                    console.log('添加横线纸选项');
+                }
+                
+                groupElement.appendChild(optElement);
+            });
+        }
+    }
 
     // 恢复之前选中的值
-    if (currentValue) {
+    try {
+        console.log('尝试设置选中值为:', currentValue);
         paperTypeSelect.value = currentValue;
-    } else {
-        paperTypeSelect.value = 'lined';
+        if (paperTypeSelect.value !== currentValue) {
+            console.warn('无法恢复之前的选中值，默认选择横线纸');
+            // 手动遍历所有选项寻找横线纸
+            for (let i = 0; i < paperTypeSelect.options.length; i++) {
+                if (paperTypeSelect.options[i].value === 'lined') {
+                    paperTypeSelect.selectedIndex = i;
+                    break;
+                }
+            }
+        }
+    } catch (e) {
+        console.error('设置选中值时出错:', e);
     }
-}
 
-// 创建选项的辅助函数
-function createOption(value, text) {
-    const option = document.createElement('option');
-    option.value = value;
-    option.textContent = text;
-    return option;
+    // 标记选项已初始化
+    window.optionsInitialized = true;
+    console.log('纸张类型选项设置完成，总选项数:', paperTypeSelect.options.length);
 }
 
 // 页面加载完成后初始化
-document.addEventListener('DOMContentLoaded', function() {
+window.addEventListener('load', function() {
+    console.log('页面完全加载，开始初始化选项');
+    
     // 初始化选项
     if (typeof forceDisplayOptions === 'function') {
         forceDisplayOptions();
+        console.log('选项初始化完成');
     }
     
     // 绑定纸张类型快速选择按钮

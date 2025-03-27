@@ -41,6 +41,7 @@ const translations = {
         },
         settings: {
             paperSettings: "纸张设置",
+            paperType: "纸张类型",
             lineColor: "线条颜色",
             lineStyle: "线条样式",
             lineSpacing: "线条间距",
@@ -158,6 +159,7 @@ const translations = {
         },
         settings: {
             paperSettings: "Paper Settings",
+            paperType: "Paper Type",
             lineColor: "Line Color",
             lineStyle: "Line Style",
             lineSpacing: "Line Spacing",

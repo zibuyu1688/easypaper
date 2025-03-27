@@ -787,6 +787,57 @@
             // Force display all options
             forceDisplayOptions();
             
+            // Bind Export PDF button event
+            const exportPdfButton = document.getElementById('export-pdf');
+            if (exportPdfButton) {
+                exportPdfButton.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    console.log('Click Export PDF button');
+                    
+                    // 获取SVG内容
+                    const svgElement = document.querySelector('#paper-preview svg');
+                    if (!svgElement) {
+                        console.error('SVG element not found');
+                        return;
+                    }
+                    
+                    // 使用jsPDF生成PDF
+                    const { jsPDF } = window.jspdf;
+                    
+                    // 创建A4大小的PDF
+                    const pdf = new jsPDF({
+                        orientation: 'portrait',
+                        unit: 'mm',
+                        format: 'a4'
+                    });
+                    
+                    // 将SVG转换为PDF
+                    window.svg2pdf(svgElement, pdf, {
+                        xOffset: 0,
+                        yOffset: 0,
+                        scale: 1
+                    }).then(() => {
+                        // 生成文件名
+                        const paperType = document.getElementById('paper-type').value || 'paper';
+                        const paperSize = document.getElementById('paper-size').value || 'a4';
+                        const filename = `${paperType}_${paperSize}_${new Date().getTime()}.pdf`;
+                        
+                        // 下载PDF
+                        pdf.save(filename);
+                    });
+                });
+            }
+            
+            // 绑定导出PNG按钮事件
+            const exportPngButton = document.getElementById('export-png');
+            if (exportPngButton) {
+                exportPngButton.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    console.log('Click Export PNG button');
+                    exportPNG();
+                });
+            }
+            
             if (typeof applyLanguage === 'function') {
                 console.log('Running applyLanguage');
                 applyLanguage();
@@ -1036,49 +1087,6 @@
             // 设置图像源
             img.src = svgUrl;
         }
-        
-        // 绑定导出PDF按钮事件
-        document.addEventListener('DOMContentLoaded', function() {
-            const exportPdfButton = document.getElementById('export-pdf');
-            if (exportPdfButton) {
-                exportPdfButton.addEventListener('click', function(e) {
-                    e.preventDefault();
-                    console.log('Click Export PDF button');
-                    
-                    // 获取SVG内容
-                    const svgElement = document.querySelector('#paper-preview svg');
-                    if (!svgElement) {
-                        console.error('SVG element not found');
-                        return;
-                    }
-                    
-                    // 使用jsPDF生成PDF
-                    const { jsPDF } = window.jspdf;
-                    
-                    // 创建A4大小的PDF
-                    const pdf = new jsPDF({
-                        orientation: 'portrait',
-                        unit: 'mm',
-                        format: 'a4'
-                    });
-                    
-                    // 将SVG转换为PDF
-                    window.svg2pdf(svgElement, pdf, {
-                        xOffset: 0,
-                        yOffset: 0,
-                        scale: 1
-                    }).then(() => {
-                        // 生成文件名
-                        const paperType = document.getElementById('paper-type').value || 'paper';
-                        const paperSize = document.getElementById('paper-size').value || 'a4';
-                        const filename = `${paperType}_${paperSize}_${new Date().getTime()}.pdf`;
-                        
-                        // 下载PDF
-                        pdf.save(filename);
-                    });
-                });
-            }
-        });
     </script>
 </body>
 </html> 
