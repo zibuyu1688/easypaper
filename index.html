@@ -175,129 +175,23 @@
         }
         
         .download-btn {
-            display: flex;
+            display: block;
             width: 100%;
-            align-items: center;
-            justify-content: center;
+            background-color: #4f46e5;
             color: white;
             border: none;
-            border-radius: 8px;
+            border-radius: 5px;
             padding: 12px;
             font-size: 1rem;
-            font-weight: 600;
+            font-weight: bold;
             cursor: pointer;
-            transition: all 0.3s ease;
+            transition: all 0.2s;
             margin-top: 20px;
             text-align: center;
-            position: relative;
-            overflow: hidden;
-            box-shadow: 0 5px 8px rgba(0, 0, 0, 0.2);
-            -webkit-tap-highlight-color: transparent;
         }
         
         .download-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
-        }
-        
-        .download-btn:active {
-            transform: translateY(0);
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-        }
-        
-        /* Ripple effect */
-        [data-animation="ripple"] {
-            position: relative;
-            overflow: hidden;
-        }
-        
-        [data-animation="ripple"]::after {
-            content: "";
-            display: block;
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            top: 0;
-            left: 0;
-            pointer-events: none;
-            background-image: radial-gradient(circle, #fff 10%, transparent 10.01%);
-            background-repeat: no-repeat;
-            background-position: 50%;
-            transform: scale(10, 10);
-            opacity: 0;
-            transition: transform .5s, opacity 1s;
-        }
-        
-        [data-animation="ripple"]:active::after {
-            transform: scale(0, 0);
-            opacity: .3;
-            transition: 0s;
-        }
-        
-        /* PDF button styling - rainbow gradient */
-        #export-pdf {
-            background: linear-gradient(135deg, #FF9A8B 0%, #FF6A88 55%, #FF99AC 100%);
-        }
-        
-        #export-pdf:hover {
-            background: linear-gradient(135deg, #FF6A88 0%, #FF99AC 55%, #FF9A8B 100%);
-        }
-        
-        /* PNG button styling - ocean gradient */
-        #export-png {
-            background: linear-gradient(135deg, #2AFADF 0%, #4C83FF 55%, #8A61FF 100%);
-        }
-        
-        #export-png:hover {
-            background: linear-gradient(135deg, #4C83FF 0%, #8A61FF 55%, #2AFADF 100%);
-        }
-        
-        /* Print button styling - forest gradient */
-        #print-paper {
-            background: linear-gradient(135deg, #43E97B 0%, #38F9D7 55%, #1DBDE6 100%);
-        }
-        
-        #print-paper:hover {
-            background: linear-gradient(135deg, #38F9D7 0%, #1DBDE6 55%, #43E97B 100%);
-        }
-        
-        /* 纸张类型快速选择按钮样式 */
-        .paper-type-btn {
-            transition: all 0.3s ease;
-            border: none;
-            font-weight: 500;
-            position: relative;
-            overflow: hidden;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-        }
-        
-        .paper-type-btn:hover {
-            transform: translateY(-1px);
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.12);
-        }
-        
-        /* 横线纸按钮 */
-        .paper-type-btn[data-type="lined"] {
-            background: linear-gradient(135deg, #90CAF9 0%, #64B5F6 100%);
-            color: #fff;
-        }
-        
-        /* 方格纸按钮 */
-        .paper-type-btn[data-type="grid"] {
-            background: linear-gradient(135deg, #81C784 0%, #4CAF50 100%);
-            color: #fff;
-        }
-        
-        /* 点阵纸按钮 */
-        .paper-type-btn[data-type="dot"] {
-            background: linear-gradient(135deg, #CE93D8 0%, #AB47BC 100%);
-            color: #fff;
-        }
-        
-        /* 空白纸按钮 */
-        .paper-type-btn[data-type="blank"] {
-            background: linear-gradient(135deg, #EEEEEE 0%, #BDBDBD 100%);
-            color: #424242;
+            background-color: #4338ca;
         }
     </style>
 </head>
@@ -336,71 +230,71 @@
                 <div class="control-group">
                     <label class="block text-sm font-medium text-gray-700 mb-1">
                         <i class="fas fa-file-alt mr-1 text-indigo-500"></i>
-                        <span>纸张类型</span>
+                        <span data-i18n="paperTypes.basic">纸张类型</span>
                     </label>
                     
                     <select id="paper-type" class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
                         <!-- 基础纸张 -->
-                        <optgroup label="基础纸张">
-                            <option value="blank">空白纸</option>
-                            <option value="lined" selected>横线纸</option>
-                            <option value="grid">方格纸</option>
-                            <option value="dot">点阵纸</option>
+                        <optgroup label="纸张类型" data-i18n="paperTypes.basic">
+                            <option value="blank" data-i18n="paperTypes.blank">空白纸</option>
+                            <option value="lined" selected data-i18n="paperTypes.lined">横线纸</option>
+                            <option value="grid" data-i18n="paperTypes.grid">方格纸</option>
+                            <option value="dot" data-i18n="paperTypes.dot">点阵纸</option>
                         </optgroup>
 
                         <!-- 中文练习纸 -->
-                        <optgroup label="中文练习">
-                            <option value="mizige">米字格</option>
-                            <option value="huigongge">回宫格</option>
-                            <option value="jiugongge">九宫格</option>
-                            <option value="chinesetianzi">田字格</option>
+                        <optgroup label="中文练习" data-i18n="paperTypes.chineseExercises">
+                            <option value="mizige" data-i18n="paperTypes.mizige">米字格</option>
+                            <option value="huigongge" data-i18n="paperTypes.huigongge">回宫格</option>
+                            <option value="jiugongge" data-i18n="paperTypes.jiugongge">九宫格</option>
+                            <option value="chinesetianzi" data-i18n="paperTypes.chinesetianzi">田字格</option>
                         </optgroup>
 
                         <!-- 特殊用途纸 -->
-                        <optgroup label="特殊用途">
-                            <option value="music">乐谱纸</option>
-                            <option value="isometric">等距网格</option>
-                            <option value="hexagonal">六边形网格</option>
-                            <option value="seyes">法式田字格</option>
-                            <option value="crossgrid">交叉网格</option>
+                        <optgroup label="特殊用途" data-i18n="paperTypes.specialPurpose">
+                            <option value="music" data-i18n="paperTypes.music">乐谱纸</option>
+                            <option value="isometric" data-i18n="paperTypes.isometric">等距网格</option>
+                            <option value="hexagonal" data-i18n="paperTypes.hexagonal">六边形网格</option>
+                            <option value="seyes" data-i18n="paperTypes.seyes">法式田字格</option>
+                            <option value="crossgrid" data-i18n="paperTypes.crossgrid">交叉网格</option>
                         </optgroup>
 
                         <!-- 学习笔记 -->
-                        <optgroup label="学习笔记">
-                            <option value="cornell">康奈尔笔记</option>
-                            <option value="student_note">学生笔记</option>
-                            <option value="meeting_note">会议记录</option>
-                            <option value="project_planning">项目规划</option>
+                        <optgroup label="学习笔记" data-i18n="paperTypes.learningNotes">
+                            <option value="cornell" data-i18n="paperTypes.cornell">康奈尔笔记</option>
+                            <option value="student_note" data-i18n="paperTypes.studentNote">学生笔记</option>
+                            <option value="meeting_note" data-i18n="paperTypes.meetingNote">会议记录</option>
+                            <option value="project_planning" data-i18n="paperTypes.projectPlanning">项目规划</option>
                         </optgroup>
 
                         <!-- 创意设计 -->
-                        <optgroup label="创意设计">
-                            <option value="storyboard">分镜模板</option>
-                            <option value="sketch">草图设计</option>
-                            <option value="creative_log">创意记录</option>
+                        <optgroup label="创意设计" data-i18n="paperTypes.creativeDesign">
+                            <option value="storyboard" data-i18n="paperTypes.storyboard">分镜模板</option>
+                            <option value="sketch" data-i18n="paperTypes.sketch">草图设计</option>
+                            <option value="creative_log" data-i18n="paperTypes.creativeLog">创意记录</option>
                         </optgroup>
 
                         <!-- 日常记录 -->
-                        <optgroup label="日常记录">
-                            <option value="vintage">复古风格</option>
-                            <option value="minimalist_planner">简约手账</option>
-                            <option value="children_template">儿童模板</option>
+                        <optgroup label="日常记录" data-i18n="paperTypes.dailyRecord">
+                            <option value="vintage" data-i18n="paperTypes.vintageNote">复古风格</option>
+                            <option value="minimalist_planner" data-i18n="paperTypes.minimalJournal">简约手账</option>
+                            <option value="children_template" data-i18n="paperTypes.childrenDrawing">儿童模板</option>
                         </optgroup>
                     </select>
                 </div>
                 
                 <!-- 纸张类型快速选择按钮 -->
                 <div class="grid grid-cols-2 gap-2 mt-2">
-                    <button type="button" class="paper-type-btn px-3 py-2 rounded text-sm flex items-center justify-center" data-type="lined" data-animation="ripple">
+                    <button type="button" class="paper-type-btn bg-blue-100 text-blue-700 px-3 py-2 rounded text-sm flex items-center justify-center" data-type="lined">
                         <i class="fas fa-minus mr-1"></i><span data-i18n="paperTypes.lined">横线纸</span>
                     </button>
-                    <button type="button" class="paper-type-btn px-3 py-2 rounded text-sm flex items-center justify-center" data-type="grid" data-animation="ripple">
+                    <button type="button" class="paper-type-btn bg-green-100 text-green-700 px-3 py-2 rounded text-sm flex items-center justify-center" data-type="grid">
                         <i class="fas fa-th mr-1"></i><span data-i18n="paperTypes.grid">方格纸</span>
                     </button>
-                    <button type="button" class="paper-type-btn px-3 py-2 rounded text-sm flex items-center justify-center" data-type="dot" data-animation="ripple">
+                    <button type="button" class="paper-type-btn bg-purple-100 text-purple-700 px-3 py-2 rounded text-sm flex items-center justify-center" data-type="dot">
                         <i class="fas fa-braille mr-1"></i><span data-i18n="paperTypes.dot">点阵纸</span>
                     </button>
-                    <button type="button" class="paper-type-btn px-3 py-2 rounded text-sm flex items-center justify-center" data-type="blank" data-animation="ripple">
+                    <button type="button" class="paper-type-btn bg-gray-100 text-gray-700 px-3 py-2 rounded text-sm flex items-center justify-center" data-type="blank">
                         <i class="far fa-square mr-1"></i><span data-i18n="paperTypes.blank">空白纸</span>
                     </button>
                 </div>
@@ -548,16 +442,12 @@
                 
                 <!-- 导出按钮 -->
                 <div class="control-group">
-                    <div class="grid grid-cols-3 gap-3">
-                        <button type="button" id="export-pdf" class="download-btn" data-animation="ripple">
+                    <div class="grid grid-cols-2 gap-4">
+                        <button type="button" id="export-pdf" class="download-btn">
                             <i class="fas fa-file-pdf mr-2"></i>
                             <span data-i18n="buttons.exportPDF">导出PDF</span>
                         </button>
-                        <button type="button" id="export-png" class="download-btn" data-animation="ripple">
-                            <i class="fas fa-file-image mr-2"></i>
-                            <span data-i18n="buttons.exportPNG">导出PNG</span>
-                        </button>
-                        <button type="button" id="print-paper" class="download-btn" data-animation="ripple">
+                        <button type="button" id="print-paper" class="download-btn bg-green-600 hover:bg-green-700">
                             <i class="fas fa-print mr-2"></i>
                             <span data-i18n="buttons.print">打印</span>
                         </button>
@@ -611,64 +501,20 @@
         </div>
     </div>
 
-    <!-- 新的页脚区域 -->
-    <div class="max-w-7xl mx-auto px-4 py-8">
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div>
-                <h3 class="text-lg font-medium text-gray-800 mb-4 flex items-center">
-                    <i class="fas fa-paper-plane mr-2 text-blue-500"></i>一页纸 EasyPaper
-                </h3>
-                <p class="text-gray-600">为您提供精美的自定义打印纸张，满足您的每一个创作需求。</p>
-            </div>
-            <div>
-                <h3 class="text-lg font-medium text-gray-800 mb-4 flex items-center">
-                    <i class="fas fa-envelope mr-2 text-purple-500"></i>联系我们
-                </h3>
-                <p class="text-gray-600">邮箱: 
-                    <a href="mailto:support@easypaper.me" class="text-blue-500 hover:underline flex items-center inline-flex">
-                        <i class="fas fa-at mr-1 text-green-500"></i>support@easypaper.me
-                    </a>
-                </p>
-                <div class="mt-2 flex space-x-4 text-sm text-gray-600">
-                    <a class="text-blue-500 hover:underline" href="https://www.easypaper.com/privacy">隐私政策</a>
-                    <span>|</span>
-                    <a class="text-blue-500 hover:underline" href="https://www.easypaper.com/privacy/terms">使用条款</a>
-                </div>
-            </div>
-            <div>
-                <h3 class="text-lg font-medium text-gray-800 mb-4 flex items-center">
-                    <i class="fas fa-link mr-2 text-pink-500"></i>其他产品
-                </h3>
-                <ul class="space-y-2">
-                    <li>
-                        <a href="https://www.aitool365.com/" target="_blank" rel="noopener noreferrer" class="text-blue-500 hover:underline flex items-center">
-                            <i class="fas fa-bolt mr-2 text-purple-500"></i>电商人AI导航
-                        </a>
-                    </li>
-                </ul>
-            </div>
-        </div>
-    </div>
-
     <!-- 页脚区域 -->
     <footer class="footer">
-        <p class="text-center text-gray-500 text-sm">&copy; 2025 一页纸 EasyPaper. 保留所有权利。</p>
+        <p>&copy; 2025 一页纸Easypaper. 保留所有权利。</p>
     </footer>
 
     <!-- JavaScript 脚本 -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="https://unpkg.com/svg2pdf.js/dist/svg2pdf.umd.min.js"></script>
     <script>
-        // 在这里设置标记变量以防止多次初始化
-        window.optionsInitialized = false;
-        
         // 全局变量，保存原始select内容
         window.originalOptions = [];
         
         // 保存原始选项
         function saveOriginalOptions() {
-            if (window.optionsInitialized) return;
-            
             const paperTypeSelect = document.getElementById('paper-type');
             if (paperTypeSelect) {
                 const options = paperTypeSelect.querySelectorAll('option');
@@ -685,8 +531,43 @@
         
         // 强制显示所有选项
         function forceDisplayOptions() {
-            // 如果已经初始化过，直接返回
-            if (window.optionsInitialized) return;
+            // 纸张类型定义
+            const allPaperTypes = [
+                // 基础纸张
+                { value: 'blank', i18nKey: 'paperTypes.blank', group: 'basic', text: '空白纸' },
+                { value: 'lined', i18nKey: 'paperTypes.lined', group: 'basic', text: '横线纸' },
+                { value: 'grid', i18nKey: 'paperTypes.grid', group: 'basic', text: '方格纸' },
+                { value: 'dot', i18nKey: 'paperTypes.dot', group: 'basic', text: '点阵纸' },
+                
+                // 中文练习
+                { value: 'mizige', i18nKey: 'paperTypes.mizige', group: 'chineseExercises', text: '米字格' },
+                { value: 'huigongge', i18nKey: 'paperTypes.huigongge', group: 'chineseExercises', text: '回宫格' },
+                { value: 'jiugongge', i18nKey: 'paperTypes.jiugongge', group: 'chineseExercises', text: '九宫格' },
+                { value: 'chinesetianzi', i18nKey: 'paperTypes.chinesetianzi', group: 'chineseExercises', text: '田字格' },
+                
+                // 特殊用途
+                { value: 'music', i18nKey: 'paperTypes.music', group: 'specialPurpose', text: '乐谱纸' },
+                { value: 'isometric', i18nKey: 'paperTypes.isometric', group: 'specialPurpose', text: '等距网格' },
+                { value: 'hexagonal', i18nKey: 'paperTypes.hexagonal', group: 'specialPurpose', text: '六边形网格' },
+                { value: 'seyes', i18nKey: 'paperTypes.seyes', group: 'specialPurpose', text: '法式田字格' },
+                { value: 'crossgrid', i18nKey: 'paperTypes.crossgrid', group: 'specialPurpose', text: '交叉网格' },
+                
+                // 学习笔记
+                { value: 'cornell', i18nKey: 'paperTypes.cornell', group: 'learningNotes', text: '康奈尔笔记' },
+                { value: 'student_note', i18nKey: 'paperTypes.studentNote', group: 'learningNotes', text: '学生笔记' },
+                { value: 'meeting_note', i18nKey: 'paperTypes.meetingNote', group: 'learningNotes', text: '会议记录' },
+                { value: 'project_planning', i18nKey: 'paperTypes.projectPlanning', group: 'learningNotes', text: '项目规划' },
+                
+                // 创意设计
+                { value: 'storyboard', i18nKey: 'paperTypes.storyboard', group: 'creativeDesign', text: '分镜模板' },
+                { value: 'sketch', i18nKey: 'paperTypes.sketch', group: 'creativeDesign', text: '草图设计' },
+                { value: 'creative_log', i18nKey: 'paperTypes.creativeLog', group: 'creativeDesign', text: '创意记录' },
+                
+                // 日常记录
+                { value: 'vintage', i18nKey: 'paperTypes.vintageNote', group: 'dailyRecord', text: '复古风格' },
+                { value: 'minimalist_planner', i18nKey: 'paperTypes.minimalJournal', group: 'dailyRecord', text: '简约手账' },
+                { value: 'children_template', i18nKey: 'paperTypes.childrenDrawing', group: 'dailyRecord', text: '儿童模板' }
+            ];
             
             // 获取下拉菜单元素
             const paperTypeSelect = document.getElementById('paper-type');
@@ -697,39 +578,200 @@
             
             // 保存当前选中的值
             const selectedValue = paperTypeSelect.value;
-            console.log("当前选中的纸张类型:", selectedValue);
             
-            // 保留当前内容并设置已初始化标记
-            window.optionsInitialized = true;
-            console.log('设置初始化标记以防止后续更改');
+            // 清空当前内容
+            paperTypeSelect.innerHTML = '';
+            
+            // 创建分组并添加选项
+            const groups = {
+                'basic': document.createElement('optgroup'),
+                'chineseExercises': document.createElement('optgroup'),
+                'specialPurpose': document.createElement('optgroup'),
+                'learningNotes': document.createElement('optgroup'),
+                'creativeDesign': document.createElement('optgroup'),
+                'dailyRecord': document.createElement('optgroup')
+            };
+            
+            // 设置分组标签
+            groups.basic.label = '纸张类型';
+            groups.basic.setAttribute('data-i18n', 'paperTypes.basic');
+            
+            groups.chineseExercises.label = '中文练习';
+            groups.chineseExercises.setAttribute('data-i18n', 'paperTypes.chineseExercises');
+            
+            groups.specialPurpose.label = '特殊用途';
+            groups.specialPurpose.setAttribute('data-i18n', 'paperTypes.specialPurpose');
+            
+            groups.learningNotes.label = '学习笔记';
+            groups.learningNotes.setAttribute('data-i18n', 'paperTypes.learningNotes');
+            
+            groups.creativeDesign.label = '创意设计';
+            groups.creativeDesign.setAttribute('data-i18n', 'paperTypes.creativeDesign');
+            
+            groups.dailyRecord.label = '日常记录';
+            groups.dailyRecord.setAttribute('data-i18n', 'paperTypes.dailyRecord');
+            
+            // 添加分组到select
+            for (const key in groups) {
+                paperTypeSelect.appendChild(groups[key]);
+            }
+            
+            // 添加所有选项
+            allPaperTypes.forEach(paperType => {
+                if (groups[paperType.group]) {
+                    const option = document.createElement('option');
+                    option.value = paperType.value;
+                    option.textContent = paperType.text;
+                    option.setAttribute('data-i18n', paperType.i18nKey);
+                    
+                    // 如果是之前选中的值，则设为选中
+                    if (paperType.value === selectedValue) {
+                        option.selected = true;
+                    }
+                    
+                    groups[paperType.group].appendChild(option);
+                }
+            });
+            
+            console.log('已强制显示所有纸张类型选项');
         }
         
         // 在页面加载完成后立即执行国际化并直接设置内容
         document.addEventListener('DOMContentLoaded', () => {
-            console.log('DOM已加载，正在初始化纸张类型选项');
+            console.log('DOM已加载');
+            saveOriginalOptions();
             
-            // 设置为已初始化，防止被其他脚本移除选项
-            window.optionsInitialized = true;
-            console.log("锁定纸张类型选项以防止移除");
+            // 强制显示所有选项
+            forceDisplayOptions();
             
-            // 绑定纸张类型快速选择按钮
-            const typeButtons = document.querySelectorAll('.paper-type-btn');
-            if (typeButtons.length > 0) {
-                typeButtons.forEach(button => {
-                    button.addEventListener('click', function() {
-                        const type = this.getAttribute('data-type');
-                        const paperTypeSelect = document.getElementById('paper-type');
-                        if (paperTypeSelect) {
-                            paperTypeSelect.value = type;
-                            // 触发change事件
-                            const event = new Event('change', { bubbles: true });
-                            paperTypeSelect.dispatchEvent(event);
-                            console.log('快速选择纸张类型:', type);
-                        }
-                    });
-                });
+            if (typeof initLanguage === 'function') {
+                console.log('执行initLanguage');
+                initLanguage();
             }
             
+            // 强制直接设置select内容
+            setTimeout(() => {
+                console.log('强制设置下拉选项内容');
+                const paperTypeSelect = document.getElementById('paper-type');
+                if (!paperTypeSelect) {
+                    console.error('找不到paper-type元素');
+                    return;
+                }
+                
+                // 直接设置optgroup标签
+                const optgroups = paperTypeSelect.querySelectorAll('optgroup');
+                optgroups.forEach(optgroup => {
+                    const key = optgroup.getAttribute('data-i18n');
+                    if (key) {
+                        if (window.translations && window.translations.zh) {
+                            try {
+                                // 从translations中获取对应文本
+                                const parts = key.split('.');
+                                let value = window.translations.zh;
+                                for (const part of parts) {
+                                    if (value[part]) {
+                                        value = value[part];
+                                    }
+                                }
+                                if (typeof value === 'string') {
+                                    optgroup.label = value;
+                                    console.log('设置optgroup:', key, '->', value);
+                                }
+                            } catch (e) {
+                                console.error('设置optgroup出错:', e);
+                            }
+                        }
+                    }
+                });
+                
+                // 直接设置option文本
+                paperTypeSelect.querySelectorAll('option').forEach(option => {
+                    const key = option.getAttribute('data-i18n');
+                    if (key) {
+                        if (window.translations && window.translations.zh) {
+                            try {
+                                // 从translations中获取对应文本
+                                const parts = key.split('.');
+                                let value = window.translations.zh;
+                                for (const part of parts) {
+                                    if (value[part]) {
+                                        value = value[part];
+                                    }
+                                }
+                                if (typeof value === 'string') {
+                                    option.textContent = value;
+                                    console.log('设置option:', key, '->', value);
+                                }
+                            } catch (e) {
+                                console.error('设置option出错:', e);
+                            }
+                        }
+                    }
+                });
+            }, 0);
+            
+            // 添加调试按钮功能
+            const debugButton = document.getElementById('debug-i18n');
+            if (debugButton) {
+                debugButton.addEventListener('click', function() {
+                    console.log('调试按钮被点击，重新应用翻译并显示所有选项');
+                    
+                    // 强制显示所有选项
+                    forceDisplayOptions();
+                    
+                    // 使用正确的语言切换方式
+                    if (typeof switchLanguage === 'function') {
+                        switchLanguage('zh');
+                        
+                        // 同时强制直接翻译select元素
+                        const paperTypeSelect = document.getElementById('paper-type');
+                        if (paperTypeSelect) {
+                            paperTypeSelect.querySelectorAll('optgroup').forEach(optgroup => {
+                                const key = optgroup.getAttribute('data-i18n');
+                                if (key && window.translations && window.translations.zh) {
+                                    try {
+                                        const parts = key.split('.');
+                                        let value = window.translations.zh;
+                                        for (const part of parts) {
+                                            if (value[part]) value = value[part];
+                                        }
+                                        if (typeof value === 'string') {
+                                            optgroup.label = value;
+                                            console.log('调试: 设置optgroup', key, '->', value);
+                                        }
+                                    } catch (e) {
+                                        console.error('调试: 设置optgroup出错', e);
+                                    }
+                                }
+                            });
+                            
+                            paperTypeSelect.querySelectorAll('option').forEach(option => {
+                                const key = option.getAttribute('data-i18n');
+                                if (key && window.translations && window.translations.zh) {
+                                    try {
+                                        const parts = key.split('.');
+                                        let value = window.translations.zh;
+                                        for (const part of parts) {
+                                            if (value[part]) value = value[part];
+                                        }
+                                        if (typeof value === 'string') {
+                                            option.textContent = value;
+                                            console.log('调试: 设置option', key, '->', value);
+                                        }
+                                    } catch (e) {
+                                        console.error('调试: 设置option出错', e);
+                                    }
+                                }
+                            });
+                        }
+                    } else {
+                        console.error('switchLanguage函数不可用');
+                    }
+                });
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', function() {
             // 添加语言切换按钮的事件监听器
             const zhButton = document.getElementById('lang-zh');
             const enButton = document.getElementById('lang-en');

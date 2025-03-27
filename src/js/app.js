@@ -27,21 +27,21 @@ const paperTypeOptions = [
 document.addEventListener('DOMContentLoaded', function() {
   const paperTypeSelect = document.getElementById('paperType');
   
-  // 如果元素存在，并且还没有初始化过，则加载选项
-  if (paperTypeSelect && !window.optionsInitialized) {
-    // 检查是否已经有选项
-    if (paperTypeSelect.options.length === 0) {
-      // 添加选项
-      paperTypeOptions.forEach(option => {
-        const optElement = document.createElement('option');
-        optElement.value = option.value;
-        optElement.textContent = option.label;
-        paperTypeSelect.appendChild(optElement);
-      });
-      
-      // 选择默认值
-      paperTypeSelect.value = '';
-    }
+  // 如果元素存在，则加载选项
+  if (paperTypeSelect) {
+    // 清空现有选项
+    paperTypeSelect.innerHTML = '';
+    
+    // 添加选项
+    paperTypeOptions.forEach(option => {
+      const optElement = document.createElement('option');
+      optElement.value = option.value;
+      optElement.textContent = option.label;
+      paperTypeSelect.appendChild(optElement);
+    });
+    
+    // 选择默认值
+    paperTypeSelect.value = '';
     
     // 添加变更事件监听器
     paperTypeSelect.addEventListener('change', function() {

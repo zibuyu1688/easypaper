@@ -254,57 +254,6 @@
         </div>
     </main>
 
-    <!-- Card Navigation and Load More -->
-    <div class="flex justify-center mt-12">
-        <button id="load-more" class="px-6 py-3 bg-blue-500 text-white rounded-lg hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-400 transition duration-200">
-            <i class="fas fa-sync-alt mr-2"></i><span data-i18n="buttons.loadMore">Load More</span>
-        </button>
-    </div>
-    
-    <!-- New Footer Section -->
-    <div class="max-w-7xl mx-auto px-4 py-8 mt-16">
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div>
-                <h3 class="text-lg font-medium text-gray-800 mb-4 flex items-center">
-                    <i class="fas fa-paper-plane mr-2 text-blue-500"></i>EasyPaper
-                </h3>
-                <p class="text-gray-600">Providing beautiful customized printing paper to meet all your creative needs.</p>
-            </div>
-            <div>
-                <h3 class="text-lg font-medium text-gray-800 mb-4 flex items-center">
-                    <i class="fas fa-envelope mr-2 text-purple-500"></i>Contact Us
-                </h3>
-                <p class="text-gray-600">Email: 
-                    <a href="mailto:support@easypaper.me" class="text-blue-500 hover:underline flex items-center inline-flex">
-                        <i class="fas fa-at mr-1 text-green-500"></i>support@easypaper.me
-                    </a>
-                </p>
-                <div class="mt-2 flex space-x-4 text-sm text-gray-600">
-                    <a class="text-blue-500 hover:underline" href="https://www.easypaper.com/privacy">Privacy Policy</a>
-                    <span>|</span>
-                    <a class="text-blue-500 hover:underline" href="https://www.easypaper.com/privacy/terms">Terms of Use</a>
-                </div>
-            </div>
-            <div>
-                <h3 class="text-lg font-medium text-gray-800 mb-4 flex items-center">
-                    <i class="fas fa-link mr-2 text-pink-500"></i>Other Products
-                </h3>
-                <ul class="space-y-2">
-                    <li>
-                        <a href="https://www.aitool365.com/" target="_blank" rel="noopener noreferrer" class="text-blue-500 hover:underline flex items-center">
-                            <i class="fas fa-bolt mr-2 text-purple-500"></i>E-commerce AI Tools
-                        </a>
-                    </li>
-                </ul>
-            </div>
-        </div>
-    </div>
-
-    <!-- Footer -->
-    <footer class="mt-16 pb-8">
-        <p class="text-center text-gray-500 text-sm">&copy; 2025 EasyPaper. All rights reserved.</p>
-    </footer>
-
     <!-- JavaScript -->
     <script>
         // Handle template card clicks
@@ -332,14 +281,6 @@
                     window.location.href = 'templates.html';
                 });
             }
-        });
-
-        // 在页面加载完成后立即执行选项初始化
-        document.addEventListener('DOMContentLoaded', () => {
-            console.log('DOM loaded, locking template options to prevent removal');
-            
-            // 设置为已初始化，防止被其他脚本移除选项
-            window.optionsInitialized = true;
         });
     </script>
 </body>
