@@ -15,9 +15,13 @@
     </script>
     <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
-    <script type="module">
-        import { applyLanguage } from './src/js/i18n.js';
-        document.addEventListener('DOMContentLoaded', applyLanguage);
+    <script src="./src/js/i18n.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (typeof applyLanguage === 'function') {
+                applyLanguage();
+            }
+        });
     </script>
     <style>
         body {
@@ -90,22 +94,22 @@
                 </div>
             </a>
 
-            <a href="index.html?type=lined&spacing=8&width=0.5" class="template-card p-6">
+            <a href="index.html?type=lined&spacing=10&width=0.5" class="template-card p-6">
                 <div class="template-icon"><i class="fas fa-bars icon-blue"></i></div>
                 <h3 class="text-lg font-semibold mb-2">横线纸</h3>
                 <p class="text-gray-600 mb-4">适合日常笔记使用的横线纸模板</p>
                 <div class="template-specs">
-                    <div data-i18n="specs.lineSpacing">线条间距: 8mm</div>
+                    <div data-i18n="specs.lineSpacing">线条间距: 10mm</div>
                     <div data-i18n="specs.lineWidth">线条粗细: 0.5px</div>
                 </div>
             </a>
 
-            <a href="index.html?type=grid&spacing=5&width=0.3" class="template-card p-6">
+            <a href="index.html?type=grid&spacing=10&width=0.3" class="template-card p-6">
                 <div class="template-icon"><i class="fas fa-th icon-green"></i></div>
                 <h3 class="text-lg font-semibold mb-2">方格纸</h3>
                 <p class="text-gray-600 mb-4">适合数学计算和绘制图表</p>
                 <div class="template-specs">
-                    <div data-i18n="specs.lineSpacing">线条间距: 5mm</div>
+                    <div data-i18n="specs.lineSpacing">线条间距: 10mm</div>
                     <div data-i18n="specs.lineWidth">线条粗细: 0.3px</div>
                 </div>
             </a>
@@ -131,23 +135,23 @@
                 </div>
             </a>
 
-            <a href="index.html?type=hexagonal&spacing=15&width=0.3" class="template-card p-6">
+            <a href="index.html?type=hexagonal&spacing=10&width=0.3" class="template-card p-6">
                 <div class="template-icon"><i class="fas fa-hexagon icon-cyan"></i></div>
                 <h3 class="text-lg font-semibold mb-2">六边形网格纸</h3>
                 <p class="text-gray-600 mb-4">适合游戏设计和有机形状绘制</p>
                 <div class="template-specs">
-                    <div data-i18n="specs.lineSpacing">线条间距: 15mm</div>
+                    <div data-i18n="specs.lineSpacing">线条间距: 10mm</div>
                     <div data-i18n="specs.lineWidth">线条粗细: 0.3px</div>
                 </div>
             </a>
 
             <!-- 中文练习纸 -->
-            <a href="index.html?type=mizige&spacing=20&width=0.6" class="template-card p-6">
+            <a href="index.html?type=mizige&spacing=10&width=0.6" class="template-card p-6">
                 <div class="template-icon"><i class="fas fa-star icon-yellow"></i></div>
                 <h3 class="text-lg font-semibold mb-2">米字格</h3>
                 <p class="text-gray-600 mb-4">传统书法练习用米字格，适合练习楷书和行书</p>
                 <div class="template-specs">
-                    <div data-i18n="specs.lineSpacing">线条间距: 20mm</div>
+                    <div data-i18n="specs.lineSpacing">线条间距: 10mm</div>
                     <div data-i18n="specs.lineWidth">线条粗细: 0.6px</div>
                 </div>
             </a>
@@ -158,6 +162,16 @@
                 <p class="text-gray-600 mb-4">九宫格内分小格的书法练习纸，适合练习笔画细节</p>
                 <div class="template-specs">
                     <div data-i18n="specs.lineSpacing">线条间距: 25mm</div>
+                    <div data-i18n="specs.lineWidth">线条粗细: 0.6px</div>
+                </div>
+            </a>
+
+            <a href="index.html?type=chinesetianzi&spacing=10&width=0.6" class="template-card p-6">
+                <div class="template-icon"><i class="fas fa-th-large icon-blue"></i></div>
+                <h3 class="text-lg font-semibold mb-2">田字格</h3>
+                <p class="text-gray-600 mb-4">传统汉字书写练习格，适合初学者书法练习</p>
+                <div class="template-specs">
+                    <div data-i18n="specs.lineSpacing">线条间距: 10mm</div>
                     <div data-i18n="specs.lineWidth">线条粗细: 0.6px</div>
                 </div>
             </a>
@@ -255,6 +269,16 @@
                 </div>
             </a>
 
+            <a href="index.html?type=isometric&spacing=10&width=0.3" class="template-card p-6">
+                <div class="template-icon"><i class="fas fa-th-large icon-green"></i></div>
+                <h3 class="text-lg font-semibold mb-2">等距网格</h3>
+                <p class="text-gray-600 mb-4">适合三维设计和空间规划的等距网格纸</p>
+                <div class="template-specs">
+                    <div data-i18n="specs.lineSpacing">线条间距: 10mm</div>
+                    <div data-i18n="specs.lineWidth">线条粗细: 0.3px</div>
+                </div>
+            </a>
+
             <a href="index.html?type=crossgrid&spacing=10&width=0.4" class="template-card p-6">
                 <div class="template-icon"><i class="fas fa-plus icon-purple"></i></div>
                 <h3 class="text-lg font-semibold mb-2">交叉格</h3>
@@ -267,19 +291,6 @@
         </div>
     </main>
 
-    <script src="src/js/i18n.js" type="module"></script>
-    <script type="module">
-        // 导入语言模块和功能
-        import { initLanguage, switchLanguage } from './src/js/i18n.js';
-        
-        // 将switchLanguage绑定到全局
-        window.switchLanguage = switchLanguage;
-        
-        // 初始化语言
-        document.addEventListener('DOMContentLoaded', () => {
-            initLanguage();
-        });
-    </script>
     <script>
         // 处理模板点击事件
         document.querySelectorAll('.template-card').forEach(card => {

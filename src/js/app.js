@@ -17,7 +17,10 @@ const paperTypeOptions = [
   { value: 'huigongge', label: '回宫格' },
   { value: 'jiugongge', label: '九宫格' },
   { value: 'tianzige', label: '田字格' },
-  { value: 'seyes', label: '法式田字格 (Seyes)' }
+  { value: 'seyes', label: '法式田字格 (Seyes)' },
+  { value: 'vintage', label: '复古风格' },
+  { value: 'minimalist_planner', label: '简约手账' },
+  { value: 'children_template', label: '儿童模板' }
 ]; 
 
 // 加载纸张类型选项到下拉列表

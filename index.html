@@ -13,24 +13,33 @@
 
       gtag('config', 'G-P494SCHEX0');
     </script>
+    <!-- CDN资源 -->
     <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/svg2pdf.js/2.2.1/svg2pdf.umd.min.js"></script>
-    <script type="module">
-        import { applyLanguage } from './src/js/i18n.js';
-        document.addEventListener('DOMContentLoaded', applyLanguage);
+    <script src="./src/js/i18n.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (typeof applyLanguage === 'function') {
+                applyLanguage().catch(error => {
+                    console.error('语言加载失败:', error);
+                });
+            }
+        });
     </script>
     <style>
+        /* 添加基础样式以防止资源加载失败时页面完全不可用 */
         body {
             background-color: #f5f7fb;
             font-family: "SimHei", "黑体", sans-serif;
+            margin: 0;
+            padding: 0;
         }
         .header {
             background: linear-gradient(135deg, #4e54c8 0%, #8f94fb 100%);
             color: white;
         }
-        /* 其他样式保持不变 */
         /* 打印样式 */
         @media print {
             @page {
@@ -38,7 +47,6 @@
                 margin: 0;
             }
             
-            /* 隐藏所有元素 */
             html, body, div, header, footer, .control-panel, .preview-panel, .main-content, #about {
                 background: white !important;
                 box-shadow: none !important;
@@ -50,7 +58,6 @@
                 display: none !important;
             }
             
-            /* 仅显示SVG */
             #paper-preview {
                 display: block !important;
                 position: absolute !important;
@@ -66,27 +73,6 @@
                 width: 100% !important;
                 height: 100% !important;
             }
-        }
-        
-        .page-header {
-            text-align: center;
-            padding: 20px 0;
-            background: linear-gradient(135deg, #4f46e5, #9333ea);
-            color: white;
-            margin-bottom: 30px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-        }
-        
-        .page-title {
-            font-size: 2.5rem;
-            font-weight: bold;
-            margin: 0;
-        }
-        
-        .page-subtitle {
-            font-size: 1rem;
-            opacity: 0.9;
-            margin-top: 8px;
         }
         
         .main-content {
@@ -204,45 +190,6 @@
         .download-btn:hover {
             background-color: #4338ca;
         }
-        
-        /* 紧急修复样式 */
-        #emergency-refresh-btn {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            z-index: 9999;
-            padding: 10px 15px;
-            background-color: #4f46e5;
-            color: white;
-            border: none;
-            border-radius: 5px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
-            cursor: pointer;
-        }
-        
-        /* 语言切换按钮样式 */
-        .lang-switch {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 6px 12px;
-            background-color: white;
-            border-radius: 6px;
-            color: #4f46e5;
-            font-weight: 500;
-            transition: all 0.2s;
-        }
-        
-        .lang-switch:hover {
-            background-color: #f3f4f6;
-        }
-        
-        .lang-switch img {
-            width: 20px;
-            height: 15px;
-            object-fit: cover;
-            border-radius: 2px;
-        }
     </style>
 </head>
 <body>
@@ -326,9 +273,9 @@
 
                         <!-- 日常记录 -->
                         <optgroup label="日常记录" data-i18n="paperTypes.dailyRecord">
-                            <option value="vintage_note" data-i18n="paperTypes.vintageNote">复古风格</option>
-                            <option value="minimal_journal" data-i18n="paperTypes.minimalJournal">简约手账</option>
-                            <option value="children_drawing" data-i18n="paperTypes.childrenDrawing">儿童模板</option>
+                            <option value="vintage" data-i18n="paperTypes.vintageNote">复古风格</option>
+                            <option value="minimalist_planner" data-i18n="paperTypes.minimalJournal">简约手账</option>
+                            <option value="children_template" data-i18n="paperTypes.childrenDrawing">儿童模板</option>
                         </optgroup>
                     </select>
                 </div>
@@ -420,7 +367,7 @@
                     <!-- 线条间距 -->
                     <div class="mb-3">
                         <label class="block text-sm text-gray-600 mb-1" data-i18n="settings.lineSpacing">线条间距 (mm)</label>
-                        <input type="range" id="line-spacing" min="5" max="20" value="10" 
+                        <input type="range" id="line-spacing" min="1" max="50" value="10" 
                                class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer">
                         <div class="text-sm text-gray-600 mt-1">
                             <span id="line-spacing-value">10mm</span>
@@ -559,17 +506,13 @@
     <!-- JavaScript 脚本 -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="https://unpkg.com/svg2pdf.js/dist/svg2pdf.umd.min.js"></script>
-    <script src="src/js/i18n.js" type="module"></script>
-    <script type="module">
-        // 导入语言模块和功能
-        import { initLanguage, switchLanguage } from './src/js/i18n.js';
-        
-        // 将switchLanguage绑定到全局
-        window.switchLanguage = switchLanguage;
-        
+    <script src="src/js/i18n.js"></script>
+    <script>
         // 初始化语言
         document.addEventListener('DOMContentLoaded', () => {
-            initLanguage();
+            if (typeof initLanguage === 'function') {
+                initLanguage();
+            }
         });
     </script>
     <script src="src/js/editor.js"></script>

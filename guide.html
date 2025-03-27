@@ -15,17 +15,12 @@
     </script>
     <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
-    <script src="src/js/i18n.js" type="module"></script>
-    <script type="module">
-        // 导入语言模块和功能
-        import { initLanguage, switchLanguage } from './src/js/i18n.js';
-        
-        // 将switchLanguage绑定到全局
-        window.switchLanguage = switchLanguage;
-        
-        // 初始化语言
+    <script src="./src/js/i18n.js"></script>
+    <script>
         document.addEventListener('DOMContentLoaded', () => {
-            initLanguage();
+            if (typeof initLanguage === 'function') {
+                initLanguage();
+            }
         });
     </script>
     <style>
