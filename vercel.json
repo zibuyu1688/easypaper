@@ -1,14 +1,36 @@
 {
-  "routes": [
-    { "src": "/zh", "dest": "/index.html" },
-    { "src": "/papertemplates", "dest": "/en/templates.html" },
-    { "src": "/papertemplates/zh", "dest": "/templates.html" },
-    { "src": "/guide", "dest": "/en/guide.html" },
-    { "src": "/guide/zh", "dest": "/guide.html" },
-    { "src": "/privacy", "dest": "/en/privacy.html" },
-    { "src": "/privacy/zh", "dest": "/privacy.html" },
-    { "src": "/terms", "dest": "/en/terms.html" },
-    { "src": "/terms/zh", "dest": "/terms.html" }
+  "rewrites": [
+    { "source": "/zh", "destination": "/index.html" },
+    { "source": "/zh/", "destination": "/index.html" },
+    { "source": "/", "destination": "/en/index.html" },
+    { "source": "/papertemplates", "destination": "/en/templates.html" },
+    { "source": "/papertemplates/", "destination": "/en/templates.html" },
+    { "source": "/papertemplates/zh", "destination": "/templates.html" },
+    { "source": "/papertemplates/zh/", "destination": "/templates.html" },
+    { "source": "/guide", "destination": "/en/guide.html" },
+    { "source": "/guide/", "destination": "/en/guide.html" },
+    { "source": "/guide/zh", "destination": "/guide.html" },
+    { "source": "/guide/zh/", "destination": "/guide.html" },
+    { "source": "/privacy", "destination": "/en/privacy.html" },
+    { "source": "/privacy/", "destination": "/en/privacy.html" },
+    { "source": "/privacy/zh", "destination": "/privacy.html" },
+    { "source": "/privacy/zh/", "destination": "/privacy.html" },
+    { "source": "/terms", "destination": "/en/terms.html" },
+    { "source": "/terms/", "destination": "/en/terms.html" },
+    { "source": "/terms/zh", "destination": "/terms.html" },
+    { "source": "/terms/zh/", "destination": "/terms.html" }
   ],
-  "trailingSlash": false
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    }
+  ]
 } 
