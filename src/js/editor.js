@@ -1384,78 +1384,6 @@
         }
     }
 
-    // 导出PNG
-    async function exportToPNG() {
-        try {
-            // 获取SVG元素
-            const svgElement = document.querySelector('#paper-preview svg');
-            if (!svgElement) {
-                console.error('找不到SVG元素');
-                return;
-            }
-
-            // 克隆SVG以避免修改原始SVG
-            const clonedSvg = svgElement.cloneNode(true);
-            
-            // 获取SVG的尺寸
-            const settings = getSettings();
-            const width = settings.width;
-            const height = settings.height;
-            
-            // 设置SVG的背景颜色为当前背景色
-            clonedSvg.style.backgroundColor = settings.backgroundColor;
-            
-            // 将SVG转换为blob URL
-            const svgData = new XMLSerializer().serializeToString(clonedSvg);
-            const svgBlob = new Blob([svgData], {type: 'image/svg+xml;charset=utf-8'});
-            const svgUrl = URL.createObjectURL(svgBlob);
-            
-            // 创建Image对象加载SVG
-            const img = new Image();
-            img.onload = function() {
-                // 创建Canvas
-                const canvas = document.createElement('canvas');
-                
-                // 设置Canvas尺寸（将毫米转换为像素，假设96dpi）
-                const pxPerMm = 96 / 25.4; // 1英寸=25.4毫米，96dpi
-                canvas.width = Math.round(width * pxPerMm);
-                canvas.height = Math.round(height * pxPerMm);
-                
-                // 获取Canvas上下文并绘制图像
-                const ctx = canvas.getContext('2d');
-                ctx.fillStyle = settings.backgroundColor;
-                ctx.fillRect(0, 0, canvas.width, canvas.height);
-                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-                
-                // 转换为PNG并下载
-                const pngUrl = canvas.toDataURL('image/png');
-                
-                // 创建下载链接
-                const a = document.createElement('a');
-                a.href = pngUrl;
-                a.download = 'easypaper.png';
-                document.body.appendChild(a);
-                a.click();
-                document.body.removeChild(a);
-                
-                // 释放Blob URL
-                URL.revokeObjectURL(svgUrl);
-            };
-            
-            img.onerror = function() {
-                console.error('加载SVG时发生错误');
-                URL.revokeObjectURL(svgUrl);
-                alert('导出PNG时发生错误，请稍后重试');
-            };
-            
-            // 加载SVG
-            img.src = svgUrl;
-        } catch (error) {
-            console.error('导出PNG时发生错误:', error);
-            alert('导出PNG时发生错误，请稍后重试');
-        }
-    }
-
     // 绑定事件
     function bindEvents() {
         // 纸张类型切换
@@ -1756,12 +1684,6 @@
         const exportButton = document.getElementById('export-pdf');
         if (exportButton) {
             exportButton.addEventListener('click', exportToPDF);
-        }
-
-        // 导出PNG按钮
-        const exportPNGButton = document.getElementById('export-png');
-        if (exportPNGButton) {
-            exportPNGButton.addEventListener('click', exportToPNG);
         }
     }
 
