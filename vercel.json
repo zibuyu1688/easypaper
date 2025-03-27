@@ -1,0 +1,14 @@
+{
+  "routes": [
+    { "src": "/zh", "dest": "/index.html" },
+    { "src": "/papertemplates", "dest": "/en/templates.html" },
+    { "src": "/papertemplates/zh", "dest": "/templates.html" },
+    { "src": "/guide", "dest": "/en/guide.html" },
+    { "src": "/guide/zh", "dest": "/guide.html" },
+    { "src": "/privacy", "dest": "/en/privacy.html" },
+    { "src": "/privacy/zh", "dest": "/privacy.html" },
+    { "src": "/terms", "dest": "/en/terms.html" },
+    { "src": "/terms/zh", "dest": "/terms.html" }
+  ],
+  "trailingSlash": false
+} 
