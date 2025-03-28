@@ -1,0 +1,20 @@
+/* 引入Google Sans Display和思源黑体 */
+@import url('https://fonts.googleapis.com/css2?family=Google+Sans+Display:wght@400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
+
+/* 全局字体设置 */
+html, body {
+    font-family: 'Google Sans Display', 'Noto Sans SC', Roboto, Arial, sans-serif;
+}
+
+/* 英文元素字体 */
+[lang="en"] {
+    font-family: 'Google Sans Display', Roboto, Arial, sans-serif;
+}
+
+/* 中文元素字体 */
+[lang="zh"], [lang="zh-CN"] {
+    font-family: 'Noto Sans SC', '黑体', 'SimHei', 'Google Sans Display', Roboto, Arial, sans-serif;
+}
+
+/* ... existing code ... */ 

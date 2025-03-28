@@ -117,7 +117,7 @@ const translations = {
         }
     },
     en: {
-        title: "PaperMe",
+        title: "一页纸EasyPaper",
         nav: {
             home: "Home",
             templates: "Templates",
