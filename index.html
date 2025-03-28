@@ -35,7 +35,7 @@
         /* 添加基础样式以防止资源加载失败时页面完全不可用 */
         body {
             background-color: #f5f7fb;
-            font-family: "SimHei", "黑体", sans-serif;
+            font-family: "Microsoft YaHei", "Source Han Sans CN", "Noto Sans SC", "SimHei", sans-serif;
             margin: 0;
             padding: 0;
         }
@@ -200,8 +200,11 @@
     <header class="header p-4">
         <div class="container mx-auto flex justify-between items-center">
             <div class="flex items-center space-x-2">
-                <i class="fas fa-file-alt text-white text-2xl"></i>
-                <h1 class="text-xl font-bold" data-i18n="title">一页纸 EasyPaper</h1>
+                <img src="assets/images/logo.svg" 
+                     alt="EasyPaper Logo" 
+                     class="h-16 w-auto"
+                     style="color: white; fill: currentColor;">
+                <h1 class="text-3xl font-extrabold" data-i18n="title">一页纸 EasyPaper</h1>
             </div>
             <nav class="flex items-center space-x-6">
                 <a href="index.html" class="text-white hover:text-gray-100" data-i18n="nav.home">首页</a>
@@ -230,18 +233,19 @@
                 <div class="control-group">
                     <label class="block text-sm font-medium text-gray-700 mb-1">
                         <i class="fas fa-file-alt mr-1 text-indigo-500"></i>
-                        <span data-i18n="paperTypes.basic">纸张类型</span>
+                        <span data-i18n="settings.paperType">纸张类型</span>
                     </label>
                     
-                    <select id="paper-type" class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <!-- 固定结构的select，不通过js操作 -->
+                    <select id="paper-type-fixed" class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" style="display:none">
                         <!-- 基础纸张 -->
-                        <optgroup label="纸张类型" data-i18n="paperTypes.basic">
+                        <optgroup label="基础纸张" data-i18n="paperTypes.basic">
                             <option value="blank" data-i18n="paperTypes.blank">空白纸</option>
                             <option value="lined" selected data-i18n="paperTypes.lined">横线纸</option>
                             <option value="grid" data-i18n="paperTypes.grid">方格纸</option>
                             <option value="dot" data-i18n="paperTypes.dot">点阵纸</option>
                         </optgroup>
-
+                        
                         <!-- 中文练习纸 -->
                         <optgroup label="中文练习" data-i18n="paperTypes.chineseExercises">
                             <option value="mizige" data-i18n="paperTypes.mizige">米字格</option>
@@ -281,22 +285,55 @@
                             <option value="children_template" data-i18n="paperTypes.childrenDrawing">儿童模板</option>
                         </optgroup>
                     </select>
-                </div>
-                
-                <!-- 纸张类型快速选择按钮 -->
-                <div class="grid grid-cols-2 gap-2 mt-2">
-                    <button type="button" class="paper-type-btn bg-blue-100 text-blue-700 px-3 py-2 rounded text-sm flex items-center justify-center" data-type="lined">
-                        <i class="fas fa-minus mr-1"></i><span data-i18n="paperTypes.lined">横线纸</span>
-                    </button>
-                    <button type="button" class="paper-type-btn bg-green-100 text-green-700 px-3 py-2 rounded text-sm flex items-center justify-center" data-type="grid">
-                        <i class="fas fa-th mr-1"></i><span data-i18n="paperTypes.grid">方格纸</span>
-                    </button>
-                    <button type="button" class="paper-type-btn bg-purple-100 text-purple-700 px-3 py-2 rounded text-sm flex items-center justify-center" data-type="dot">
-                        <i class="fas fa-braille mr-1"></i><span data-i18n="paperTypes.dot">点阵纸</span>
-                    </button>
-                    <button type="button" class="paper-type-btn bg-gray-100 text-gray-700 px-3 py-2 rounded text-sm flex items-center justify-center" data-type="blank">
-                        <i class="far fa-square mr-1"></i><span data-i18n="paperTypes.blank">空白纸</span>
-                    </button>
+                    
+                    <select id="paper-type" class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <!-- 基础纸张 -->
+                        <optgroup label="基础纸张" data-i18n="paperTypes.basic">
+                            <option value="blank" data-i18n="paperTypes.blank">空白纸</option>
+                            <option value="lined" selected data-i18n="paperTypes.lined">横线纸</option>
+                            <option value="grid" data-i18n="paperTypes.grid">方格纸</option>
+                            <option value="dot" data-i18n="paperTypes.dot">点阵纸</option>
+                        </optgroup>
+                        
+                        <!-- 中文练习纸 -->
+                        <optgroup label="中文练习" data-i18n="paperTypes.chineseExercises">
+                            <option value="mizige" data-i18n="paperTypes.mizige">米字格</option>
+                            <option value="huigongge" data-i18n="paperTypes.huigongge">回宫格</option>
+                            <option value="jiugongge" data-i18n="paperTypes.jiugongge">九宫格</option>
+                            <option value="chinesetianzi" data-i18n="paperTypes.chinesetianzi">田字格</option>
+                        </optgroup>
+
+                        <!-- 特殊用途纸 -->
+                        <optgroup label="特殊用途" data-i18n="paperTypes.specialPurpose">
+                            <option value="music" data-i18n="paperTypes.music">乐谱纸</option>
+                            <option value="isometric" data-i18n="paperTypes.isometric">等距网格</option>
+                            <option value="hexagonal" data-i18n="paperTypes.hexagonal">六边形网格</option>
+                            <option value="seyes" data-i18n="paperTypes.seyes">法式田字格</option>
+                            <option value="crossgrid" data-i18n="paperTypes.crossgrid">交叉网格</option>
+                        </optgroup>
+
+                        <!-- 学习笔记 -->
+                        <optgroup label="学习笔记" data-i18n="paperTypes.learningNotes">
+                            <option value="cornell" data-i18n="paperTypes.cornell">康奈尔笔记</option>
+                            <option value="student_note" data-i18n="paperTypes.studentNote">学生笔记</option>
+                            <option value="meeting_note" data-i18n="paperTypes.meetingNote">会议记录</option>
+                            <option value="project_planning" data-i18n="paperTypes.projectPlanning">项目规划</option>
+                        </optgroup>
+
+                        <!-- 创意设计 -->
+                        <optgroup label="创意设计" data-i18n="paperTypes.creativeDesign">
+                            <option value="storyboard" data-i18n="paperTypes.storyboard">分镜模板</option>
+                            <option value="sketch" data-i18n="paperTypes.sketch">草图设计</option>
+                            <option value="creative_log" data-i18n="paperTypes.creativeLog">创意记录</option>
+                        </optgroup>
+
+                        <!-- 日常记录 -->
+                        <optgroup label="日常记录" data-i18n="paperTypes.dailyRecord">
+                            <option value="vintage" data-i18n="paperTypes.vintageNote">复古风格</option>
+                            <option value="minimalist_planner" data-i18n="paperTypes.minimalJournal">简约手账</option>
+                            <option value="children_template" data-i18n="paperTypes.childrenDrawing">儿童模板</option>
+                        </optgroup>
+                    </select>
                 </div>
                 
                 <!-- 纸张尺寸选择 -->
@@ -442,12 +479,16 @@
                 
                 <!-- 导出按钮 -->
                 <div class="control-group">
-                    <div class="grid grid-cols-2 gap-4">
-                        <button type="button" id="export-pdf" class="download-btn">
+                    <div class="grid grid-cols-3 gap-2">
+                        <button type="button" id="export-pdf" class="download-btn bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700">
                             <i class="fas fa-file-pdf mr-2"></i>
                             <span data-i18n="buttons.exportPDF">导出PDF</span>
                         </button>
-                        <button type="button" id="print-paper" class="download-btn bg-green-600 hover:bg-green-700">
+                        <button type="button" id="export-png" class="download-btn bg-gradient-to-r from-blue-500 to-teal-400 hover:from-blue-600 hover:to-teal-500">
+                            <i class="fas fa-file-image mr-2"></i>
+                            <span data-i18n="buttons.exportPNG">导出PNG</span>
+                        </button>
+                        <button type="button" id="print-paper" class="download-btn bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700">
                             <i class="fas fa-print mr-2"></i>
                             <span data-i18n="buttons.print">打印</span>
                         </button>
@@ -507,8 +548,18 @@
     </footer>
 
     <!-- JavaScript 脚本 -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-    <script src="https://unpkg.com/svg2pdf.js/dist/svg2pdf.umd.min.js"></script>
+    <script src="https://unpkg.com/jspdf@latest/dist/jspdf.umd.min.js"></script>
+    <script src="https://unpkg.com/html2canvas@latest/dist/html2canvas.min.js"></script>
+    <script>
+        // 确保jsPDF全局可用
+        document.addEventListener('DOMContentLoaded', function() {
+            // 等待jsPDF加载完成
+            if (typeof window.jspdf === 'undefined' && typeof window.jsPDF !== 'undefined') {
+                window.jspdf = { jsPDF: window.jsPDF };
+                console.log('jsPDF库已初始化');
+            }
+        });
+    </script>
     <script>
         // 全局变量，保存原始select内容
         window.originalOptions = [];
@@ -539,13 +590,13 @@
                 { value: 'grid', i18nKey: 'paperTypes.grid', group: 'basic', text: '方格纸' },
                 { value: 'dot', i18nKey: 'paperTypes.dot', group: 'basic', text: '点阵纸' },
                 
-                // 中文练习
+                // 中文练习纸
                 { value: 'mizige', i18nKey: 'paperTypes.mizige', group: 'chineseExercises', text: '米字格' },
                 { value: 'huigongge', i18nKey: 'paperTypes.huigongge', group: 'chineseExercises', text: '回宫格' },
                 { value: 'jiugongge', i18nKey: 'paperTypes.jiugongge', group: 'chineseExercises', text: '九宫格' },
                 { value: 'chinesetianzi', i18nKey: 'paperTypes.chinesetianzi', group: 'chineseExercises', text: '田字格' },
                 
-                // 特殊用途
+                // 特殊用途纸
                 { value: 'music', i18nKey: 'paperTypes.music', group: 'specialPurpose', text: '乐谱纸' },
                 { value: 'isometric', i18nKey: 'paperTypes.isometric', group: 'specialPurpose', text: '等距网格' },
                 { value: 'hexagonal', i18nKey: 'paperTypes.hexagonal', group: 'specialPurpose', text: '六边形网格' },
@@ -577,138 +628,188 @@
             }
             
             // 保存当前选中的值
-            const selectedValue = paperTypeSelect.value;
+            const selectedValue = paperTypeSelect.value || 'lined';
+            console.log('当前选中值:', selectedValue);
             
             // 清空当前内容
             paperTypeSelect.innerHTML = '';
             
-            // 创建分组并添加选项
-            const groups = {
-                'basic': document.createElement('optgroup'),
-                'chineseExercises': document.createElement('optgroup'),
-                'specialPurpose': document.createElement('optgroup'),
-                'learningNotes': document.createElement('optgroup'),
-                'creativeDesign': document.createElement('optgroup'),
-                'dailyRecord': document.createElement('optgroup')
-            };
+            // 定义分组标签和key
+            const groupDefinitions = [
+                {id: 'basic', label: '基础纸张', i18n: 'paperTypes.basic'},
+                {id: 'chineseExercises', label: '中文练习', i18n: 'paperTypes.chineseExercises'},
+                {id: 'specialPurpose', label: '特殊用途', i18n: 'paperTypes.specialPurpose'},
+                {id: 'learningNotes', label: '学习笔记', i18n: 'paperTypes.learningNotes'},
+                {id: 'creativeDesign', label: '创意设计', i18n: 'paperTypes.creativeDesign'},
+                {id: 'dailyRecord', label: '日常记录', i18n: 'paperTypes.dailyRecord'}
+            ];
             
-            // 设置分组标签
-            groups.basic.label = '纸张类型';
-            groups.basic.setAttribute('data-i18n', 'paperTypes.basic');
+            // 创建分组并添加到select
+            const groups = {};
+            groupDefinitions.forEach(def => {
+                const group = document.createElement('optgroup');
+                group.label = def.label;
+                group.setAttribute('data-i18n', def.i18n);
+                paperTypeSelect.appendChild(group);
+                groups[def.id] = group;
+            });
             
-            groups.chineseExercises.label = '中文练习';
-            groups.chineseExercises.setAttribute('data-i18n', 'paperTypes.chineseExercises');
-            
-            groups.specialPurpose.label = '特殊用途';
-            groups.specialPurpose.setAttribute('data-i18n', 'paperTypes.specialPurpose');
-            
-            groups.learningNotes.label = '学习笔记';
-            groups.learningNotes.setAttribute('data-i18n', 'paperTypes.learningNotes');
-            
-            groups.creativeDesign.label = '创意设计';
-            groups.creativeDesign.setAttribute('data-i18n', 'paperTypes.creativeDesign');
-            
-            groups.dailyRecord.label = '日常记录';
-            groups.dailyRecord.setAttribute('data-i18n', 'paperTypes.dailyRecord');
-            
-            // 添加分组到select
-            for (const key in groups) {
-                paperTypeSelect.appendChild(groups[key]);
-            }
-            
-            // 添加所有选项
-            allPaperTypes.forEach(paperType => {
-                if (groups[paperType.group]) {
+            // 按组别添加选项
+            groupDefinitions.forEach(groupDef => {
+                const groupId = groupDef.id;
+                const groupOptions = allPaperTypes.filter(pt => pt.group === groupId);
+                
+                groupOptions.forEach(paperType => {
                     const option = document.createElement('option');
                     option.value = paperType.value;
                     option.textContent = paperType.text;
                     option.setAttribute('data-i18n', paperType.i18nKey);
                     
-                    // 如果是之前选中的值，则设为选中
                     if (paperType.value === selectedValue) {
                         option.selected = true;
                     }
                     
-                    groups[paperType.group].appendChild(option);
-                }
+                    groups[groupId].appendChild(option);
+                });
+                
+                console.log(`添加了 ${groupOptions.length} 个选项到 ${groupDef.label} 组`);
             });
             
+            // 特殊处理：确保基础纸张组中有选项
+            const basicGroup = paperTypeSelect.querySelector('optgroup[data-i18n="paperTypes.basic"]');
+            if (basicGroup) {
+                const basicOptions = basicGroup.querySelectorAll('option');
+                console.log(`检查基础纸张选项数量: ${basicOptions.length}`);
+                
+                // 如果基础纸张组没有选项，直接添加
+                if (basicOptions.length === 0) {
+                    console.log('基础纸张组没有选项，手动添加');
+                    [
+                        { value: 'blank', text: '空白纸', i18nKey: 'paperTypes.blank' },
+                        { value: 'lined', text: '横线纸', i18nKey: 'paperTypes.lined' },
+                        { value: 'grid', text: '方格纸', i18nKey: 'paperTypes.grid' },
+                        { value: 'dot', text: '点阵纸', i18nKey: 'paperTypes.dot' }
+                    ].forEach(item => {
+                        const option = document.createElement('option');
+                        option.value = item.value;
+                        option.textContent = item.text;
+                        option.setAttribute('data-i18n', item.i18nKey);
+                        if (item.value === selectedValue) {
+                            option.selected = true;
+                        }
+                        basicGroup.appendChild(option);
+                    });
+                    console.log('已手动添加基础纸张选项');
+                }
+            }
+            
+            console.log('所有分组数量:', Object.keys(groups).length);
             console.log('已强制显示所有纸张类型选项');
+            
+            // 验证结果
+            let totalOptions = 0;
+            for (const key in groups) {
+                const count = groups[key].children.length;
+                totalOptions += count;
+                console.log(`分组 ${groups[key].label} 中的选项数量: ${count}`);
+            }
+            console.log(`总选项数量: ${totalOptions}`);
+            
+            return totalOptions > 0;
         }
+        
+        // 将函数设置为全局可访问
+        window.forceDisplayOptions = forceDisplayOptions;
         
         // 在页面加载完成后立即执行国际化并直接设置内容
         document.addEventListener('DOMContentLoaded', () => {
             console.log('DOM已加载');
             saveOriginalOptions();
             
-            // 强制显示所有选项
+            // 首次执行forceDisplayOptions
             forceDisplayOptions();
             
+            // 初始化语言
             if (typeof initLanguage === 'function') {
                 console.log('执行initLanguage');
                 initLanguage();
             }
             
-            // 强制直接设置select内容
+            // 延迟执行，确保在所有脚本加载完成后重新检查选项
             setTimeout(() => {
-                console.log('强制设置下拉选项内容');
                 const paperTypeSelect = document.getElementById('paper-type');
-                if (!paperTypeSelect) {
-                    console.error('找不到paper-type元素');
-                    return;
+                if (paperTypeSelect) {
+                    // 检查select元素是否有样式问题
+                    paperTypeSelect.style.visibility = 'visible';
+                    paperTypeSelect.style.display = 'block';
+                    
+                    // 特殊处理：针对某些浏览器环境，创建一个新的select元素替换现有的select元素
+                    // 这是解决基础纸张下选项不显示的最后尝试
+                    const parentElement = paperTypeSelect.parentElement;
+                    const newSelect = document.createElement('select');
+                    newSelect.id = 'paper-type';
+                    newSelect.className = paperTypeSelect.className;
+                    
+                    // 复制所有的optgroup和option
+                    Array.from(paperTypeSelect.children).forEach(child => {
+                        const clone = child.cloneNode(true);
+                        
+                        // 确保optgroup中的option可见
+                        if (clone.tagName === 'OPTGROUP') {
+                            Array.from(clone.children).forEach(option => {
+                                option.style.display = '';
+                                option.hidden = false;
+                            });
+                        }
+                        
+                        newSelect.appendChild(clone);
+                    });
+                    
+                    // 保持选中的值
+                    newSelect.value = paperTypeSelect.value;
+                    
+                    // 替换原始select
+                    parentElement.replaceChild(newSelect, paperTypeSelect);
+                    
+                    // 绑定change事件
+                    newSelect.addEventListener('change', function() {
+                        console.log('纸张类型改变:', this.value);
+                        // 触发渲染更新
+                        if (typeof renderPaper === 'function') {
+                            renderPaper();
+                        }
+                    });
+                    
+                    console.log('已替换select元素，解决选项可见性问题');
+                    
+                    // 重新应用国际化
+                    if (typeof window.applyLanguage === 'function') {
+                        window.applyLanguage();
+                    }
                 }
-                
-                // 直接设置optgroup标签
-                const optgroups = paperTypeSelect.querySelectorAll('optgroup');
-                optgroups.forEach(optgroup => {
-                    const key = optgroup.getAttribute('data-i18n');
-                    if (key) {
-                        if (window.translations && window.translations.zh) {
-                            try {
-                                // 从translations中获取对应文本
-                                const parts = key.split('.');
-                                let value = window.translations.zh;
-                                for (const part of parts) {
-                                    if (value[part]) {
-                                        value = value[part];
-                                    }
-                                }
-                                if (typeof value === 'string') {
-                                    optgroup.label = value;
-                                    console.log('设置optgroup:', key, '->', value);
-                                }
-                            } catch (e) {
-                                console.error('设置optgroup出错:', e);
+            }, 500);
+            
+            // 额外的安全措施：在页面完全加载后再次检查
+            window.addEventListener('load', () => {
+                console.log('页面完全加载');
+                setTimeout(() => {
+                    const paperTypeSelect = document.getElementById('paper-type');
+                    if (paperTypeSelect) {
+                        const optionCount = paperTypeSelect.querySelectorAll('option').length;
+                        console.log('页面加载后检查选项数量:', optionCount);
+                        
+                        if (optionCount < 20) {
+                            console.log('页面加载后选项数量不足，再次执行forceDisplayOptions');
+                            forceDisplayOptions();
+                            
+                            // 重新应用国际化
+                            if (typeof window.applyLanguage === 'function') {
+                                window.applyLanguage();
                             }
                         }
                     }
-                });
-                
-                // 直接设置option文本
-                paperTypeSelect.querySelectorAll('option').forEach(option => {
-                    const key = option.getAttribute('data-i18n');
-                    if (key) {
-                        if (window.translations && window.translations.zh) {
-                            try {
-                                // 从translations中获取对应文本
-                                const parts = key.split('.');
-                                let value = window.translations.zh;
-                                for (const part of parts) {
-                                    if (value[part]) {
-                                        value = value[part];
-                                    }
-                                }
-                                if (typeof value === 'string') {
-                                    option.textContent = value;
-                                    console.log('设置option:', key, '->', value);
-                                }
-                            } catch (e) {
-                                console.error('设置option出错:', e);
-                            }
-                        }
-                    }
-                });
-            }, 0);
+                }, 1000);
+            });
             
             // 添加调试按钮功能
             const debugButton = document.getElementById('debug-i18n');
@@ -778,18 +879,622 @@
             
             if (zhButton) {
                 zhButton.addEventListener('click', function() {
-                    window.location.href = 'index.html';
+                    if (typeof window.switchLanguage === 'function') {
+                        window.switchLanguage('zh');
+                    } else {
+                        window.location.href = 'index.html';
+                    }
                 });
             }
             
             if (enButton) {
                 enButton.addEventListener('click', function() {
-                    window.location.href = 'en/index.html';
+                    if (typeof window.switchLanguage === 'function') {
+                        window.switchLanguage('en');
+                    } else {
+                        window.location.href = 'en/index.html';
+                    }
                 });
             }
         });
     </script>
     <!-- 最后加载editor.js，确保i18n操作已完成 -->
-    <script src="src/js/editor.js"></script>
+    <script>
+        // 确保在所有i18n脚本完成处理后再加载editor.js
+        window.addEventListener('load', function() {
+            // 确保下拉菜单选项正确显示
+            setTimeout(function() {
+                const paperTypeSelect = document.getElementById('paper-type');
+                if (paperTypeSelect) {
+                    // 检查是否是本地服务器环境
+                    const isLocalServer = window.location.hostname === 'localhost' || 
+                                        window.location.hostname === '127.0.0.1' ||
+                                        window.location.protocol.startsWith('http');
+                    
+                    console.log('检测到环境:', isLocalServer ? '本地服务器' : '直接文件');
+                    
+                    // 在服务器环境中，可能需要额外处理
+                    if (isLocalServer) {
+                        console.log('服务器环境，进行特殊处理');
+                        // 检查基础纸张组
+                        const basicGroup = paperTypeSelect.querySelector('optgroup[data-i18n="paperTypes.basic"]');
+                        if (basicGroup) {
+                            const options = basicGroup.querySelectorAll('option');
+                            console.log(`服务器环境下基础纸张组选项数量: ${options.length}`);
+                            
+                            // 如果选项数量不足，直接添加
+                            if (options.length < 3) {
+                                console.log('服务器环境下选项不足，手动添加');
+                                const optionsToAdd = [
+                                    { value: 'blank', text: '空白纸', i18n: 'paperTypes.blank' },
+                                    { value: 'lined', text: '横线纸', i18n: 'paperTypes.lined' },
+                                    { value: 'grid', text: '方格纸', i18n: 'paperTypes.grid' },
+                                    { value: 'dot', text: '点阵纸', i18n: 'paperTypes.dot' }
+                                ];
+                                
+                                // 清空现有选项并添加新选项
+                                basicGroup.innerHTML = '';
+                                
+                                optionsToAdd.forEach(opt => {
+                                    const option = document.createElement('option');
+                                    option.value = opt.value;
+                                    option.textContent = opt.text;
+                                    option.setAttribute('data-i18n', opt.i18n);
+                                    if (opt.value === 'lined') {
+                                        option.selected = true;
+                                    }
+                                    basicGroup.appendChild(option);
+                                });
+                                
+                                console.log('完成服务器环境下选项添加');
+                                
+                                // 应用国际化
+                                if (typeof window.applyLanguage === 'function') {
+                                    window.applyLanguage();
+                                }
+                            }
+                        }
+                    }
+                    
+                    const optionCount = paperTypeSelect.querySelectorAll('option').length;
+                    console.log('页面完全加载后检查选项数量:', optionCount);
+                    
+                    if (optionCount < 20) {
+                        console.log('页面加载后选项数量不足，最后一次尝试修复');
+                        if (typeof window.forceDisplayOptions === 'function') {
+                            window.forceDisplayOptions();
+                            
+                            // 重新应用国际化
+                            if (typeof window.applyLanguage === 'function') {
+                                window.applyLanguage();
+                            }
+                        }
+                    }
+                }
+                
+                // 动态加载editor.js
+                console.log('开始加载editor.js');
+                const editorScript = document.createElement('script');
+                editorScript.src = 'src/js/editor.js';
+                editorScript.onload = function() {
+                    console.log('editor.js加载完成');
+                    // 手动触发渲染
+                    if (typeof window.renderPaper === 'function') {
+                        console.log('手动触发渲染');
+                        setTimeout(() => window.renderPaper(), 100);
+                    } else {
+                        console.error('找不到renderPaper函数');
+                    }
+                };
+                document.body.appendChild(editorScript);
+            }, 200);
+        });
+    </script>
+    <script>
+        // 新增一个非常简单的函数，用于重置select元素
+        function resetPaperTypeSelect() {
+            console.log('开始重置纸张类型选择器');
+            
+            // 获取当前选中的值
+            const paperTypeSelect = document.getElementById('paper-type');
+            const fixedSelect = document.getElementById('paper-type-fixed');
+            
+            if (!paperTypeSelect || !fixedSelect) {
+                console.error('找不到select元素');
+                return;
+            }
+            
+            // 保存当前选中的值
+            const selectedValue = paperTypeSelect.value || 'lined';
+            console.log('当前选中值:', selectedValue);
+            
+            // 从固定的select复制内容
+            paperTypeSelect.innerHTML = fixedSelect.innerHTML;
+            
+            // 重新设置选中值
+            try {
+                paperTypeSelect.value = selectedValue;
+            } catch (e) {
+                console.error('设置选中值失败:', e);
+                // 如果设置失败，默认选择横线纸
+                try {
+                    paperTypeSelect.value = 'lined';
+                } catch (e2) {
+                    console.error('设置默认值也失败:', e2);
+                }
+            }
+            
+            console.log('纸张类型选择器重置完成');
+            
+            // 手动绑定change事件
+            paperTypeSelect.addEventListener('change', function() {
+                console.log('纸张类型改变:', this.value);
+                // 触发渲染更新
+                if (typeof window.renderPaper === 'function') {
+                    window.renderPaper();
+                }
+            });
+        }
+        
+        // 确保在页面加载完成后执行
+        window.addEventListener('load', function() {
+            // 延迟一点执行，确保其他脚本已加载
+            setTimeout(resetPaperTypeSelect, 300);
+            
+            // 如果还有问题，每隔1秒尝试修复一次，最多尝试5次
+            let retryCount = 0;
+            const checkInterval = setInterval(function() {
+                const paperTypeSelect = document.getElementById('paper-type');
+                if (paperTypeSelect) {
+                    // 检查基础纸张组下是否有选项
+                    const basicGroup = paperTypeSelect.querySelector('optgroup[data-i18n="paperTypes.basic"]');
+                    if (basicGroup) {
+                        const options = basicGroup.querySelectorAll('option');
+                        console.log(`检查周期 #${retryCount+1}: 基础纸张选项数量=${options.length}`);
+                        
+                        // 如果没有选项，重置select
+                        if (options.length < 1) {
+                            console.log(`检测到选项丢失，执行重置（尝试 #${retryCount+1}）`);
+                            resetPaperTypeSelect();
+                        } else {
+                            console.log('基础纸张选项正常显示，停止检查');
+                            clearInterval(checkInterval);
+                        }
+                    }
+                }
+                
+                retryCount++;
+                if (retryCount >= 5) {
+                    console.log('达到最大尝试次数，停止检查');
+                    clearInterval(checkInterval);
+                }
+            }, 1000);
+        });
+    </script>
+    
+    <!-- 直接添加按钮事件处理 -->
+    <script>
+        // 在页面完全加载后直接绑定按钮事件
+        window.addEventListener('load', function() {
+            console.log('绑定按钮直接事件处理');
+            
+            // 导出PDF按钮
+            const exportPdfButton = document.getElementById('export-pdf');
+            if (exportPdfButton) {
+                exportPdfButton.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    console.log('直接点击导出PDF按钮');
+                    if (typeof window.exportAsPdf === 'function') {
+                        window.exportAsPdf();
+                    } else {
+                        alert('导出PDF功能未加载，请刷新页面重试');
+                        console.error('找不到exportAsPdf函数');
+                    }
+                });
+            }
+            
+            // 导出PNG按钮
+            const exportPngButton = document.getElementById('export-png');
+            if (exportPngButton) {
+                exportPngButton.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    console.log('直接点击导出PNG按钮');
+                    if (typeof window.exportAsPng === 'function') {
+                        window.exportAsPng();
+                    } else {
+                        alert('导出PNG功能未加载，请刷新页面重试');
+                        console.error('找不到exportAsPng函数');
+                    }
+                });
+            }
+            
+            // 打印按钮
+            const printButton = document.getElementById('print-paper');
+            if (printButton) {
+                printButton.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    console.log('直接点击打印按钮');
+                    if (typeof window.printPaper === 'function') {
+                        window.printPaper();
+                    } else {
+                        alert('打印功能未加载，请刷新页面重试');
+                        console.error('找不到printPaper函数');
+                    }
+                });
+            }
+        });
+    </script>
+    <script>
+        // 修复纸张尺寸选择无反应问题
+        window.addEventListener('load', function() {
+            console.log('添加直接纸张尺寸事件监听');
+            
+            // 获取纸张尺寸选择元素
+            const paperSizeSelect = document.getElementById('paper-size');
+            if (paperSizeSelect) {
+                console.log('找到纸张尺寸选择元素，添加事件监听');
+                
+                // 移除可能存在的事件监听器以避免重复
+                paperSizeSelect.removeEventListener('change', paperSizeChangeHandler);
+                
+                // 添加新的事件监听器
+                paperSizeSelect.addEventListener('change', paperSizeChangeHandler);
+                
+                // 测试是否选择了值
+                console.log('当前纸张尺寸:', paperSizeSelect.value);
+            } else {
+                console.error('未找到纸张尺寸选择元素');
+            }
+            
+            // 事件处理函数
+            function paperSizeChangeHandler() {
+                console.log('纸张尺寸发生变化:', this.value);
+                
+                // 延迟一小段时间后触发渲染
+                setTimeout(function() {
+                    if (typeof window.renderPaper === 'function') {
+                        console.log('手动触发纸张重新渲染');
+                        window.renderPaper();
+                    } else {
+                        console.error('无法找到renderPaper函数');
+                    }
+                }, 50);
+            }
+        });
+    </script>
+    <script>
+        // 修复线条颜色选择无反应问题
+        window.addEventListener('load', function() {
+            console.log('添加线条颜色事件监听');
+            
+            // 获取线条颜色选择元素
+            const lineColorSelect = document.getElementById('line-color');
+            if (lineColorSelect) {
+                console.log('找到线条颜色选择元素，添加事件监听');
+                
+                // 添加多个事件监听器确保捕获所有变更
+                lineColorSelect.addEventListener('change', function() {
+                    console.log('线条颜色发生变化:', this.value);
+                    triggerRender();
+                });
+                
+                lineColorSelect.addEventListener('input', function() {
+                    console.log('线条颜色输入事件:', this.value);
+                    triggerRender();
+                });
+                
+                // 每个option添加点击事件
+                const options = lineColorSelect.querySelectorAll('option');
+                options.forEach(option => {
+                    option.addEventListener('click', function() {
+                        console.log('选择了颜色:', option.value);
+                        // 等待select值更新
+                        setTimeout(() => triggerRender(), 10);
+                    });
+                });
+                
+                console.log('线条颜色选择框已设置事件监听器，颜色选项数量:', options.length);
+            } else {
+                console.error('未找到线条颜色选择元素');
+            }
+            
+            // 触发渲染函数
+            function triggerRender() {
+                setTimeout(function() {
+                    if (typeof window.renderPaper === 'function') {
+                        console.log('手动触发线条颜色变更渲染');
+                        window.renderPaper();
+                    } else {
+                        console.error('无法找到renderPaper函数');
+                    }
+                }, 50);
+            }
+        });
+    </script>
+    <script>
+        // 修复线条样式选择无反应问题
+        window.addEventListener('load', function() {
+            console.log('添加线条样式事件监听');
+            
+            // 获取线条样式选择元素
+            const lineStyleSelect = document.getElementById('line-style');
+            if (lineStyleSelect) {
+                console.log('找到线条样式选择元素，添加事件监听');
+                
+                // 添加多个事件监听器确保捕获所有变更
+                lineStyleSelect.addEventListener('change', function() {
+                    console.log('线条样式发生变化:', this.value);
+                    triggerRender();
+                });
+                
+                lineStyleSelect.addEventListener('input', function() {
+                    console.log('线条样式输入事件:', this.value);
+                    triggerRender();
+                });
+                
+                // 每个option添加点击事件
+                const options = lineStyleSelect.querySelectorAll('option');
+                options.forEach(option => {
+                    option.addEventListener('click', function() {
+                        console.log('选择了线条样式:', option.value);
+                        // 等待select值更新
+                        setTimeout(() => triggerRender(), 10);
+                    });
+                });
+                
+                console.log('线条样式选择框已设置事件监听器，样式选项数量:', options.length);
+            } else {
+                console.error('未找到线条样式选择元素');
+            }
+            
+            // 触发渲染函数
+            function triggerRender() {
+                setTimeout(function() {
+                    if (typeof window.renderPaper === 'function') {
+                        console.log('手动触发线条样式变更渲染');
+                        window.renderPaper();
+                    } else {
+                        console.error('无法找到renderPaper函数');
+                    }
+                }, 50);
+            }
+        });
+    </script>
+    <script>
+        // 修复线条间距和线条宽度滑块问题
+        window.addEventListener('load', function() {
+            console.log('添加线条间距和线条宽度事件监听');
+            
+            // 1. 处理线条间距滑块
+            const lineSpacingSlider = document.getElementById('line-spacing');
+            const lineSpacingValue = document.getElementById('line-spacing-value');
+            if (lineSpacingSlider && lineSpacingValue) {
+                console.log('找到线条间距滑块，添加事件监听');
+                
+                // 初始显示值
+                lineSpacingValue.textContent = lineSpacingSlider.value + 'mm';
+                
+                // 添加各种事件确保响应
+                lineSpacingSlider.addEventListener('input', function() {
+                    console.log('线条间距调整中:', this.value);
+                    lineSpacingValue.textContent = this.value + 'mm';
+                    triggerRender();
+                });
+                
+                lineSpacingSlider.addEventListener('change', function() {
+                    console.log('线条间距确认为:', this.value);
+                    lineSpacingValue.textContent = this.value + 'mm';
+                    triggerRender();
+                });
+                
+                // 触摸设备支持
+                lineSpacingSlider.addEventListener('touchmove', function() {
+                    console.log('线条间距触摸调整:', this.value);
+                    lineSpacingValue.textContent = this.value + 'mm';
+                    triggerRender();
+                });
+            } else {
+                console.error('未找到线条间距滑块或显示元素');
+            }
+            
+            // 2. 处理线条宽度滑块
+            const lineWidthSlider = document.getElementById('line-width');
+            const lineWidthValue = document.getElementById('line-width-value');
+            if (lineWidthSlider && lineWidthValue) {
+                console.log('找到线条宽度滑块，添加事件监听');
+                
+                // 初始显示值
+                lineWidthValue.textContent = lineWidthSlider.value + 'px';
+                
+                // 添加各种事件确保响应
+                lineWidthSlider.addEventListener('input', function() {
+                    console.log('线条宽度调整中:', this.value);
+                    lineWidthValue.textContent = this.value + 'px';
+                    triggerRender();
+                });
+                
+                lineWidthSlider.addEventListener('change', function() {
+                    console.log('线条宽度确认为:', this.value);
+                    lineWidthValue.textContent = this.value + 'px';
+                    triggerRender();
+                });
+                
+                // 触摸设备支持
+                lineWidthSlider.addEventListener('touchmove', function() {
+                    console.log('线条宽度触摸调整:', this.value);
+                    lineWidthValue.textContent = this.value + 'px';
+                    triggerRender();
+                });
+            } else {
+                console.error('未找到线条宽度滑块或显示元素');
+            }
+            
+            // 触发渲染函数
+            function triggerRender() {
+                setTimeout(function() {
+                    if (typeof window.renderPaper === 'function') {
+                        console.log('触发渲染');
+                        window.renderPaper();
+                    } else {
+                        console.error('无法找到renderPaper函数');
+                    }
+                }, 0); // 立即渲染
+            }
+        });
+    </script>
+    <script>
+        // 优化页边距设置，确保值变化时实时渲染
+        window.addEventListener('load', function() {
+            console.log('添加页边距事件监听');
+            
+            // 定义所有页边距输入框及标签
+            const marginInputs = [
+                { id: 'margin-top', label: '上边距' },
+                { id: 'margin-right', label: '右边距' },
+                { id: 'margin-bottom', label: '下边距' },
+                { id: 'margin-left', label: '左边距' }
+            ];
+            
+            // 为每个页边距输入框添加事件
+            marginInputs.forEach(margin => {
+                const marginInput = document.getElementById(margin.id);
+                if (marginInput) {
+                    console.log(`找到${margin.label}输入框，添加事件监听`);
+                    
+                    // 输入事件 - 即时响应
+                    marginInput.addEventListener('input', function() {
+                        console.log(`${margin.label}调整中:`, this.value);
+                        triggerRender();
+                    });
+                    
+                    // 更改事件 - 失去焦点或按回车时触发
+                    marginInput.addEventListener('change', function() {
+                        console.log(`${margin.label}确认为:`, this.value);
+                        triggerRender();
+                    });
+                    
+                    // 键盘事件 - 上下箭头或回车键
+                    marginInput.addEventListener('keyup', function(e) {
+                        if (e.key === 'Enter' || e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+                            console.log(`${margin.label}键盘调整为:`, this.value);
+                            triggerRender();
+                        }
+                    });
+                    
+                    // 鼠标事件 - 滚轮调整
+                    marginInput.addEventListener('wheel', function(e) {
+                        console.log(`${margin.label}滚轮调整:`, this.value);
+                        // 滚轮事件后延迟一点渲染
+                        setTimeout(() => triggerRender(), 50);
+                    });
+                    
+                    // 焦点事件 - 值有效性校验
+                    marginInput.addEventListener('blur', function() {
+                        const value = parseFloat(this.value);
+                        if (isNaN(value) || value < 0) {
+                            console.log(`${margin.label}值无效，设置为0`);
+                            this.value = 0;
+                            triggerRender();
+                        }
+                    });
+                } else {
+                    console.error(`未找到${margin.label}输入框`);
+                }
+            });
+            
+            // 触发渲染函数
+            function triggerRender() {
+                setTimeout(function() {
+                    if (typeof window.renderPaper === 'function') {
+                        console.log('触发页边距渲染');
+                        window.renderPaper();
+                    } else {
+                        console.error('无法找到renderPaper函数');
+                    }
+                }, 0); // 立即渲染
+            }
+        });
+    </script>
+    <script>
+        // 修复背景颜色选择无反应问题
+        window.addEventListener('load', function() {
+            console.log('添加背景颜色事件监听');
+            
+            // 获取背景颜色选择元素
+            const backgroundColorSelect = document.getElementById('background-color');
+            if (backgroundColorSelect) {
+                console.log('找到背景颜色选择元素，添加事件监听');
+                
+                // 移除可能存在的事件监听器以避免重复
+                const clonedBgColorSelect = backgroundColorSelect.cloneNode(true);
+                if (backgroundColorSelect.parentNode) {
+                    backgroundColorSelect.parentNode.replaceChild(clonedBgColorSelect, backgroundColorSelect);
+                }
+                
+                // 添加多个事件监听器确保捕获所有变更
+                clonedBgColorSelect.addEventListener('change', function() {
+                    console.log('背景颜色发生变化:', this.value);
+                    triggerRender();
+                });
+                
+                clonedBgColorSelect.addEventListener('input', function() {
+                    console.log('背景颜色输入事件:', this.value);
+                    triggerRender();
+                });
+                
+                // 给每个选项添加点击事件
+                clonedBgColorSelect.querySelectorAll('option').forEach(option => {
+                    option.addEventListener('click', function() {
+                        console.log('选择了背景颜色:', option.value);
+                        
+                        // 确保值被设置
+                        clonedBgColorSelect.value = option.value;
+                        
+                        // 触发渲染
+                        setTimeout(() => triggerRender(), 10);
+                    });
+                });
+                
+                // 焦点相关事件
+                clonedBgColorSelect.addEventListener('focus', function() {
+                    console.log('背景颜色选择框获得焦点');
+                });
+                
+                clonedBgColorSelect.addEventListener('blur', function() {
+                    console.log('背景颜色选择框失去焦点, 值:', this.value);
+                    triggerRender();
+                });
+                
+                // 添加鼠标事件
+                clonedBgColorSelect.addEventListener('mousedown', function() {
+                    console.log('背景颜色选择框鼠标按下');
+                });
+                
+                clonedBgColorSelect.addEventListener('mouseup', function() {
+                    console.log('背景颜色选择框鼠标抬起, 值:', this.value);
+                    setTimeout(() => triggerRender(), 50);
+                });
+                
+                console.log('背景颜色选择框已设置事件监听器，颜色选项数量:', clonedBgColorSelect.options.length);
+                
+                // 初始触发一次渲染确保颜色正确显示
+                setTimeout(() => triggerRender(), 100);
+            } else {
+                console.error('未找到背景颜色选择元素');
+            }
+            
+            // 触发渲染函数
+            function triggerRender() {
+                setTimeout(function() {
+                    if (typeof window.renderPaper === 'function') {
+                        console.log('手动触发背景颜色变更渲染');
+                        window.renderPaper();
+                    } else {
+                        console.error('无法找到renderPaper函数');
+                    }
+                }, 0); // 立即渲染
+            }
+        });
+    </script>
 </body>
 </html> 

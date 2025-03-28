@@ -18,6 +18,7 @@ const translations = {
             mizige: "米字格",
             huigongge: "回宫格",
             jiugongge: "九宫格",
+            chinesetianzi: "田字格",
             special: "特殊用途",
             music: "乐谱纸",
             isometric: "等距网格",
@@ -41,6 +42,7 @@ const translations = {
         },
         settings: {
             paperSettings: "纸张设置",
+            paperType: "纸张类型",
             lineColor: "线条颜色",
             lineStyle: "线条样式",
             lineSpacing: "线条间距",
@@ -56,6 +58,7 @@ const translations = {
         },
         buttons: {
             exportPDF: "导出PDF",
+            exportPNG: "导出PNG",
             print: "打印",
             switchLang: "切换到英文"
         },
@@ -134,6 +137,7 @@ const translations = {
             mizige: "Mi Grid",
             huigongge: "Hui Grid",
             jiugongge: "Nine Grid",
+            chinesetianzi: "Tian Zi Ge",
             special: "Special Purpose",
             music: "Music Sheet",
             isometric: "Isometric Grid",
@@ -157,6 +161,7 @@ const translations = {
         },
         settings: {
             paperSettings: "Paper Settings",
+            paperType: "Paper Type",
             lineColor: "Line Color",
             lineStyle: "Line Style",
             lineSpacing: "Line Spacing",
@@ -172,6 +177,7 @@ const translations = {
         },
         buttons: {
             exportPDF: "Export PDF",
+            exportPNG: "Export PNG",
             print: "Print",
             switchLang: "Switch to Chinese"
         },
@@ -234,6 +240,9 @@ const translations = {
     }
 };
 
+// 确保翻译对象在全局可访问
+window.translations = translations;
+
 // 检测用户IP并返回对应的语言代码
 async function detectUserLanguage() {
     try {
@@ -242,7 +251,7 @@ async function detectUserLanguage() {
         return data.country_code === 'CN' ? 'zh' : 'en';
     } catch (error) {
         console.error('Error detecting user location:', error);
-        return 'en'; // 默认返回英文
+        return 'zh'; // 默认返回中文
     }
 }
 
@@ -252,6 +261,16 @@ async function redirectBasedOnLanguage() {
     const savedLang = localStorage.getItem('preferred_lang');
     if (savedLang) {
         return;
+    }
+    
+    // 优先设置为中文
+    localStorage.setItem('preferred_lang', 'zh');
+    
+    // 如果当前在英文页面，则重定向到中文页面
+    const currentPath = window.location.pathname;
+    if (currentPath.includes('/en/')) {
+        const chinesePath = getChinesePagePath();
+        window.location.href = chinesePath;
     }
     
     // 移除自动检测和重定向功能，保持用户选择的当前页面
@@ -321,75 +340,105 @@ function getChinesePagePath() {
     return window.location.pathname.split('/').pop() || 'index.html';
 }
 
-// 应用语言设置
-function applyLanguage(lang = getCurrentLang()) {
-    console.log('应用语言设置:', lang);
+// 应用语言
+function applyLanguage(langCode = null) {
+    // 如果没有提供语言代码，则使用当前语言或默认为中文
+    const lang = langCode || document.documentElement.lang || 'zh';
+    console.log('应用语言:', lang);
     
-    document.documentElement.setAttribute('lang', lang);
+    // 设置页面语言
+    document.documentElement.lang = lang;
     
-    // 更新所有标记了data-i18n属性的元素
-    document.querySelectorAll('[data-i18n]').forEach(element => {
-        const key = element.getAttribute('data-i18n');
-        const translation = getTranslation(key, lang);
-        
-        if (translation) {
-            element.textContent = translation;
+    // 应用翻译到所有带有data-i18n属性的元素
+    const elements = document.querySelectorAll('[data-i18n]');
+    elements.forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (key) {
+            try {
+                const parts = key.split('.');
+                let value = translations[lang];
+                for (const part of parts) {
+                    if (value[part]) {
+                        value = value[part];
+                    } else {
+                        console.warn(`翻译键 ${key} 的部分 ${part} 不存在`);
+                        return;
+                    }
+                }
+                
+                if (typeof value === 'string') {
+                    // 根据元素类型设置文本
+                    if (el.tagName === 'INPUT' && el.type !== 'submit' && el.type !== 'button') {
+                        el.placeholder = value;
+                    } else if (el.tagName === 'OPTGROUP') {
+                        el.label = value;
+                    } else if (el.tagName === 'IMG') {
+                        el.alt = value;
+                    } else {
+                        el.textContent = value;
+                    }
+                }
+            } catch (e) {
+                console.error(`应用翻译时出错 (${key}):`, e);
+            }
+        }
+    });
+    
+    console.log('语言应用完成:', lang);
+    
+    // 特别处理纸张类型下拉框
+    setTimeout(() => {
+        const paperTypeSelect = document.getElementById('paper-type');
+        if (paperTypeSelect) {
+            console.log('特别处理纸张类型下拉框');
+            // 处理optgroup
+            paperTypeSelect.querySelectorAll('optgroup').forEach(optgroup => {
+                const key = optgroup.getAttribute('data-i18n');
+                if (key && translations[lang][key.split('.')[0]]) {
+                    try {
+                        const parts = key.split('.');
+                        let value = translations[lang];
+                        for (const part of parts) {
+                            if (value[part]) value = value[part];
+                        }
+                        if (typeof value === 'string') {
+                            optgroup.label = value;
+                        }
+                    } catch (e) {
+                        console.error('处理optgroup时出错:', e);
+                    }
+                }
+            });
             
-            // 如果是select中的option元素，同时更新value
-            if (element.tagName === 'OPTION' && element.parentNode.tagName === 'SELECT') {
-                // 更新option的文本内容
-                element.textContent = translation;
-            }
+            // 处理option
+            paperTypeSelect.querySelectorAll('option').forEach(option => {
+                const key = option.getAttribute('data-i18n');
+                if (key && translations[lang][key.split('.')[0]]) {
+                    try {
+                        const parts = key.split('.');
+                        let value = translations[lang];
+                        for (const part of parts) {
+                            if (value[part]) value = value[part];
+                        }
+                        if (typeof value === 'string') {
+                            option.textContent = value;
+                        }
+                    } catch (e) {
+                        console.error('处理option时出错:', e);
+                    }
+                }
+            });
         }
-    });
-    
-    // 特别处理select元素中的optgroup和option - 改进版本
-    document.querySelectorAll('select').forEach(selectElement => {
-        // 处理optgroup
-        selectElement.querySelectorAll('optgroup[data-i18n]').forEach(optgroup => {
-            const key = optgroup.getAttribute('data-i18n');
-            const translation = getTranslation(key, lang);
-            if (translation) {
-                console.log(`更新optgroup[${key}]="${translation}"`);
-                optgroup.label = translation;
-            }
-        });
-        
-        // 处理option
-        selectElement.querySelectorAll('option[data-i18n]').forEach(option => {
-            const key = option.getAttribute('data-i18n');
-            const translation = getTranslation(key, lang);
-            if (translation) {
-                console.log(`更新option[${key}]="${translation}"`);
-                option.textContent = translation;
-            }
-        });
-    });
-    
-    // 更新语言切换按钮样式
-    const zhButton = document.querySelector('button[onclick="location.href=\'index.html\'"]');
-    const enButton = document.querySelector('button[onclick="location.href=\'en/index.html\'"]');
-    
-    if (zhButton && enButton) {
-        if (lang === 'zh') {
-            // 中文按钮高亮
-            zhButton.className = 'px-3 py-1 rounded-md text-sm font-medium bg-indigo-600 text-white hover:bg-indigo-700';
-            enButton.className = 'px-3 py-1 rounded-md text-sm font-medium bg-white text-indigo-600 hover:bg-indigo-50';
-        } else {
-            // 英文按钮高亮
-            zhButton.className = 'px-3 py-1 rounded-md text-sm font-medium bg-white text-indigo-600 hover:bg-indigo-50';
-            enButton.className = 'px-3 py-1 rounded-md text-sm font-medium bg-indigo-600 text-white hover:bg-indigo-700';
-        }
-    }
-    
-    // 为英文版本处理语言切换按钮
-    const zhButtonEn = document.querySelector('button[onclick="location.href=\'../index.html\'"]');
-    if (zhButtonEn && lang === 'en') {
-        zhButtonEn.className = 'px-3 py-1 rounded-md text-sm font-medium bg-white text-indigo-600 hover:bg-indigo-50';
-    }
+    }, 10);
+
+    // 返回当前语言
+    return lang;
 }
 
-// 切换语言的函数
+// 使applyLanguage全局可用
+window.applyLanguage = applyLanguage;
+
+// 语言切换函数
 function switchLanguage(lang) {
     // 保存用户的语言偏好
     localStorage.setItem('preferred_lang', lang);
@@ -446,11 +495,24 @@ function getTranslation(key, lang = getCurrentLang()) {
 
 // 初始化语言设置
 function initLanguage() {
-    // 首先应用当前语言设置
+    // 首先检查是否有保存的语言设置，如果没有则设置为中文
+    if (!localStorage.getItem('preferred_lang')) {
+        localStorage.setItem('preferred_lang', 'zh');
+    }
+    
+    // 如果在英文页面但没有明确选择英文，重定向到中文页面
+    const currentPath = window.location.pathname;
+    if (currentPath.includes('/en/') && localStorage.getItem('preferred_lang') === 'zh') {
+        const chinesePath = getChinesePagePath();
+        window.location.href = chinesePath;
+        return;
+    }
+    
+    // 应用当前语言设置
     applyLanguage();
     
-    // 不再调用自动重定向功能
-    // redirectBasedOnLanguage();
+    // 调用自动重定向功能
+    redirectBasedOnLanguage();
 }
 
 // 导出所有需要的函数和对象
@@ -461,3 +523,7 @@ export {
     switchLanguage,
     translations
 }; 
+
+// 将 applyLanguage 暴露到全局作用域，让其他非模块脚本也能使用
+window.applyLanguage = applyLanguage;
+window.translations = translations; 
