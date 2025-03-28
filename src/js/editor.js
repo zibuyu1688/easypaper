@@ -1793,7 +1793,7 @@
             // 首先确保绑定了基本的change事件
             backgroundColorSelect.addEventListener('change', function() {
                 console.log('背景颜色直接变更为:', this.value);
-                setTimeout(() => renderPaper(), 0);
+                renderPaper(); // 直接调用，避免setTimeout
             });
             
             // 添加点击事件给每个选项
@@ -1801,68 +1801,65 @@
                 option.addEventListener('click', function(e) {
                     console.log('点击了背景颜色选项:', this.value);
                     backgroundColorSelect.value = this.value;
-                    setTimeout(() => renderPaper(), 0);
+                    renderPaper(); // 直接调用，避免setTimeout
                     e.stopPropagation(); // 阻止事件冒泡
                 });
             });
             
             // 确保渲染已经执行并且背景颜色正确
             console.log('初始背景颜色:', backgroundColorSelect.value);
-            setTimeout(() => renderPaper(), 200);
         } else {
             console.error('找不到背景颜色选择器元素');
         }
     }
 
-    // 初始化代码
+    // 使用全局标记防止重复初始化
+    window.editorInitialized = window.editorInitialized || false;
+
+    // 初始化代码 - 优化版本
     document.addEventListener('DOMContentLoaded', function() {
-        console.log('DOM内容已加载 - 初始化编辑器');
+        console.log('DOM内容已加载 - 优化版编辑器初始化');
         
-        // 延迟初始化，确保所有脚本都已加载
-        setTimeout(function() {
-            console.log('开始初始化编辑器');
-            
-            // 检查页面元素是否准备好
-            const paperTypeSelect = document.getElementById('paper-type');
-            if (!paperTypeSelect) {
-                console.error('找不到paper-type选择元素，无法初始化');
-                return;
-            }
-            
-            // 检查是否存在基础纸张选项
-            const basicGroup = paperTypeSelect.querySelector('optgroup[data-i18n="paperTypes.basic"]');
-            if (basicGroup) {
-                const options = basicGroup.querySelectorAll('option');
-                console.log(`初始化时基础纸张选项数量: ${options.length}`);
-                
-                // 如果基础纸张选项丢失，从备份恢复
-                if (options.length === 0) {
-                    console.warn('基础纸张选项丢失，尝试从paper-type-fixed恢复');
-                    const fixedSelect = document.getElementById('paper-type-fixed');
-                    if (fixedSelect) {
-                        const fixedBasicGroup = fixedSelect.querySelector('optgroup[data-i18n="paperTypes.basic"]');
-                        if (fixedBasicGroup && fixedBasicGroup.querySelectorAll('option').length > 0) {
-                            console.log('从备份中恢复基础纸张选项');
-                            basicGroup.innerHTML = fixedBasicGroup.innerHTML;
-                            console.log('恢复完成，当前选项数量:', basicGroup.querySelectorAll('option').length);
-                        }
-                    }
-                }
-            }
-            
-            // 强化背景颜色事件处理
-            enhanceBackgroundColor();
-            
-            // 应用URL中的设置
-            applyURLSettings();
-            
-            // 绑定事件处理函数
-            bindEvents();
-            
-            // 渲染纸张预览
-            renderPaper();
-            
-            console.log('编辑器初始化完成');
-        }, 500);
+        // 防止重复初始化
+        if (window.editorInitialized) {
+            console.log('编辑器已初始化，跳过');
+            return;
+        }
+        
+        // 标记为已初始化
+        window.editorInitialized = true;
+        
+        // 立即初始化，不使用setTimeout
+        console.log('开始初始化编辑器');
+        
+        // 检查页面元素是否准备好
+        const paperTypeSelect = document.getElementById('paper-type');
+        if (!paperTypeSelect) {
+            console.error('找不到paper-type选择元素，无法初始化');
+            return;
+        }
+        
+        // 简单检查基础纸张选项
+        const basicGroup = paperTypeSelect.querySelector('optgroup[data-i18n="paperTypes.basic"]');
+        if (basicGroup) {
+            const options = basicGroup.querySelectorAll('option');
+            console.log(`基础纸张选项数量: ${options.length}`);
+        }
+        
+        // 优化的初始化流程
+        
+        // 1. 应用URL中的设置
+        applyURLSettings();
+        
+        // 2. 绑定事件处理函数
+        bindEvents();
+        
+        // 3. 强化背景颜色事件处理
+        enhanceBackgroundColor();
+        
+        // 4. 渲染纸张预览
+        renderPaper();
+        
+        console.log('编辑器初始化完成');
     });
 })(); 

@@ -883,99 +883,51 @@
             }
         });
     </script>
-    <!-- Load editor.js last to ensure i18n operations are completed -->
+    <!-- Load editor.js after i18n is initialized -->
     <script>
-        // Ensure paper type select is properly initialized before loading editor.js
-        window.addEventListener('load', function() {
-            // Ensure dropdown options are correctly displayed
-            setTimeout(function() {
-                const paperTypeSelect = document.getElementById('paper-type');
-                if (paperTypeSelect) {
-                    // Check environment
-                    const isLocalServer = window.location.hostname === 'localhost' || 
-                                         window.location.hostname === '127.0.0.1' ||
-                                         window.location.protocol.startsWith('http');
-                    
-                    console.log('Environment detected:', isLocalServer ? 'local server' : 'direct file');
-                    
-                    // In server environment, special handling might be needed
-                    if (isLocalServer) {
-                        console.log('Server environment, performing special handling');
-                        // Check basic papers group
-                        const basicGroup = paperTypeSelect.querySelector('optgroup[data-i18n="paperTypes.basic"]');
-                        if (basicGroup) {
-                            const options = basicGroup.querySelectorAll('option');
-                            console.log(`Basic paper options count in server environment: ${options.length}`);
-                            
-                            // If options are insufficient, add manually
-                            if (options.length < 3) {
-                                console.log('Insufficient options in server environment, adding manually');
-                                
-                                // Reset using the fixed backup
-                                if (typeof window.resetPaperTypeSelect === 'function') {
-                                    window.resetPaperTypeSelect();
-                                }
-                            }
-                        }
-                    }
-                    
-                    const optionCount = paperTypeSelect.querySelectorAll('option').length;
-                    console.log('Total options count after page load:', optionCount);
-                    
-                    if (optionCount < 20) {
-                        console.log('Insufficient total options, attempting final fix');
-                        if (typeof window.resetPaperTypeSelect === 'function') {
-                            window.resetPaperTypeSelect();
-                            
-                            // Reapply language
-                            if (typeof window.applyLanguage === 'function') {
-                                window.applyLanguage();
-                            }
-                        }
-                    }
+        // Global state to track application state
+        window.appState = window.appState || {
+            editorLoaded: false,
+            editorInitialized: false
+        };
 
-                    // Directly bind change event to ensure it works
-                    console.log('Directly binding change event to paper-type select');
-                    paperTypeSelect.addEventListener('change', function() {
-                        console.log('Paper type changed directly:', this.value);
-                        // Force rendering update with timeout to ensure it runs after all processing
-                        setTimeout(function() {
-                            if (typeof window.renderPaper === 'function') {
-                                console.log('Triggering renderPaper from direct event');
-                                window.renderPaper();
-                            } else {
-                                console.error('renderPaper function not available in direct event');
-                            }
-                        }, 10);
-                    });
-                }
+        // Document ready handler - optimized version
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('DOM content loaded - initializing app');
+            
+            // Only load the editor script once
+            if (!window.appState.editorLoaded) {
+                console.log('Loading editor script for the first time');
+                window.appState.editorLoaded = true;
                 
                 // Load editor.js
-                console.log('Loading editor.js');
                 const editorScript = document.createElement('script');
                 editorScript.src = '../src/js/editor.js';
+                
+                // Set up onload event for editor script
                 editorScript.onload = function() {
-                    console.log('editor.js loaded');
-                    // Manually trigger rendering
+                    console.log('Editor script loaded successfully');
+                    
+                    // Automatically trigger initial paper rendering if function exists
                     if (typeof window.renderPaper === 'function') {
-                        console.log('Manually triggering render');
-                        setTimeout(() => window.renderPaper(), 100);
-                        
-                        // Add an additional event binding after editor.js is loaded
-                        const paperTypeSelect = document.getElementById('paper-type');
-                        if (paperTypeSelect) {
-                            console.log('Adding post-load event binding to paper-type');
-                            paperTypeSelect.addEventListener('change', function() {
-                                console.log('Paper type changed (post-load):', this.value);
-                                window.renderPaper();
-                            });
-                        }
+                        console.log('Triggering initial paper render');
+                        window.renderPaper();
                     } else {
                         console.error('renderPaper function not found');
                     }
                 };
+                
+                // Handle loading error
+                editorScript.onerror = function() {
+                    console.error('Failed to load editor.js');
+                    window.appState.editorLoaded = false;
+                };
+                
+                // Add to document
                 document.body.appendChild(editorScript);
-            }, 200);
+            } else {
+                console.log('Editor already loaded, skipping');
+            }
         });
     </script>
     <script>
@@ -1421,10 +1373,10 @@
             
             // Define all margin inputs and labels
             const marginInputs = [
-                { id: 'margin-top', label: 'Top Margin' },
-                { id: 'margin-right', label: 'Right Margin' },
-                { id: 'margin-bottom', label: 'Bottom Margin' },
-                { id: 'margin-left', label: 'Left Margin' }
+                { id: 'margin-top', label: 'Top margin' },
+                { id: 'margin-right', label: 'Right margin' },
+                { id: 'margin-bottom', label: 'Bottom margin' },
+                { id: 'margin-left', label: 'Left margin' }
             ];
             
             // Add events for each margin input
@@ -1439,38 +1391,12 @@
                         triggerRender();
                     });
                     
-                    // Change event - on blur or enter
-                    marginInput.addEventListener('change', function() {
-                        console.log(`${margin.label} confirmed:`, this.value);
-                        triggerRender();
-                    });
-                    
-                    // Keyboard event - arrow keys or enter
+                    // Keyboard event - arrow up/down or enter key
                     marginInput.addEventListener('keyup', function(e) {
                         if (e.key === 'Enter' || e.key === 'ArrowUp' || e.key === 'ArrowDown') {
-                            console.log(`${margin.label} keyboard adjusted:`, this.value);
                             triggerRender();
                         }
                     });
-                    
-                    // Mouse event - wheel adjustment
-                    marginInput.addEventListener('wheel', function(e) {
-                        console.log(`${margin.label} wheel adjusted:`, this.value);
-                        // Slight delay after wheel event
-                        setTimeout(() => triggerRender(), 50);
-                    });
-                    
-                    // Focus event - validity checking
-                    marginInput.addEventListener('blur', function() {
-                        const value = parseFloat(this.value);
-                        if (isNaN(value) || value < 0) {
-                            console.log(`${margin.label} invalid value, setting to 0`);
-                            this.value = 0;
-                            triggerRender();
-                        }
-                    });
-                } else {
-                    console.error(`Could not find ${margin.label} input`);
                 }
             });
             
@@ -1565,6 +1491,239 @@
                         console.error('Could not find renderPaper function');
                     }
                 }, 0); // Render immediately
+            }
+        });
+    </script>
+    <script>
+        // Integrate all UI element event listeners into a single function
+        window.addEventListener('DOMContentLoaded', function() {
+            console.log('DOM content loaded, initializing all UI element event listeners');
+            
+            // Initialize background color selector
+            initBackgroundColorSelector();
+            
+            // Initialize line color selector
+            initLineColorSelector();
+            
+            // Initialize line style selector
+            initLineStyleSelector();
+            
+            // Initialize line sliders
+            initLineSliders();
+            
+            // Initialize margin inputs
+            initMarginInputs();
+            
+            // Initialize paper size selector
+            initPaperSizeSelector();
+            
+            // Initialize button event handlers
+            initButtons();
+            
+            // Function definitions
+            function initBackgroundColorSelector() {
+                console.log('Initializing background color selector');
+                const backgroundColorSelect = document.getElementById('background-color');
+                if (backgroundColorSelect) {
+                    console.log('Found background color selector, adding event listeners');
+                    
+                    // Remove possible existing event listeners to avoid duplication
+                    const clonedBgColorSelect = backgroundColorSelect.cloneNode(true);
+                    if (backgroundColorSelect.parentNode) {
+                        backgroundColorSelect.parentNode.replaceChild(clonedBgColorSelect, backgroundColorSelect);
+                    }
+                    
+                    // Add multiple event listeners to capture all changes
+                    clonedBgColorSelect.addEventListener('change', function() {
+                        console.log('Background color changed:', this.value);
+                        triggerRender();
+                    });
+                    
+                    clonedBgColorSelect.addEventListener('input', function() {
+                        console.log('Background color input event:', this.value);
+                        triggerRender();
+                    });
+                    
+                    // Add click events for each option
+                    clonedBgColorSelect.querySelectorAll('option').forEach(option => {
+                        option.addEventListener('click', function() {
+                            console.log('Selected background color:', option.value);
+                            
+                            // Ensure value is set
+                            clonedBgColorSelect.value = option.value;
+                            
+                            // Trigger render
+                            setTimeout(() => triggerRender(), 10);
+                        });
+                    });
+                    
+                    console.log('Background color selector event listeners set up');
+                } else {
+                    console.error('Background color selector not found');
+                }
+            }
+            
+            function initLineColorSelector() {
+                console.log('Initializing line color selector');
+                const lineColorSelect = document.getElementById('line-color');
+                if (lineColorSelect) {
+                    // Add multiple event listeners to capture all changes
+                    lineColorSelect.addEventListener('change', function() {
+                        console.log('Line color changed:', this.value);
+                        triggerRender();
+                    });
+                    
+                    lineColorSelect.addEventListener('input', function() {
+                        console.log('Line color input event:', this.value);
+                        triggerRender();
+                    });
+                    
+                    console.log('Line color selector event listeners set up');
+                }
+            }
+            
+            function initLineStyleSelector() {
+                console.log('Initializing line style selector');
+                const lineStyleSelect = document.getElementById('line-style');
+                if (lineStyleSelect) {
+                    lineStyleSelect.addEventListener('change', function() {
+                        console.log('Line style changed:', this.value);
+                        triggerRender();
+                    });
+                    
+                    console.log('Line style selector event listeners set up');
+                }
+            }
+            
+            function initLineSliders() {
+                console.log('Initializing line sliders');
+                
+                // Line spacing slider
+                const lineSpacingSlider = document.getElementById('line-spacing');
+                const lineSpacingValue = document.getElementById('line-spacing-value');
+                if (lineSpacingSlider && lineSpacingValue) {
+                    // Initial display value
+                    lineSpacingValue.textContent = lineSpacingSlider.value + 'mm';
+                    
+                    lineSpacingSlider.addEventListener('input', function() {
+                        lineSpacingValue.textContent = this.value + 'mm';
+                        triggerRender();
+                    });
+                }
+                
+                // Line width slider
+                const lineWidthSlider = document.getElementById('line-width');
+                const lineWidthValue = document.getElementById('line-width-value');
+                if (lineWidthSlider && lineWidthValue) {
+                    // Initial display value
+                    lineWidthValue.textContent = lineWidthSlider.value + 'px';
+                    
+                    lineWidthSlider.addEventListener('input', function() {
+                        lineWidthValue.textContent = this.value + 'px';
+                        triggerRender();
+                    });
+                }
+            }
+            
+            function initMarginInputs() {
+                console.log('Initializing margin inputs');
+                
+                // Define all margin inputs and labels
+                const marginInputs = [
+                    { id: 'margin-top', label: 'Top margin' },
+                    { id: 'margin-right', label: 'Right margin' },
+                    { id: 'margin-bottom', label: 'Bottom margin' },
+                    { id: 'margin-left', label: 'Left margin' }
+                ];
+                
+                // Add events for each margin input
+                marginInputs.forEach(margin => {
+                    const marginInput = document.getElementById(margin.id);
+                    if (marginInput) {
+                        // Input event - immediate response
+                        marginInput.addEventListener('input', function() {
+                            console.log(`${margin.label} adjusting:`, this.value);
+                            triggerRender();
+                        });
+                        
+                        // Keyboard event - arrow up/down or enter key
+                        marginInput.addEventListener('keyup', function(e) {
+                            if (e.key === 'Enter' || e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+                                triggerRender();
+                            }
+                        });
+                    }
+                });
+            }
+            
+            function initPaperSizeSelector() {
+                console.log('Initializing paper size selector');
+                
+                const paperSizeSelect = document.getElementById('paper-size');
+                if (paperSizeSelect) {
+                    paperSizeSelect.addEventListener('change', function() {
+                        console.log('Paper size changed:', this.value);
+                        triggerRender();
+                    });
+                }
+            }
+            
+            function initButtons() {
+                console.log('Initializing button event handlers');
+                
+                // Export PDF button
+                const exportPdfButton = document.getElementById('export-pdf');
+                if (exportPdfButton) {
+                    exportPdfButton.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        console.log('Export PDF button clicked');
+                        if (typeof window.exportAsPdf === 'function') {
+                            window.exportAsPdf();
+                        } else {
+                            alert('Export PDF function not loaded, please refresh the page');
+                        }
+                    });
+                }
+                
+                // Export PNG button
+                const exportPngButton = document.getElementById('export-png');
+                if (exportPngButton) {
+                    exportPngButton.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        console.log('Export PNG button clicked');
+                        if (typeof window.exportAsPng === 'function') {
+                            window.exportAsPng();
+                        } else {
+                            alert('Export PNG function not loaded, please refresh the page');
+                        }
+                    });
+                }
+                
+                // Print button
+                const printButton = document.getElementById('print-paper');
+                if (printButton) {
+                    printButton.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        console.log('Print button clicked');
+                        if (typeof window.printPaper === 'function') {
+                            window.printPaper();
+                        } else {
+                            alert('Print function not loaded, please refresh the page');
+                        }
+                    });
+                }
+            }
+            
+            // Trigger render function
+            function triggerRender() {
+                setTimeout(function() {
+                    if (typeof window.renderPaper === 'function') {
+                        console.log('Triggering render');
+                        window.renderPaper();
+                    } else {
+                        console.log('Render function not yet loaded');
+                    }
+                }, 50);
             }
         });
     </script>
