@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title data-i18n="title">EasyPaper</title>
+    <title>EasyPaper</title>
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-P494SCHEX0"></script>
     <script>
@@ -200,7 +200,7 @@
                      alt="EasyPaper Logo" 
                      class="h-16 w-auto"
                      style="color: white; fill: currentColor;">
-                <h1 class="text-3xl font-extrabold" data-i18n="title">EasyPaper</h1>
+                <h1 class="text-3xl font-extrabold">EasyPaper</h1>
             </div>
             <nav class="flex items-center space-x-6">
                 <a href="index.html" class="text-white hover:text-gray-100" data-i18n="nav.home">Home</a>
@@ -480,453 +480,42 @@
         <p>&copy; 2025 EasyPaper. All rights reserved.</p>
     </footer>
 
-    <!-- JavaScript Scripts - Correct loading order -->
+    <!-- JavaScript Scripts - Simplified loading -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="https://unpkg.com/svg2pdf.js/dist/svg2pdf.umd.min.js"></script>
+    
     <script>
-        console.log('Loading debug script...');
-        // Immediately run to force display options
-        document.addEventListener('DOMContentLoaded', function() {
-            // Force display basic paper options immediately
-            setTimeout(function() {
-                console.log('Initial setup: forcing display of basic paper options');
-                
-                // Basic paper types definition - essential options
-                const basicPaperTypes = [
-                    { value: 'blank', i18nKey: 'paperTypes.blank', text: 'Blank Paper' },
-                    { value: 'lined', i18nKey: 'paperTypes.lined', text: 'Lined Paper' },
-                    { value: 'grid', i18nKey: 'paperTypes.grid', text: 'Grid Paper' },
-                    { value: 'dot', i18nKey: 'paperTypes.dot', text: 'Dot Grid' }
-                ];
-                
-                const paperTypeSelect = document.getElementById('paper-type');
-                if (paperTypeSelect) {
-                    console.log('Found paper-type select element');
-                    
-                    // Ensure basic group exists
-                    let basicGroup = paperTypeSelect.querySelector('optgroup[data-i18n="paperTypes.basic"]');
-                    if (!basicGroup) {
-                        console.log('Creating basic paper group');
-                        basicGroup = document.createElement('optgroup');
-                        basicGroup.label = 'Basic Papers';
-                        basicGroup.setAttribute('data-i18n', 'paperTypes.basic');
-                        paperTypeSelect.insertBefore(basicGroup, paperTypeSelect.firstChild);
-                    }
-                    
-                    // Check if basic paper options exist and add if missing
-                    basicPaperTypes.forEach(paperType => {
-                        const existingOption = basicGroup.querySelector(`option[value="${paperType.value}"]`);
-                        if (!existingOption) {
-                            console.log(`Adding missing basic option: ${paperType.text}`);
-                            const option = document.createElement('option');
-                            option.value = paperType.value;
-                            option.textContent = paperType.text;
-                            option.setAttribute('data-i18n', paperType.i18nKey);
-                            basicGroup.appendChild(option);
-                        }
-                    });
-                    
-                    // If no option is selected, select lined paper
-                    if (!paperTypeSelect.value) {
-                        const linedOption = paperTypeSelect.querySelector('option[value="lined"]');
-                        if (linedOption) {
-                            linedOption.selected = true;
-                            console.log('No option was selected, defaulting to lined paper');
-                        }
-                    }
-                    
-                    console.log('Basic paper options setup complete');
-                } else {
-                    console.error('Cannot find paper-type select element');
-                }
-            }, 100);
-        });
-    </script>
-    <script>
-        // Global variable to save original select content
-        window.originalOptions = [];
-        
-        // Save original options
-        function saveOriginalOptions() {
-            const paperTypeSelect = document.getElementById('paper-type');
-            if (paperTypeSelect) {
-                const options = paperTypeSelect.querySelectorAll('option');
-                options.forEach(option => {
-                    window.originalOptions.push({
-                        value: option.value,
-                        text: option.textContent,
-                        i18nKey: option.getAttribute('data-i18n')
-                    });
-                });
-                console.log('Original options saved:', window.originalOptions.length);
-            }
-        }
-        
-        // Force display all paper type options
-        function forceDisplayOptions() {
-            console.log('Starting forceDisplayOptions...');
-            // Paper type definitions - ensure basic types are first and correctly defined
-            const allPaperTypes = [
-                // Basic Papers - most important
-                { value: 'blank', i18nKey: 'paperTypes.blank', group: 'basic', text: 'Blank Paper' },
-                { value: 'lined', i18nKey: 'paperTypes.lined', group: 'basic', text: 'Lined Paper' },
-                { value: 'grid', i18nKey: 'paperTypes.grid', group: 'basic', text: 'Grid Paper' },
-                { value: 'dot', i18nKey: 'paperTypes.dot', group: 'basic', text: 'Dot Grid' },
-                
-                // Chinese Exercises
-                { value: 'mizige', i18nKey: 'paperTypes.mizige', group: 'chineseExercises', text: 'Mi Zi Ge' },
-                { value: 'huigongge', i18nKey: 'paperTypes.huigongge', group: 'chineseExercises', text: 'Hui Gong Ge' },
-                { value: 'jiugongge', i18nKey: 'paperTypes.jiugongge', group: 'chineseExercises', text: 'Jiu Gong Ge' },
-                { value: 'chinesetianzi', i18nKey: 'paperTypes.chinesetianzi', group: 'chineseExercises', text: 'Tian Zi Ge' },
-                
-                // Special Purpose
-                { value: 'music', i18nKey: 'paperTypes.music', group: 'specialPurpose', text: 'Music Paper' },
-                { value: 'isometric', i18nKey: 'paperTypes.isometric', group: 'specialPurpose', text: 'Isometric Grid' },
-                { value: 'hexagonal', i18nKey: 'paperTypes.hexagonal', group: 'specialPurpose', text: 'Hexagonal Grid' },
-                { value: 'seyes', i18nKey: 'paperTypes.seyes', group: 'specialPurpose', text: 'French Ruled' },
-                { value: 'crossgrid', i18nKey: 'paperTypes.crossgrid', group: 'specialPurpose', text: 'Cross Grid' },
-                
-                // Learning Notes
-                { value: 'cornell', i18nKey: 'paperTypes.cornell', group: 'learningNotes', text: 'Cornell Notes' },
-                { value: 'student_note', i18nKey: 'paperTypes.studentNote', group: 'learningNotes', text: 'Student Notes' },
-                { value: 'meeting_note', i18nKey: 'paperTypes.meetingNote', group: 'learningNotes', text: 'Meeting Notes' },
-                { value: 'project_planning', i18nKey: 'paperTypes.projectPlanning', group: 'learningNotes', text: 'Project Planning' },
-                
-                // Creative Design
-                { value: 'storyboard', i18nKey: 'paperTypes.storyboard', group: 'creativeDesign', text: 'Storyboard' },
-                { value: 'sketch', i18nKey: 'paperTypes.sketch', group: 'creativeDesign', text: 'Sketch Design' },
-                { value: 'creative_log', i18nKey: 'paperTypes.creativeLog', group: 'creativeDesign', text: 'Creative Log' },
-                
-                // Daily Record
-                { value: 'vintage', i18nKey: 'paperTypes.vintageNote', group: 'dailyRecord', text: 'Vintage Style' },
-                { value: 'minimalist_planner', i18nKey: 'paperTypes.minimalJournal', group: 'dailyRecord', text: 'Minimal Journal' },
-                { value: 'children_template', i18nKey: 'paperTypes.childrenDrawing', group: 'dailyRecord', text: 'Children Template' }
-            ];
-            
-            // Get select element
-            const paperTypeSelect = document.getElementById('paper-type');
-            if (!paperTypeSelect) {
-                console.error('Cannot find paper-type dropdown');
-                return;
-            }
-            
-            // Save current selected value
-            const selectedValue = paperTypeSelect.value;
-            console.log('Current selected value:', selectedValue);
-            
-            // Clear current content
-            paperTypeSelect.innerHTML = '';
-            
-            // Create groups and add options
-            const groups = {
-                'basic': document.createElement('optgroup'),
-                'chineseExercises': document.createElement('optgroup'),
-                'specialPurpose': document.createElement('optgroup'),
-                'learningNotes': document.createElement('optgroup'),
-                'creativeDesign': document.createElement('optgroup'),
-                'dailyRecord': document.createElement('optgroup')
-            };
-            
-            // Set group labels
-            groups.basic.label = 'Basic Papers';
-            groups.basic.setAttribute('data-i18n', 'paperTypes.basic');
-            
-            groups.chineseExercises.label = 'Chinese Exercises';
-            groups.chineseExercises.setAttribute('data-i18n', 'paperTypes.chineseExercises');
-            
-            groups.specialPurpose.label = 'Special Purpose';
-            groups.specialPurpose.setAttribute('data-i18n', 'paperTypes.specialPurpose');
-            
-            groups.learningNotes.label = 'Learning Notes';
-            groups.learningNotes.setAttribute('data-i18n', 'paperTypes.learningNotes');
-            
-            groups.creativeDesign.label = 'Creative Design';
-            groups.creativeDesign.setAttribute('data-i18n', 'paperTypes.creativeDesign');
-            
-            groups.dailyRecord.label = 'Daily Record';
-            groups.dailyRecord.setAttribute('data-i18n', 'paperTypes.dailyRecord');
-            
-            // Add groups to select - make sure basic is first
-            paperTypeSelect.appendChild(groups.basic);
-            for (const key in groups) {
-                if (key !== 'basic') {
-                    paperTypeSelect.appendChild(groups[key]);
-                }
-            }
-            
-            // Add all options
-            let defaultSelected = false;
-            
-            // First ensure basic types are added and one is selected
-            const basicTypes = allPaperTypes.filter(pt => pt.group === 'basic');
-            basicTypes.forEach(paperType => {
-                const option = document.createElement('option');
-                option.value = paperType.value;
-                option.textContent = paperType.text;
-                option.setAttribute('data-i18n', paperType.i18nKey);
-                
-                // If this matches the selected value, select it
-                if (paperType.value === selectedValue) {
-                    option.selected = true;
-                    defaultSelected = true;
-                }
-                
-                // Add to basic group
-                groups.basic.appendChild(option);
-                console.log('Added basic option:', paperType.text);
-            });
-            
-            // Add the rest of the options
-            allPaperTypes.filter(pt => pt.group !== 'basic').forEach(paperType => {
-                if (groups[paperType.group]) {
-                    const option = document.createElement('option');
-                    option.value = paperType.value;
-                    option.textContent = paperType.text;
-                    option.setAttribute('data-i18n', paperType.i18nKey);
-                    
-                    // If previously selected, set as selected
-                    if (paperType.value === selectedValue) {
-                        option.selected = true;
-                        defaultSelected = true;
-                    }
-                    
-                    groups[paperType.group].appendChild(option);
-                }
-            });
-            
-            // If no option was selected, select lined paper by default
-            if (!defaultSelected) {
-                const linedOption = paperTypeSelect.querySelector('option[value="lined"]');
-                if (linedOption) {
-                    linedOption.selected = true;
-                    console.log('No option was previously selected, defaulting to lined paper');
-                }
-            }
-            
-            console.log('Forced display of all paper type options completed');
-            
-            // Debug the content of the select element
-            const optionElements = paperTypeSelect.querySelectorAll('option');
-            console.log('Total options added:', optionElements.length);
-            console.log('Basic paper options:', groups.basic.querySelectorAll('option').length);
-        }
-        
-        // Run internationalization immediately after DOM loads
-        document.addEventListener('DOMContentLoaded', () => {
-            console.log('DOM loaded');
-            saveOriginalOptions();
-            
-            // Force display all options
-            forceDisplayOptions();
-            
-            if (typeof applyLanguage === 'function') {
-                console.log('Running applyLanguage');
-                applyLanguage();
-            }
-            
-            // Force direct setting of select content
-            setTimeout(() => {
-                console.log('Force setting dropdown options');
-                const paperTypeSelect = document.getElementById('paper-type');
-                if (!paperTypeSelect) {
-                    console.error('Cannot find paper-type element');
-                    return;
-                }
-                
-                // Directly set optgroup labels
-                const optgroups = paperTypeSelect.querySelectorAll('optgroup');
-                optgroups.forEach(optgroup => {
-                    const key = optgroup.getAttribute('data-i18n');
-                    if (key) {
-                        if (window.translations && window.translations.en) {
-                            try {
-                                // Get corresponding text from translations
-                                const parts = key.split('.');
-                                let value = window.translations.en;
-                                for (const part of parts) {
-                                    if (value[part]) {
-                                        value = value[part];
-                                    }
-                                }
-                                if (typeof value === 'string') {
-                                    optgroup.label = value;
-                                    console.log('Set optgroup:', key, '->', value);
-                                }
-                            } catch (e) {
-                                console.error('Error setting optgroup:', e);
-                            }
-                        }
-                    }
-                });
-                
-                // Directly set option text
-                paperTypeSelect.querySelectorAll('option').forEach(option => {
-                    const key = option.getAttribute('data-i18n');
-                    if (key) {
-                        if (window.translations && window.translations.en) {
-                            try {
-                                // Get corresponding text from translations
-                                const parts = key.split('.');
-                                let value = window.translations.en;
-                                for (const part of parts) {
-                                    if (value[part]) {
-                                        value = value[part];
-                                    }
-                                }
-                                if (typeof value === 'string') {
-                                    option.textContent = value;
-                                    console.log('Set option:', key, '->', value);
-                                }
-                            } catch (e) {
-                                console.error('Error setting option:', e);
-                            }
-                        }
-                    }
-                });
-            }, 0);
-            
-            // Add debugging button functionality
-            const debugButton = document.getElementById('debug-i18n');
-            if (debugButton) {
-                debugButton.addEventListener('click', function() {
-                    console.log('Debug button clicked, reapplying translations and showing all options');
-                    
-                    // Force display all options with special focus on basic papers
-                    forceDisplayOptions();
-                    
-                    // Additional check to ensure basic papers are present
-                    setTimeout(function() {
-                        const paperTypeSelect = document.getElementById('paper-type');
-                        if (paperTypeSelect) {
-                            // Check for basic options and ensure they exist
-                            const basicPaperTypes = [
-                                { value: 'blank', i18nKey: 'paperTypes.blank', text: 'Blank Paper' },
-                                { value: 'lined', i18nKey: 'paperTypes.lined', text: 'Lined Paper' },
-                                { value: 'grid', i18nKey: 'paperTypes.grid', text: 'Grid Paper' },
-                                { value: 'dot', i18nKey: 'paperTypes.dot', text: 'Dot Grid' }
-                            ];
-                            
-                            let basicGroup = paperTypeSelect.querySelector('optgroup[data-i18n="paperTypes.basic"]');
-                            if (!basicGroup) {
-                                console.log('Debug: Creating missing basic paper group');
-                                basicGroup = document.createElement('optgroup');
-                                basicGroup.label = 'Basic Papers';
-                                basicGroup.setAttribute('data-i18n', 'paperTypes.basic');
-                                paperTypeSelect.insertBefore(basicGroup, paperTypeSelect.firstChild);
-                            }
-                            
-                            // Ensure all basic paper types exist
-                            basicPaperTypes.forEach(paperType => {
-                                const existingOption = basicGroup.querySelector(`option[value="${paperType.value}"]`);
-                                if (!existingOption) {
-                                    console.log(`Debug: Adding missing basic option: ${paperType.text}`);
-                                    const option = document.createElement('option');
-                                    option.value = paperType.value;
-                                    option.textContent = paperType.text;
-                                    option.setAttribute('data-i18n', paperType.i18nKey);
-                                    basicGroup.appendChild(option);
-                                }
-                            });
-                            
-                            console.log('Debug: Basic paper options verified');
-                        }
-                    }, 100);
-                    
-                    if (typeof applyLanguage === 'function') {
-                        applyLanguage('en');
-                        
-                        // Also force direct translation of select elements
-                        const paperTypeSelect = document.getElementById('paper-type');
-                        if (paperTypeSelect) {
-                            paperTypeSelect.querySelectorAll('optgroup').forEach(optgroup => {
-                                const key = optgroup.getAttribute('data-i18n');
-                                if (key && window.translations && window.translations.en) {
-                                    try {
-                                        const parts = key.split('.');
-                                        let value = window.translations.en;
-                                        for (const part of parts) {
-                                            if (value[part]) value = value[part];
-                                        }
-                                        if (typeof value === 'string') {
-                                            optgroup.label = value;
-                                            console.log('Debug: Set optgroup', key, '->', value);
-                                        }
-                                    } catch (e) {
-                                        console.error('Debug: Error setting optgroup', e);
-                                    }
-                                }
-                            });
-                            
-                            paperTypeSelect.querySelectorAll('option').forEach(option => {
-                                const key = option.getAttribute('data-i18n');
-                                if (key && window.translations && window.translations.en) {
-                                    try {
-                                        const parts = key.split('.');
-                                        let value = window.translations.en;
-                                        for (const part of parts) {
-                                            if (value[part]) value = value[part];
-                                        }
-                                        if (typeof value === 'string') {
-                                            option.textContent = value;
-                                            console.log('Debug: Set option', key, '->', value);
-                                        }
-                                    } catch (e) {
-                                        console.error('Debug: Error setting option', e);
-                                    }
-                                }
-                            });
-                        }
-                    } else {
-                        console.error('applyLanguage function not available');
-                    }
-                });
-            }
-        });
-    </script>
-    <!-- Load editor.js after i18n is initialized -->
-    <script>
-        // Global state to track application state
-        window.appState = window.appState || {
-            editorLoaded: false,
-            editorInitialized: false
+        // Global state object to track application state
+        window.appState = {
+            editorLoaded: false
         };
 
-        // Document ready handler - optimized version
+        // Single document ready handler
         document.addEventListener('DOMContentLoaded', function() {
-            console.log('DOM content loaded - initializing app');
+            console.log('DOM content loaded - simplified version');
             
             // Only load the editor script once
             if (!window.appState.editorLoaded) {
-                console.log('Loading editor script for the first time');
+                console.log('Loading editor script');
                 window.appState.editorLoaded = true;
                 
                 // Load editor.js
                 const editorScript = document.createElement('script');
                 editorScript.src = '../src/js/editor.js';
                 
-                // Set up onload event for editor script
                 editorScript.onload = function() {
                     console.log('Editor script loaded successfully');
-                    
-                    // Automatically trigger initial paper rendering if function exists
                     if (typeof window.renderPaper === 'function') {
-                        console.log('Triggering initial paper render');
                         window.renderPaper();
-                    } else {
-                        console.error('renderPaper function not found');
                     }
                 };
                 
-                // Handle loading error
                 editorScript.onerror = function() {
                     console.error('Failed to load editor.js');
                     window.appState.editorLoaded = false;
                 };
                 
-                // Add to document
                 document.body.appendChild(editorScript);
-            } else {
-                console.log('Editor already loaded, skipping');
             }
         });
     </script>
