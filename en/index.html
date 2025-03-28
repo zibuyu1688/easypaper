@@ -3,7 +3,33 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title data-i18n="title">EasyPaper</title>
+    <title data-i18n="title">EasyPaper - Online Paper Generator</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="EasyPaper is a user-friendly online tool for generating various types of paper templates including ruled paper, grid paper, Chinese practice paper, and special-purpose papers.">
+    <meta name="keywords" content="paper templates, paper templates generator, goodnotes paper templates, printable lined paper, grid paper template, dot grid paper, cornell notes template, chinese writing paper, music sheet template, bullet journal templates, digital paper templates, free printable paper">
+    <meta name="author" content="EasyPaper">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://yourdomain.com/en/">
+    <meta property="og:title" content="EasyPaper - Online Paper Generator">
+    <meta property="og:description" content="A user-friendly online tool for generating various types of paper templates with customization options.">
+    <meta property="og:image" content="https://yourdomain.com/assets/images/og-image.jpg">
+    
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://yourdomain.com/en/">
+    <meta name="twitter:title" content="EasyPaper - Online Paper Generator">
+    <meta name="twitter:description" content="A user-friendly online tool for generating various types of paper templates with customization options.">
+    <meta name="twitter:image" content="https://yourdomain.com/assets/images/og-image.jpg">
+    
+    <!-- 语言切换链接 -->
+    <link rel="alternate" hreflang="en" href="https://yourdomain.com/en/" />
+    <link rel="alternate" hreflang="zh" href="https://yourdomain.com/" />
+    <link rel="canonical" href="https://yourdomain.com/en/" />
+    
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-P494SCHEX0"></script>
     <script>
@@ -985,7 +1011,7 @@
                         // Force rendering update with timeout to ensure it runs after all processing
                         setTimeout(function() {
                             if (typeof window.renderPaper === 'function') {
-                                console.log('Triggering renderPaper from direct event');
+                                console.log('Triggering render from direct event');
                                 window.renderPaper();
                             } else {
                                 console.error('renderPaper function not available in direct event');

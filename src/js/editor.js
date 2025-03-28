@@ -1786,32 +1786,59 @@
 
     // 强化背景颜色选择事件处理
     function enhanceBackgroundColor() {
-        console.log('强化背景颜色选择事件处理');
         const backgroundColorSelect = document.getElementById('background-color');
-        
-        if (backgroundColorSelect) {
-            // 首先确保绑定了基本的change事件
-            backgroundColorSelect.addEventListener('change', function() {
-                console.log('背景颜色直接变更为:', this.value);
-                setTimeout(() => renderPaper(), 0);
-            });
+        if (!backgroundColorSelect) return;
+
+        // 定义所有可用的背景颜色
+        const backgroundColors = [
+            { value: 'white', label: 'colors.white', color: '#FFFFFF' },
+            { value: 'yellow', label: 'colors.yellow', color: '#FFF8DC' },
+            { value: 'lightGray', label: 'colors.lightGray', color: '#F5F5F5' },
+            { value: 'skyBlue', label: 'colors.skyBlue', color: '#F0F8FF' },
+            { value: 'lightGreen', label: 'colors.lightGreen', color: '#F0FFF0' },
+            { value: 'pink', label: 'colors.pink', color: '#FFF0F5' },
+            { value: 'lightPurple', label: 'colors.lightPurple', color: '#F8F4FF' },
+            { value: 'mintGreen', label: 'colors.mintGreen', color: '#F5FFFA' },
+            { value: 'coral', label: 'colors.coral', color: '#FFF5EE' },
+            { value: 'mintBlue', label: 'colors.mintBlue', color: '#F0FFFF' }
+        ];
+
+        // 清空现有选项
+        backgroundColorSelect.innerHTML = '';
+
+        // 添加颜色选项
+        backgroundColors.forEach(color => {
+            const option = document.createElement('option');
+            option.value = color.value;
+            option.setAttribute('data-i18n', color.label);
+            option.setAttribute('data-color', color.color);
+            option.style.backgroundColor = color.color;
             
-            // 添加点击事件给每个选项
-            backgroundColorSelect.querySelectorAll('option').forEach(option => {
-                option.addEventListener('click', function(e) {
-                    console.log('点击了背景颜色选项:', this.value);
-                    backgroundColorSelect.value = this.value;
-                    setTimeout(() => renderPaper(), 0);
-                    e.stopPropagation(); // 阻止事件冒泡
-                });
-            });
+            // 获取当前语言的翻译
+            const currentLang = document.documentElement.lang || 'zh';
+            const translation = window.translations[currentLang]?.colors?.[color.value] || color.value;
+            option.textContent = translation;
             
-            // 确保渲染已经执行并且背景颜色正确
-            console.log('初始背景颜色:', backgroundColorSelect.value);
-            setTimeout(() => renderPaper(), 200);
-        } else {
-            console.error('找不到背景颜色选择器元素');
-        }
+            backgroundColorSelect.appendChild(option);
+        });
+
+        // 设置默认选中值
+        backgroundColorSelect.value = 'white';
+
+        // 添加change事件监听器
+        backgroundColorSelect.addEventListener('change', function() {
+            const selectedOption = this.options[this.selectedIndex];
+            const color = selectedOption.getAttribute('data-color');
+            if (color) {
+                const paperPreview = document.getElementById('paper-preview');
+                if (paperPreview) {
+                    const svg = paperPreview.querySelector('svg');
+                    if (svg) {
+                        svg.style.backgroundColor = color;
+                    }
+                }
+            }
+        });
     }
 
     // 初始化代码

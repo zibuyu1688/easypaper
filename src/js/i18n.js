@@ -117,7 +117,20 @@ const translations = {
         specs: {
             lineSpacing: "线条间距",
             lineWidth: "线条粗细"
-        }
+        },
+        'paper-background-color': '纸张背景颜色',
+        'paper-background-color-desc': '设置纸张的背景颜色',
+        'paper-background-color-white': '白色',
+        'paper-background-color-cream': '奶油色',
+        'paper-background-color-light-blue': '浅蓝色',
+        'paper-background-color-light-green': '浅绿色',
+        'paper-background-color-light-yellow': '浅黄色',
+        'paper-background-color-light-pink': '浅粉色',
+        'paper-background-color-light-purple': '浅紫色',
+        'paper-background-color-light-gray': '浅灰色',
+        'paper-background-color-dark-gray': '深灰色',
+        'paper-background-color-black': '黑色',
+        'paper-background-color-custom': '自定义颜色'
     },
     en: {
         title: "一页纸EasyPaper",
@@ -236,7 +249,20 @@ const translations = {
         specs: {
             lineSpacing: "Line Spacing",
             lineWidth: "Line Width"
-        }
+        },
+        'paper-background-color': 'Paper Background Color',
+        'paper-background-color-desc': 'Set the background color of the paper',
+        'paper-background-color-white': 'White',
+        'paper-background-color-cream': 'Cream',
+        'paper-background-color-light-blue': 'Light Blue',
+        'paper-background-color-light-green': 'Light Green',
+        'paper-background-color-light-yellow': 'Light Yellow',
+        'paper-background-color-light-pink': 'Light Pink',
+        'paper-background-color-light-purple': 'Light Purple',
+        'paper-background-color-light-gray': 'Light Gray',
+        'paper-background-color-dark-gray': 'Dark Gray',
+        'paper-background-color-black': 'Black',
+        'paper-background-color-custom': 'Custom Color'
     }
 };
 
