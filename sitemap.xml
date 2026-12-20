@@ -1,55 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-        xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
-        http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
-
-    <!-- 主页 -->
-    <url>
-        <loc>https://www.easypaper.me/</loc>
-        <lastmod>2024-03-20</lastmod>
-        <changefreq>daily</changefreq>
-        <priority>1.0</priority>
-    </url>
-
-    <!-- 模板库页面 -->
-    <url>
-        <loc>https://www.easypaper.me/templates.html</loc>
-        <lastmod>2024-03-20</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.8</priority>
-    </url>
-
-    <!-- 使用指南页面 -->
-    <url>
-        <loc>https://www.easypaper.me/guide.html</loc>
-        <lastmod>2024-03-20</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
-    </url>
-
-    <!-- 英文版主页 -->
-    <url>
-        <loc>https://www.easypaper.me/en/</loc>
-        <lastmod>2024-03-20</lastmod>
-        <changefreq>daily</changefreq>
-        <priority>0.9</priority>
-    </url>
-
-    <!-- 英文版模板库页面 -->
-    <url>
-        <loc>https://www.easypaper.me/en/templates.html</loc>
-        <lastmod>2024-03-20</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.7</priority>
-    </url>
-
-    <!-- 英文版使用指南页面 -->
-    <url>
-        <loc>https://www.easypaper.me/en/guide.html</loc>
-        <lastmod>2024-03-20</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.7</priority>
-    </url>
-
-</urlset> 
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://www.easypaper.me/</loc></url>
+  <url><loc>https://www.easypaper.me/templates</loc></url>
+  <url><loc>https://www.easypaper.me/graph-paper</loc></url>
+  <url><loc>https://www.easypaper.me/lined-paper</loc></url>
+  <url><loc>https://www.easypaper.me/dot-grid-paper</loc></url>
+  <url><loc>https://www.easypaper.me/cornell-notes</loc></url>
+  <url><loc>https://www.easypaper.me/tian-zi-ge</loc></url>
+  <url><loc>https://www.easypaper.me/staff-paper</loc></url>
+  <url><loc>https://www.easypaper.me/guide</loc></url>
+  <url><loc>https://www.easypaper.me/en</loc></url>
+  <url><loc>https://www.easypaper.me/en/templates</loc></url>
+  <url><loc>https://www.easypaper.me/en/graph-paper</loc></url>
+  <url><loc>https://www.easypaper.me/en/lined-paper</loc></url>
+  <url><loc>https://www.easypaper.me/en/dot-grid-paper</loc></url>
+  <url><loc>https://www.easypaper.me/en/cornell-notes</loc></url>
+  <url><loc>https://www.easypaper.me/en/tian-zi-ge</loc></url>
+  <url><loc>https://www.easypaper.me/en/staff-paper</loc></url>
+  <url><loc>https://www.easypaper.me/en/guide</loc></url>
+</urlset>

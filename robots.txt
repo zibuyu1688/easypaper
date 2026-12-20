@@ -1,59 +1,13 @@
-# EasyPaper robots.txt
-# 允许搜索引擎抓取关键页面，但限制 AI 爬虫
-
-# 禁止 AI 爬虫
+# Keep existing restrictions on specific AI agents.
 User-agent: GPTBot
-Disallow: /
-
 User-agent: ChatGPT-User
-Disallow: /
-
 User-agent: Google-Extended
-Disallow: /
-
 User-agent: CCBot
-Disallow: /
-
 User-agent: Claude-Web
 Disallow: /
 
-# 允许主要搜索引擎
-User-agent: Googlebot
-Allow: /
-Allow: /index.html
-Allow: /templates.html
-Allow: /guide.html
-Allow: /sitemap.xml
-Disallow: /assets/
-Disallow: /src/
-
-User-agent: Bingbot
-Allow: /
-Allow: /index.html
-Allow: /templates.html
-Allow: /guide.html
-Allow: /sitemap.xml
-Disallow: /assets/
-Disallow: /src/
-
-User-agent: Baiduspider
-Allow: /
-Allow: /index.html
-Allow: /templates.html
-Allow: /guide.html
-Allow: /sitemap.xml
-Disallow: /assets/
-Disallow: /src/
-
-# 所有其他爬虫
+# Public pages, styles, JavaScript, previews and PDF samples.
 User-agent: *
 Allow: /
-Allow: /index.html
-Allow: /templates.html
-Allow: /guide.html
-Allow: /sitemap.xml
-Disallow: /assets/
-Disallow: /src/
 
-# Sitemap
-Sitemap: https://www.easypaper.me/sitemap.xml 
+Sitemap: https://www.easypaper.me/sitemap.xml

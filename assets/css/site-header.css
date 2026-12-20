@@ -1,0 +1,16 @@
+
+body .header{background:white;color:#202439;box-shadow:none;border-bottom:1px solid #e6e9f1;padding:15px 24px}
+.header>.container{display:flex;align-items:center;justify-content:space-between;max-width:1440px;margin:auto}
+.header .site-brand{display:flex;align-items:center;gap:8px;color:#191e37;font:700 25px/1 "Avenir Next",Arial,sans-serif;letter-spacing:-.9px;text-decoration:none}
+.site-brand img{width:40px;height:40px}
+.header nav{display:flex;align-items:center;gap:24px}
+.header nav>*{margin:0!important}
+.header nav a{color:#505b72;font-size:15px;font-weight:500;text-decoration:none}
+.header nav a:hover,.header nav a[aria-current]{color:#5655ea}
+@media(max-width:720px){
+ body .header{padding:12px}
+ .header>.container{flex-direction:column;gap:12px}
+ .header nav{gap:12px;flex-wrap:wrap;justify-content:center}
+ .header nav a{font-size:13px}
+ .header nav button{padding:5px}
+}
