@@ -201,3 +201,15 @@ dialog.guide{width:min(540px,94vw)}
 .resources div{display:flex;flex-wrap:wrap;gap:6px 13px;margin-top:12px}
 .resources a{color:#4946c6}
 .resources a:hover{text-decoration:underline}
+
+nav .printmark{display:inline-flex;align-items:center;height:100%;white-space:nowrap;font-size:15px;color:#586079;padding:0 2px}
+nav .printmark:hover{color:var(--accent)}
+#popup .printmark{display:flex;align-items:center;gap:12px;padding:10px 13px;color:inherit;border-radius:8px;white-space:nowrap}
+#popup .printmark:hover{color:var(--accent);background:var(--tint)}
+@media(min-width:900px) and (max-width:1050px){
+ header{gap:18px;padding:0 14px}
+ nav{gap:13px}
+ nav button,nav .printmark{font-size:14px}
+ #actions button{padding:0 8px}
+ #actions .lang span{display:none}
+}

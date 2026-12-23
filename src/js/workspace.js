@@ -40,10 +40,14 @@ function card(p){
  const sample=svg(draw({...initial,type:p[0],bg:p[5]||'#fff',ink:p[3]},true),true);
  return btn('paper-'+p[0],'<span class="sample">'+sample+'</span><span>'+name+'</span>'+(active?'<i>'+icon('check',12)+'</i>':''),'','card'+(active?' chosen':''),'aria-pressed="'+active+'"')
 }
+function printMarkLink(mobile=false){
+ const label=t('唛头打印','Shipping Labels');
+ return '<a class="printmark" href="https://www.printmark.top/" target="_blank" rel="noopener" title="PrintMark · '+label+'">'+(mobile?icon('print'):'')+label+' ↗</a>'
+}
 function topbar(){
  document.documentElement.lang=en?'en':'zh-CN';
 
- $('nav').innerHTML=btn('editor',t('纸张编辑器','Editor'),'','active')+btn('library',t('模板库','Templates'))+btn('guide',t('使用指南','Guide'));
+ $('nav').innerHTML=btn('editor',t('纸张编辑器','Editor'),'','active')+btn('library',t('模板库','Templates'))+btn('guide',t('使用指南','Guide'))+printMarkLink();
  $('actions').innerHTML=btn('language',icon('lang')+'<span>'+t('简体中文','English')+'</span>'+icon('down',14),t('语言','Language'),'lang','aria-haspopup="true"')+'<b></b>'+btn('print',icon('print')+'<span>'+t('打印','Print')+'</span>',t('打印','Print'),'outline')+btn('export',icon('download')+t('导出','Export')+icon('down',15),'','primary','aria-haspopup="true"')+ib('menu','menu',t('菜单','Menu'),'menu');
 }
 function templatePanel(){
@@ -147,7 +151,7 @@ function dialog(library){
 }
 function popup(action,anchor){
  const el=$('popup'),r=anchor.getBoundingClientRect();
- el.innerHTML=action==='language'?btn('zh','简体中文'+(!en?icon('check'):''))+btn('en','English'+(en?icon('check'):'')):action==='export'?btn('pdf',icon('file')+t('导出 PDF','Export PDF'))+btn('png',icon('img')+t('导出 PNG','Export PNG')):btn('library',icon('grid')+t('模板库','Templates'))+btn('guide',icon('book')+t('使用指南','Guide'))+btn(en?'zh':'en',icon('lang')+t('English','简体中文'));
+ el.innerHTML=action==='language'?btn('zh','简体中文'+(!en?icon('check'):''))+btn('en','English'+(en?icon('check'):'')):action==='export'?btn('pdf',icon('file')+t('导出 PDF','Export PDF'))+btn('png',icon('img')+t('导出 PNG','Export PNG')):btn('library',icon('grid')+t('模板库','Templates'))+btn('guide',icon('book')+t('使用指南','Guide'))+printMarkLink(true)+btn(en?'zh':'en',icon('lang')+t('English','简体中文'));
  el.style.top=r.bottom+9+'px';el.style.right=Math.max(10,innerWidth-r.right)+'px';if(el.showPopover)el.showPopover();else el.style.display='block'
 }
 function focusMode(){
